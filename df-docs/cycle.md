@@ -15,3 +15,5 @@
 **Requirement.** Duck Flamingo works on an empty repository, where the design comes from what the user asks. It also works on existing code, where the design starts from the current state of the code.
 
 **Proposal.** Open questions do not block the user. The user can ask for the implementation while some are open. The agent then lists the open ones once and uses the written proposals.
+
+DAVIDE: Do we need to specify this? I think in that case a user is free to /clear or switch into a new chat and ask "implement /df-docs for me make no mistakes kthxbye".

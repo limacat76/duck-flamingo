@@ -11,11 +11,15 @@
 3. Remove the topic from the design documents, open questions included.
 4. Commit.
 
+DAVIDE: yes, let's document in README.md or usage.md about the /df-handoff directory
+
 **Requirement.** The agent asks for the location before it changes any file.
 
 **Requirement.** The handoff file focuses on the Why and the What. It gives the How in broad terms, because the code will have changed when someone resumes the topic.
 
-**Proposal.** If the user did not give a Why, the file says that it is not recorded. The agent does not ask for it and does not invent it.
+**Proposal.** If the user did not give a Why, nothing is added to the file. The agent does not ask for it and does not invent it.
+
+DAVIDE: see my change
 
 ## After the handoff
 
@@ -23,6 +27,6 @@
 
 ## Example: a possible bug
 
-The agent reports: "Our test cases do not see that method `x()` throws a null pointer exception when the configuration is missing."
+The agent, after making an analysis reports: "Our test cases do not see that method `x()` throws a null pointer exception when the configuration is missing."
 
 The user runs `/duck-flamingo:handoff`. The bug is out of the current merge request and will be handled in another one. The agent writes the handoff file and continues with the rest of the design.

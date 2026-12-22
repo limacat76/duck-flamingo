@@ -28,7 +28,7 @@ The agent checks its text for these signals before it commits:
 
 **Requirement.** Each point is marked. **Requirement** is a point the user asked for. **Proposal** is a choice still to confirm.
 
-**Proposal.** When the user accepts a proposal, it becomes a requirement. When the user rejects it, the text is replaced or deleted.
+**Proposal.** When the user accepts a proposal, it becomes a requirement. When the user rejects it, the proposal is deleted.
 
 ## Files
 
@@ -40,4 +40,8 @@ The agent checks its text for these signals before it commits:
 
 **Proposal.** `open-questions.md` has one question per item, each with the agent's proposal. A closed question leaves the file, and its answer goes into the thematic file.
 
+DAVIDE: Correct. Maybe we should express that the answer goes into the thematic file ", as a Requirement." unless it creates some doubt where the requirement spawns a new proposal or a question.
+
 **Requirement.** `FEEDBACK.md` is temporary. Design deletes it after it applies the content.
+
+DAVIDE: remember to delete also the feedback notes like this one inside the design. The feedback needs to be reformulated as a requirement, proposal or a specification block (like the table above). 

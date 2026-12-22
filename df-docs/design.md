@@ -21,4 +21,8 @@
 
 **Proposal.** The commit contains only the design directory. It goes on the current branch, with no push. The message is `design: <subject>`, or `design: apply feedback <hash>` after feedback.
 
+DAVIDE: ok
+
 **Proposal.** The agent ends with a short summary: what changed, and which questions are open.
+
+DAVIDE: ok
