@@ -31,6 +31,8 @@
 - Each command looks for the directory in this order: the one named in the command, the line in the file, `/df-docs`.
 - A project that uses `/df-docs` has no line.
 
+DAVIDE: Ok
+
 **Why.** The target repository stays clean. Claude Code and Grok Build read the same file. A plain file also works when the memory of the harness is off.
 
 ## Content
