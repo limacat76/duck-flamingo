@@ -8,12 +8,9 @@
 
 ## Steps
 
-1. Find the [design directory](design-documents.md#location). On first use, create it and give the reminder about the pull request.
-
-DAVIDE: this should block on the user decision, right?
-
+1. Find the [design directory](design-documents.md#location). On first use, ask the user where to put it and wait for the answer. Then create it and give the reminder about the pull request.
 2. Read the input and the current documents.
-3. Write the What (as requirement) and the Why from the user. Propose the How where the user gave none.
+3. Write the What from the user as requirements, with the Why. Propose the How where the user gave none.
 4. Split the content into thematic files and remove duplicates.
 5. Update `README.md` and `open-questions.md`.
 6. Check the text for history, discarded choices, and future phases.

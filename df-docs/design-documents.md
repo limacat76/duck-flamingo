@@ -4,6 +4,8 @@
 
 **Requirement.** The default directory is `/df-docs` at the project root. The user can choose another directory.
 
+**Requirement.** On first use, the agent asks which directory to use, proposes `/df-docs`, and waits for the answer. It does not ask when the user named the directory in the command, or when the directory already exists.
+
 **Requirement.** The documentation recommends a directory under version control, so that the design keeps its history. It can be outside the target repository.
 
 **Requirement.** Everything in that directory is the working design.
@@ -59,15 +61,13 @@ The agent checks its text for these signals before it commits:
 
 **Requirement.** The agent writes the tags in the language of the documents, and understands them in other languages.
 
-**Proposal.** These are the tags in the tested languages. In any other language the agent translates them and uses one translation per tag.
+**Requirement.** These are the tags in the tested languages. In any other language the agent translates them and uses one translation per tag.
 
 | English | Italian | Chinese | Japanese |
 |---|---|---|---|
 | Requirement | Requisito | 需求 | 要件 |
 | Proposal | Proposta | 提案 | 提案 |
 | Why | Perché | 原因 | 理由 |
-
-DAVIDE: seems fine
 
 **Requirement.** When the user accepts a proposal, it becomes a requirement. When the user rejects it, the proposal is deleted.
 

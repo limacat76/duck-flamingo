@@ -20,13 +20,13 @@
 
 **Requirement.** The plugin contains skills only. It has no agent definition.
 
-**Proposal.** The plugin has no scripts and no hooks. Every step needs the agent's judgment or a plain git command.
-
-DAVIDE: ok
+**Requirement.** The plugin has no scripts and no hooks. Every step needs the agent's judgment or a plain git command.
 
 ## Files
 
-**Proposal.** The repository has this layout. The plugin runs in Claude Code and Grok Build.
+**Requirement.** The plugin runs in Claude Code and Grok Build.
+
+**Requirement.** The repository has this layout. The implementer can change it when a plugin format needs it.
 
 ```text
 .claude-plugin/plugin.json
@@ -42,7 +42,5 @@ docs/usage.md
 README.md
 LICENSE
 ```
-
-DAVIDE: i leave this to you
 
 **Requirement.** `README.md` and `docs/usage.md` say that it is better not to keep old design documents, and that `/df-docs` is removed before the pull request.
