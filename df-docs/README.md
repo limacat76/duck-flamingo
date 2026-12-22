@@ -4,7 +4,7 @@
 
 Duck Flamingo is a plugin. The plugin contains the skills for a design and feedback cycle: the agent writes the design, the user reviews it, and the agent updates it until the design is ready to implement.
 
-**Requirement** is a point the user asked for. **Proposal** is a choice still to confirm.
+**Requirement** is a point the user asked for. **Proposal** is a choice still to confirm. The tags are defined in [design documents](design-documents.md#tags).
 
 Read in this order.
 
@@ -17,5 +17,13 @@ Read in this order.
 7. [/duck-flamingo:review](review.md)
 8. [/duck-flamingo:handoff](handoff.md)
 9. [Open questions](open-questions.md)
+10. [To document](to-document.md). What the user documentation has to say.
+11. [To test](to-test.md). What to test during the implementation.
+
+## For the implementer
+
+When these documents do not specify something, do not stop to ask the user. Prove that your choice works, or implement the simplest solution. Report each choice at the end.
+
+## Feedback
 
 To give feedback, comment in these files or add a `FEEDBACK.md` here.

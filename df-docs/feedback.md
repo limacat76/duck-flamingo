@@ -12,7 +12,7 @@
 
 **Requirement.** Feedback is new files or comments in existing files.
 
-**Proposal.** The agent reads the diff, so every kind of change counts: `FEEDBACK.md`, an answer under a question, a line with the user's name such as `DAVIDE: ok`, or text the user rewrote or deleted.
+**Proposal.** The agent reads the diff, so every kind of change counts: `FEEDBACK.md`, an answer under a question, a note with the user's name such as `ANNA: ok`, or text the user rewrote or deleted.
 
 **Proposal.** Without a hash, the agent reads the uncommitted changes in the design directory. If there are none, it reads the last commit that changed the directory, unless that commit is a design commit by the agent. If it finds no feedback, it says so and stops.
 
@@ -23,14 +23,8 @@
 3. If the feedback asks for a test, run it and report the result.
 4. Run design.
 
-**Proposal.** The agent does not wait for a go-ahead between steps 2 and 4. A point that is unclear or contradicts another one becomes an open question, and the rest is applied.
+**Requirement.** The agent does not wait for a go-ahead between steps 2 and 4. A point that is unclear or contradicts another one becomes an open question, and the rest is applied.
 
-DAVIDE: ok
+**Requirement.** Uncommitted feedback is committed first, with the message `feedback`. Design deletes `FEEDBACK.md`, so without this commit the feedback would be lost.
 
-**Proposal.** Uncommitted feedback is committed first, with the message `feedback`. Design deletes `FEEDBACK.md`, so without this commit the feedback would be lost.
-
-DAVIDE: ok, we also specify this in the user documentation, maybe write a to-document.md with proposals on what to document as well.
-
-**Proposal.** Feedback that arrives after the implementation follows the same steps. It changes the design, not the code.
-
-DAVIDE: yes, precisely. The user may want to start fresh and let the architecture talk about itself instead of the prose. For documentation (to-document.md) we should state that duck-flamingo is antitethic to the up front design and grilling with direct questions, and to specs committed in the repository, following more the practices of Pstack.
+**Requirement.** Feedback that arrives after the implementation follows the same steps. It changes the design, not the code.

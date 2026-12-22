@@ -24,7 +24,7 @@ For each item the user chooses:
 | Choice | Effect |
 |---|---|
 | Specify it | Design adds the answer, or the question goes to `open-questions.md` |
-| Accept the risk | See [open question 3](open-questions.md) |
+| Accept the risk | Design adds a requirement that says the implementer chooses this part |
 | Hand it off | Runs [handoff](handoff.md) |
 
-**Requirement.** Review does not raise a topic that was handed off.
+**Requirement.** Review does not raise a topic that was handed off, or a part that a requirement leaves to the implementer.

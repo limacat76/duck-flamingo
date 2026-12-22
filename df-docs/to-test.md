@@ -1,0 +1,16 @@
+# To test
+
+Tests to run during the implementation.
+
+## Tags in other languages
+
+**Requirement.** Test the tags in English, Italian, Chinese, and Japanese, with subagents.
+
+**Proposal.** One subagent per language gets the skills and a small project, and runs design and then feedback. The test passes when:
+
+- the documents and the tags are in the language of the request
+- each tag has one translation in all the files
+- an accepted proposal becomes a requirement, and the feedback note is gone
+- no source file changed
+
+**Proposal.** One more subagent gets a design in Italian and feedback in English. The documents stay in Italian.
