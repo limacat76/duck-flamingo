@@ -14,9 +14,13 @@ What the user documentation has to say. `README.md` is the entry point. `docs/us
 
 **Proposal.** Each skill has one real example: what the user types, and what changes in `/df-docs`.
 
+DAVIDE: ok
+
 **Requirement.** Start the implementation in a new chat. It saves context tokens, and the topics that were handed off do not pollute the context.
 
 **Proposal.** Show the request for the new chat: "Implement the design in `/df-docs`."
+
+DAVIDE: ok
 
 **Requirement.** Uncommitted feedback is committed before the agent applies it, with the message `feedback`.
 
@@ -25,3 +29,5 @@ What the user documentation has to say. `README.md` is the entry point. `docs/us
 **Requirement.** When combining modes, type `/duck-flamingo:duck-flamingo-mode` first.
 
 **Proposal.** Explain how to give feedback: comments in the documents, `FEEDBACK.md`, or direct edits. Explain where the plugin remembers a different design directory, and how to change it.
+
+DAVIDE: ok

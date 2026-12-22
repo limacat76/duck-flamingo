@@ -67,6 +67,8 @@ The agent checks its text for these signals before it commits:
 | Proposal | Proposta | 提案 | 提案 |
 | Why | Perché | 原因 | 理由 |
 
+DAVIDE: seems fine
+
 **Requirement.** When the user accepts a proposal, it becomes a requirement. When the user rejects it, the proposal is deleted.
 
 ## Files

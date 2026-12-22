@@ -22,6 +22,8 @@
 
 **Proposal.** The plugin has no scripts and no hooks. Every step needs the agent's judgment or a plain git command.
 
+DAVIDE: ok
+
 ## Files
 
 **Proposal.** The repository has this layout. The plugin runs in Claude Code and Grok Build.
@@ -40,5 +42,7 @@ docs/usage.md
 README.md
 LICENSE
 ```
+
+DAVIDE: i leave this to you
 
 **Requirement.** `README.md` and `docs/usage.md` say that it is better not to keep old design documents, and that `/df-docs` is removed before the pull request.

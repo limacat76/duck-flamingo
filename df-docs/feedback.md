@@ -14,7 +14,11 @@
 
 **Proposal.** The agent reads the diff, so every kind of change counts: `FEEDBACK.md`, an answer under a question, a note with the user's name such as `ANNA: ok`, or text the user rewrote or deleted.
 
+DAVIDE: ok
+
 **Proposal.** Without a hash, the agent reads the uncommitted changes in the design directory. If there are none, it reads the last commit that changed the directory, unless that commit is a design commit by the agent. If it finds no feedback, it says so and stops.
+
+DAVIDE: ok
 
 ## Steps
 

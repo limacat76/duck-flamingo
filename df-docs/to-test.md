@@ -13,4 +13,8 @@ Tests to run during the implementation.
 - an accepted proposal becomes a requirement, and the feedback note is gone
 - no source file changed
 
+DAVIDE: ok
+
 **Proposal.** One more subagent gets a design in Italian and feedback in English. The documents stay in Italian.
+
+DAVIDE: 完璧
