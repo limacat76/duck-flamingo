@@ -2,6 +2,10 @@
 
 Tests to run during the implementation.
 
+## Model
+
+**Requirement.** Use Sonnet and Haiku at medium effort
+
 ## Tags in other languages
 
 **Requirement.** Test the tags in English, Italian, Chinese, and Japanese, with subagents.
