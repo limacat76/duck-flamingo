@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" width="160" height="160" alt="Duck Flamingo logo">
+</p>
+
 # Duck Flamingo
 
 Duck Flamingo is a plugin for Claude Code and Grok Build. It runs a design and feedback cycle: you describe what you want, the agent writes a short design, you comment on it, and the agent updates it until it is ready to implement.
