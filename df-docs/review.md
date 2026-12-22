@@ -29,10 +29,6 @@ For each change the user chooses:
 | Accept the risk | The document gets a requirement that says the implementer chooses this part |
 | Hand it off | Runs [handoff](handoff.md) |
 
-**Proposal.** After the ok, the change is written as a requirement, because the user accepted it. Review then commits, as [design](design.md) does.
+**Requirement.** After the ok, the change is written as a requirement, because the user accepted it. Review then commits, as [design](design.md) does.
 
-Davide: OK
-
-**Proposal.** When review finds nothing, it says so and stops.
-
-Davide: OK
+**Requirement.** When review finds nothing, it says so and stops.

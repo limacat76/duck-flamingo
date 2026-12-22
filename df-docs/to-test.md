@@ -6,7 +6,7 @@ Tests to run during the implementation.
 
 **Requirement.** Test the tags in English, Italian, Chinese, and Japanese, with subagents.
 
-**Requirement.** One subagent per language gets the skills and a small project, and runs design and then feedback. The test passes when:
+**Requirement.** One subagent per language gets the skills and a small project, and runs design and then feedback. The command names the design directory, because a subagent cannot ask the user for it. The test passes when:
 
 - the documents and the tags are in the language of the request
 - each tag has one translation in all the files

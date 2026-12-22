@@ -20,7 +20,7 @@
 
 **Requirement.** When the user chooses a directory other than `/df-docs`, the plugin remembers it for that project, at user level.
 
-**Proposal.** The choice is stored in `~/.duck-flamingo/projects.md`, one line per project:
+**Requirement.** The choice is stored in `~/.duck-flamingo/projects.md`, one line per project:
 
 ```text
 /Users/me/work/shop: /Users/me/designs/shop
@@ -30,8 +30,6 @@
 - The agent writes the line when the user names the directory, and tells the user. There is no setup command.
 - Each command looks for the directory in this order: the one named in the command, the line in the file, `/df-docs`.
 - A project that uses `/df-docs` has no line.
-
-DAVIDE: Ok
 
 **Why.** The target repository stays clean. Claude Code and Grok Build read the same file. A plain file also works when the memory of the harness is off.
 
