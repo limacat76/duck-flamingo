@@ -1,0 +1,9 @@
+{
+  "name": "duck-flamingo",
+  "version": "0.1.0",
+  "description": "Design and feedback cycle: the agent writes the design, you review it, and the agent updates it until it is ready to implement.",
+  "license": "MIT",
+  "skills": [
+    "./skills"
+  ]
+}

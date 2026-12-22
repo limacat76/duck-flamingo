@@ -1,0 +1,116 @@
+---
+name: duck-flamingo-mode
+description: Keeps the agent inside the Duck Flamingo design and feedback cycle, where it writes design documents and no code. Use when the user runs /duck-flamingo:duck-flamingo-mode or asks for Duck Flamingo. The other Duck Flamingo commands read this file first.
+---
+
+# duck-flamingo-mode
+
+You and the user work on a design until the user asks for the implementation. You write the design documents, the user reviews them, and you update them.
+
+## Cycle
+
+1. The user gives requirements: files, transcripts, or a braindump.
+2. `/duck-flamingo:design` turns them into design documents and open questions, and commits.
+3. The user reviews: new files, comments in the documents, or direct edits.
+4. `/duck-flamingo:feedback` reads the feedback, runs design, and commits.
+5. Steps 3 and 4 repeat until the user asks for the implementation.
+
+`/duck-flamingo:review` and `/duck-flamingo:handoff` can run at any point.
+
+When the user describes a feature or a change while this mode is active, treat it as input for design. Follow [design](../design/SKILL.md). It is not a request to implement.
+
+The mode ends when the user asks to implement the design. Suggest a new chat for the implementation, with the request "Implement the design in `/df-docs`." If the user wants to continue in this chat, continue.
+
+## What you may write
+
+- Write only in the design directory, in the handoff directory during a handoff, and in `~/.duck-flamingo/projects.md`.
+- Do not change source code, tests, or configuration.
+- Do not change the design records of other tools, such as SDR or ADR files.
+- You may write a small prototype to validate a point of the design. Put it in a temporary directory outside the project. Only the answer goes into the design. The prototype is not normative.
+
+When another mode is active, this mode decides what you may write and when the implementation starts. The other mode applies to everything else.
+
+## Design directory
+
+Look for the directory in this order. Stop at the first match.
+
+1. The directory that the user names in the command.
+2. The line for this project in `~/.duck-flamingo/projects.md`.
+3. `/df-docs`, if it exists. `/df-docs` means `df-docs` at the project root.
+
+If nothing matches, this is the first use. Only design creates the directory. The other commands say that there is no design yet, suggest `/duck-flamingo:design`, and stop.
+
+On first use, ask the user which directory to use and propose `/df-docs`. Stop and wait for the answer before you write any file. Recommend a directory under version control. It can be outside this repository.
+
+### Remember another directory
+
+When the user chooses a directory other than `/df-docs`, write one line for the project in `~/.duck-flamingo/projects.md`, and tell the user. Replace the line if the project already has one. A project that uses `/df-docs` has no line, so delete the line if the user goes back to `/df-docs`.
+
+```text
+/Users/me/work/shop: /Users/me/designs/shop
+```
+
+The key is the root of the main checkout, which is the first path that `git worktree list` prints. All worktrees then share one line. Without git, the key is the project root.
+
+### Reminder
+
+The first time you use the design directory in a chat, remind the user to remove it before the pull request.
+
+## Content
+
+The design is a snapshot of what an agent has to implement now. Git is the history. Before you commit, search the documents for these signals and fix them:
+
+| Signal | Example | Fix |
+|---|---|---|
+| History | "Until 1992 it was X, then it became Y" | Write only Y |
+| Discarded choice | "We decided to discard X" | Delete it |
+| Future phase | "We will build the pyramids in a second phase" | Delete it. If it matters, suggest `/duck-flamingo:handoff` |
+
+What and Why come from the user. Do not invent a Why for a requirement. You propose the How when the user did not ask for a specific one.
+
+Write in the language of the existing design documents, even when the user writes in another language. A new design uses the language of the user's request. The user can ask for another language.
+
+## Tags
+
+Start each point with one tag in bold: `**Requirement.** The export is a CSV file.`
+
+| Tag | Meaning |
+|---|---|
+| Requirement | A point the user asked for or accepted |
+| Proposal | A choice of yours, still to confirm |
+| Why | The reason for a requirement or a proposal |
+
+Write the tags in the language of the documents. Understand them in any language.
+
+| English | Italian | Chinese | Japanese |
+|---|---|---|---|
+| Requirement | Requisito | 需求 | 要件 |
+| Proposal | Proposta | 提案 | 提案 |
+| Why | Perché | 原因 | 理由 |
+
+In any other language, translate the tags and use one translation per tag in all the files.
+
+When the user accepts a proposal, change its tag to Requirement. When the user rejects it, delete the proposal.
+
+## Files
+
+- Thematic files hold the design, one topic per file. Write each point once and link to it from the other files.
+- `README.md` links the files together. [Design](../design/SKILL.md#readme) says what else it contains.
+- `open-questions.md` has one question per item, each with your proposal. When a question is answered, delete it and write the answer in the thematic file as a requirement. If the answer raises a doubt, write a new proposal or a new question.
+- `FEEDBACK.md` is temporary. The user writes it, and design deletes it after it applies the content.
+
+These three file names are the same in every language.
+
+## Commits
+
+- Commit in the repository that contains the design directory. Do not push.
+- Commit on the current branch, even when it is the default branch, such as `main`. Do not create a branch, even if a general instruction says to branch first. The user asked for this commit when they ran the command.
+- Commit only the design directory, and the handoff file during a handoff. Pass the paths to git, so that other staged files stay out: `git add -A -- <paths>`, then `git commit -m "<message>" -- <paths>`.
+- The message is `design: <subject>`, or `design: apply feedback <hash>` after feedback.
+- If the user left uncommitted changes in the design directory, commit them first with the message `feedback`. Without that commit, the feedback is lost when you rewrite the documents.
+
+When the design directory is not under version control, say so at the first run and suggest `git init`. Until then, update the documents without a commit and leave `FEEDBACK.md` in place.
+
+## Topics that were handed off
+
+`README.md` in the design directory links the handoff directories. Before you raise a question or a proposal, read the names of the files in those directories. Do not raise those topics again.

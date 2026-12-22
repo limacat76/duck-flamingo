@@ -1,0 +1,35 @@
+---
+name: design
+description: Turns files, transcripts, or a braindump into Duck Flamingo design documents with requirements, proposals, and open questions. Use when the user runs /duck-flamingo:design or asks Duck Flamingo to write or update the design.
+---
+
+# /duck-flamingo:design
+
+Read [duck-flamingo-mode](../duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
+
+The input is what the user passes or says in the chat, the current design documents, and the current code if there is any.
+
+## Steps
+
+1. Find the design directory. On first use, ask for it and wait for the answer. Then create it.
+2. Read the input and the current documents. If the project has code, read the parts that the input touches, and start the design from what the code does now. Do not describe behavior that stays the same.
+3. Write the What from the user as requirements, with the Why that the user gave. Propose the How where the user gave none.
+4. Split the content into thematic files and remove duplicates.
+5. Update `README.md` and `open-questions.md`.
+6. Check the text for history, discarded choices, and future phases.
+7. Delete `FEEDBACK.md` and the feedback notes inside the documents. Rewrite each note first as a requirement, a proposal, or a specification block such as a table.
+8. Commit the design.
+
+Run steps 3 to 8 every time.
+
+End with a short summary in the chat: what changed, and which questions are open.
+
+## README
+
+The `README.md` of the design directory contains these parts, in the language of the documents:
+
+- A reminder at the top to remove the design directory before the pull request.
+- One or two sentences about what the product or the change is.
+- Links to all the other files, in reading order.
+- A section for the implementer that says: "When these documents do not specify something, do not stop to ask the user. Prove that your choice works, or implement the simplest solution. Report each choice at the end."
+- A link to the handoff directory, if there is one. Do not describe the topics in it.
