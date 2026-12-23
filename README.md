@@ -34,7 +34,7 @@ Duck Flamingo replaces the interview about the requirements. It comes before you
 
 ```text
 /plugin marketplace add limacat76/duck-flamingo
-/plugin install duck-flamingo@duck-flamingo
+/plugin install df@duck-flamingo
 ```
 
 ## Install in Grok Build
@@ -49,13 +49,13 @@ Without `--trust`, Grok shows the source and stops. After the install, start a n
 
 | Command | What it does |
 |---|---|
-| `/duck-flamingo:design` | Turns your notes into requirements, proposals, and open questions |
-| `/duck-flamingo:feedback` | Reads your comments and updates the design |
-| `/duck-flamingo:review` | Finds what the design leaves unspecified, or where it contradicts itself |
-| `/duck-flamingo:handoff` | Takes a topic out of the design and saves it for later |
-| `/duck-flamingo:duck-flamingo-mode` | Keeps the agent in the cycle for the whole chat |
+| `/df:design` | Turns your notes into requirements, proposals, and open questions |
+| `/df:feedback` | Reads your comments and updates the design |
+| `/df:review` | Finds what the design leaves unspecified, or where it contradicts itself |
+| `/df:handoff` | Takes a topic out of the design and saves it for later |
+| `/df:duck-flamingo-mode` | Keeps the agent in the cycle for the whole chat |
 
-Start with `/duck-flamingo:design` and a description of what you want. [docs/usage.md](docs/usage.md) shows each command with an example.
+Start with `/df:design` and a description of what you want. [docs/usage.md](docs/usage.md) shows each command with an example.
 
 ## License
 

@@ -1,13 +1,13 @@
 ---
 name: feedback
-description: Reads the user's feedback on Duck Flamingo design documents, from a commit or from uncommitted changes, and then updates the design. Use when the user runs /duck-flamingo:feedback, with or without a commit hash, or asks Duck Flamingo to apply feedback.
+description: Reads the user's feedback on Duck Flamingo design documents, from a commit or from uncommitted changes, and then updates the design. Use when the user runs /df:feedback, with or without a commit hash, or asks Duck Flamingo to apply feedback.
 ---
 
-# /duck-flamingo:feedback
+# /df:feedback
 
 Read [duck-flamingo-mode](../duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
 
-The user can pass the hash of the commit that contains the feedback: `/duck-flamingo:feedback 88a0333`.
+The user can pass the hash of the commit that contains the feedback: `/df:feedback 88a0333`.
 
 ## Find the feedback
 

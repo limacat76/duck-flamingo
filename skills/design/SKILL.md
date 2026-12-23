@@ -1,9 +1,9 @@
 ---
 name: design
-description: Turns files, transcripts, or a braindump into Duck Flamingo design documents with requirements, proposals, and open questions. Use when the user runs /duck-flamingo:design or asks Duck Flamingo to write or update the design.
+description: Turns files, transcripts, or a braindump into Duck Flamingo design documents with requirements, proposals, and open questions. Use when the user runs /df:design or asks Duck Flamingo to write or update the design.
 ---
 
-# /duck-flamingo:design
+# /df:design
 
 Read [duck-flamingo-mode](../duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
 

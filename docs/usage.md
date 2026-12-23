@@ -2,14 +2,14 @@
 
 The examples come from real test sessions. The project is `todo.py`, a small command-line task list.
 
-Always type the full command name, with the `duck-flamingo:` prefix. Your agent can have its own `/design`, `/feedback`, or `/review`.
+Always type the full command name, with the `df:` prefix. Your agent can have its own `/design`, `/feedback`, or `/review`.
 
-## `/duck-flamingo:design`: write the design
+## `/df:design`: write the design
 
 Pass a description, a transcript, or the path of a file with your notes.
 
 ```text
-/duck-flamingo:design todo.py needs an export to CSV, so I can open my tasks in a spreadsheet. The columns are text and done. Tasks also need a due date.
+/df:design todo.py needs an export to CSV, so I can open my tasks in a spreadsheet. The columns are text and done. Tasks also need a due date.
 ```
 
 The first time, the agent asks which directory to use and proposes `/df-docs`. After you answer, it writes and commits these files:
@@ -41,7 +41,7 @@ For example, `df-docs/csv-export.md` contains:
 
 The documents use the language of your request.
 
-## `/duck-flamingo:feedback`: update the design
+## `/df:feedback`: update the design
 
 Give your feedback in any of these ways:
 
@@ -58,7 +58,7 @@ ANNA: no, I want it on the screen by default, and a file with --output
 In `open-questions.md`, the user also writes `ANNA: ok` under "Is the due date optional?". Then the user commits the changes and passes the hash:
 
 ```text
-/duck-flamingo:feedback 0d516c7
+/df:feedback 0d516c7
 ```
 
 The agent reports each point in the chat and updates the documents. The comments are gone, the answered questions leave `open-questions.md`, and `df-docs/csv-export.md` now contains:
@@ -71,10 +71,10 @@ The commit is `design: apply feedback 0d516c7`.
 
 You do not have to commit your feedback first. Without a hash, the agent reads your uncommitted changes in the design directory. It commits them with the message `feedback` before it applies them, so that your comments stay in git.
 
-## `/duck-flamingo:review`: check the design
+## `/df:review`: check the design
 
 ```text
-/duck-flamingo:review
+/df:review
 ```
 
 The agent looks for two things: gaps where two implementers could build things that behave differently, and documents that contradict each other. It does not list possible errors or edge cases. Those are cheaper to find in running code.
@@ -89,12 +89,12 @@ In the example, a requirement in `csv-export.md` says that the due date is not e
 
 If the agent finds nothing, it says so and stops.
 
-## `/duck-flamingo:handoff`: take a topic out
+## `/df:handoff`: take a topic out
 
 Use handoff when you do not want to deal with a topic now. The topic can be a feature you asked for, or a problem that the agent found.
 
 ```text
-/duck-flamingo:handoff the due date
+/df:handoff the due date
 ```
 
 The agent asks where to put the file and proposes `/df-handoff/handoff-due-date.md`. You can name any other directory. After you answer:
@@ -111,17 +111,17 @@ A handoff file says what you want and why, if you gave a reason. It describes ho
 
 Before the pull request, move the files to where your team tracks future work. There is no fixed rule: you can also leave the directory in the repository.
 
-## `/duck-flamingo:duck-flamingo-mode`: stay in the cycle
+## `/df:duck-flamingo-mode`: stay in the cycle
 
 The four commands above load these rules on their own. Use the mode when you want to talk about the design without typing a command each time.
 
 ```text
-/duck-flamingo:duck-flamingo-mode todo.py needs a command that deletes a task.
+/df:duck-flamingo-mode todo.py needs a command that deletes a task.
 ```
 
 The agent treats the request as input for the design. It writes `df-docs/task-deletion.md` and leaves `todo.py` as it is. The mode lasts until you ask for the implementation.
 
-To combine it with another mode, such as `poteto-mode`, type `/duck-flamingo:duck-flamingo-mode` first. With two commands in one message, `claude -p` in Claude Code 2.1.355 loaded only the first one. Duck Flamingo then decides what the agent may write and when the implementation starts. The other mode applies to everything else.
+To combine it with another mode, such as `poteto-mode`, type `/df:duck-flamingo-mode` first. With two commands in one message, `claude -p` in Claude Code 2.1.355 loaded only the first one. Duck Flamingo then decides what the agent may write and when the implementation starts. The other mode applies to everything else.
 
 ## Start the implementation
 
@@ -140,7 +140,7 @@ Before you open the pull request, remove `/df-docs`. It is better not to keep ol
 Name the directory in the command, or when the agent asks:
 
 ```text
-/duck-flamingo:design in design-notes. todo.py needs a command that deletes a task.
+/df:design in design-notes. todo.py needs a command that deletes a task.
 ```
 
 A directory under version control keeps the history of the design. It can be in another repository.

@@ -1,6 +1,6 @@
 ---
 name: duck-flamingo-mode
-description: Keeps the agent inside the Duck Flamingo design and feedback cycle, where it writes design documents and no code. Use when the user runs /duck-flamingo:duck-flamingo-mode or asks for Duck Flamingo. The other Duck Flamingo commands read this file first.
+description: Keeps the agent inside the Duck Flamingo design and feedback cycle, where it writes design documents and no code. Use when the user runs /df:duck-flamingo-mode or asks for Duck Flamingo. The other Duck Flamingo commands read this file first.
 ---
 
 # duck-flamingo-mode
@@ -10,12 +10,12 @@ You and the user work on a design until the user asks for the implementation. Yo
 ## Cycle
 
 1. The user gives requirements: files, transcripts, or a braindump.
-2. `/duck-flamingo:design` turns them into design documents and open questions, and commits.
+2. `/df:design` turns them into design documents and open questions, and commits.
 3. The user reviews: new files, comments in the documents, or direct edits.
-4. `/duck-flamingo:feedback` reads the feedback, runs design, and commits.
+4. `/df:feedback` reads the feedback, runs design, and commits.
 5. Steps 3 and 4 repeat until the user asks for the implementation.
 
-`/duck-flamingo:review` and `/duck-flamingo:handoff` can run at any point.
+`/df:review` and `/df:handoff` can run at any point.
 
 When the user describes a feature or a change while this mode is active, treat it as input for design. Follow [design](../design/SKILL.md). It is not a request to implement.
 
@@ -38,7 +38,7 @@ Look for the directory in this order. Stop at the first match.
 2. The line for this project in `~/.duck-flamingo/projects.md`.
 3. `/df-docs`, if it exists. `/df-docs` means `df-docs` at the project root.
 
-If nothing matches, this is the first use. Only design creates the directory. The other commands say that there is no design yet, suggest `/duck-flamingo:design`, and stop.
+If nothing matches, this is the first use. Only design creates the directory. The other commands say that there is no design yet, suggest `/df:design`, and stop.
 
 On first use, ask the user which directory to use and propose `/df-docs`. Stop and wait for the answer before you write any file. Recommend a directory under version control. It can be outside this repository.
 
@@ -64,7 +64,7 @@ The design is a snapshot of what an agent has to implement now. Git is the histo
 |---|---|---|
 | History | "Until 1992 it was X, then it became Y" | Write only Y |
 | Discarded choice | "We decided to discard X" | Delete it |
-| Future phase | "We will build the pyramids in a second phase" | Delete it. If it matters, suggest `/duck-flamingo:handoff` |
+| Future phase | "We will build the pyramids in a second phase" | Delete it. If it matters, suggest `/df:handoff` |
 
 What and Why come from the user. Do not invent a Why for a requirement. You propose the How when the user did not ask for a specific one.
 
