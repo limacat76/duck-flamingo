@@ -4,7 +4,7 @@ The examples come from real test sessions. The project is `todo.py`, a small com
 
 Always type the full command name, with the `df:` prefix. Your agent can have its own `/design`, `/feedback`, or `/review`.
 
-## `/df:design`: write the design
+## `/df:design`: write the design 🦆
 
 Pass a description, a transcript, or the path of a file with your notes.
 
@@ -41,7 +41,7 @@ For example, `df-docs/csv-export.md` contains:
 
 The documents use the language of your request.
 
-## `/df:feedback`: update the design
+## `/df:feedback`: update the design 🦩
 
 Give your feedback in any of these ways:
 
@@ -93,10 +93,10 @@ When the design has no open questions, no unconfirmed proposals, and at least fo
 
 ## `/df:handoff`: take a topic out
 
-Use handoff when you do not want to deal with a topic now. The topic can be a feature you asked for, or a problem that the agent found.
+Use handoff when you do not want to deal with a topic right now. The topic can be a feature you asked for, or a problem that the agent found.
 
 ```text
-/df:handoff the due date
+/df:handoff the problem about the due date
 ```
 
 The agent asks where to put the file and proposes `df-handoff/handoff-due-date.md`. You can name any other directory. After you answer:
@@ -112,18 +112,6 @@ The agent does not raise the topic again, in this chat or in a new one.
 A handoff file says what you want and why, if you gave a reason. It describes how to build it only in broad terms, because the code will have changed when someone resumes the topic.
 
 Before the pull request, move the files to where your team tracks future work. There is no fixed rule: you can also leave the directory in the repository.
-
-## `/df:duck-flamingo-mode`: stay in the cycle
-
-The four commands above load these rules on their own. Use the mode when you want to talk about the design without typing a command each time.
-
-```text
-/df:duck-flamingo-mode todo.py needs a command that deletes a task.
-```
-
-The agent treats the request as input for the design. It writes `df-docs/task-deletion.md` and leaves `todo.py` as it is. The mode lasts until you ask for the implementation.
-
-To combine it with another mode, such as `poteto-mode`, type `/df:duck-flamingo-mode` first. With two commands in one message, `claude -p` in Claude Code 2.1.355 loaded only the first one. Duck Flamingo then decides what the agent may write and when the implementation starts. The other mode applies to everything else.
 
 ## Start the implementation
 

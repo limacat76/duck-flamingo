@@ -4,13 +4,21 @@
 
 # Duck Flamingo
 
-Duck Flamingo is a plugin for Claude Code and Grok Build. It runs a design and feedback cycle: you describe what you want, the agent writes a short design, you comment on it, and the agent updates it until it is ready to implement.
+Duck Flamingo is a plugin for Claude Code and Grok Build.
 
-The design is a set of Markdown files in `df-docs/`, at the root of your project. The agent writes no product code during the cycle.
+It runs a design and feedback cycle:
+- you describe what you want
+- the agent writes a short design
+- you comment with your feedback on it and promote the proposals to requirements 
+- the agent updates the design until it is ready to implement.
+
+That's it!
+
+The design is a set of Markdown files in `df-docs/`, at the root of your project. The agent writes no product code during the cycle. Before a pr you remove the `df-docs/` directory.
 
 ## Why
 
-Duck Flamingo is a lean approach: reach a first version as soon as possible, then iterate on the design.
+Duck Flamingo is a lean approach: reach a first mvp version of your code as soon as possible, then iterate on the design.
 
 With coding agents, changing the system is cheap. A design does not have to foresee every error before there is code to run, test, and measure. You correct a wrong choice in the next pull request.
 
@@ -24,11 +32,11 @@ Its practices are closer to those of [pstack](https://github.com/cursor/plugins/
 
 ## Where it fits
 
-Duck Flamingo replaces the interview about the requirements. It comes before your implementation process, such as the spec and TDD cycle of [obra/superpowers](https://github.com/obra/superpowers), or `poteto-mode` in pstack.
+Duck Flamingo replaces the interview about the requirements. It comes before your implementation process, such as the plan+TDD cycle of [obra/superpowers](https://github.com/obra/superpowers), or asking `poteto-mode` in pstack to implement your design.
 
 ## Remove the design before the pull request
 
-`df-docs/` is a working design, not documentation. Remove it before you open the pull request, and do not keep old design documents. After the implementation, you can start fresh and let the architecture speak for itself. Git keeps the history of the design if you need it.
+`df-docs/` is a working design, not documentation. Remove it before you open the pull request, and do not keep old design documents, at least not inside your project. After the implementation of a pr or a feature, you can start fresh and let the architecture speak for itself. Git keeps the history of the design if you need it.
 
 ## Install in Claude Code
 
