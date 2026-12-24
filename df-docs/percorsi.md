@@ -4,9 +4,9 @@
 
 **Perché.** `/df-docs` sembra un comando, oppure una directory nella root del sistema.
 
-**Proposta.** La stessa regola vale per la directory di handoff: `df-handoff/` al posto di `/df-handoff`.
+**Requisito.** La stessa regola vale per la directory di handoff: `df-handoff/` al posto di `/df-handoff`.
 
-**Proposta.** `skills/duck-flamingo-mode/SKILL.md` definisce il percorso una volta: `df-docs/` è una directory nella root del progetto.
+**Requisito.** `skills/duck-flamingo-mode/SKILL.md` definisce il percorso una volta: `df-docs/` è una directory nella root del progetto.
 
 I file che contengono i percorsi da cambiare:
 
