@@ -12,7 +12,7 @@ Pass a description, a transcript, or the path of a file with your notes.
 /df:design todo.py needs an export to CSV, so I can open my tasks in a spreadsheet. The columns are text and done. Tasks also need a due date.
 ```
 
-The first time, the agent asks which directory to use and proposes `/df-docs`. After you answer, it writes and commits these files:
+The first time, the agent asks which directory to use and proposes `df-docs/`. After you answer, it writes and commits these files:
 
 ```text
 df-docs/README.md
@@ -81,7 +81,7 @@ The agent looks for two things: gaps where two implementers could build things t
 
 In the example, a requirement in `csv-export.md` says that the due date is not exported, but the table below it still has a `due` column. The agent shows the contradiction and the text it would write, and changes no file. You choose:
 
-| Your answer | What changes in `/df-docs` |
+| Your answer | What changes in `df-docs/` |
 |---|---|
 | Ok | The change goes into the document as a requirement. Here, the `due` row leaves the table |
 | Accept the risk | The document says that the implementer chooses this part |
@@ -97,7 +97,7 @@ Use handoff when you do not want to deal with a topic now. The topic can be a fe
 /df:handoff the due date
 ```
 
-The agent asks where to put the file and proposes `/df-handoff/handoff-due-date.md`. You can name any other directory. After you answer:
+The agent asks where to put the file and proposes `df-handoff/handoff-due-date.md`. You can name any other directory. After you answer:
 
 - `df-handoff/handoff-due-date.md` contains all the requirements of the topic
 - `df-docs/due-date.md` is gone, and `csv-export.md` no longer has the `due` column
@@ -128,12 +128,12 @@ To combine it with another mode, such as `poteto-mode`, type `/df:duck-flamingo-
 When the design is ready, open a new chat and type:
 
 ```text
-Implement the design in `/df-docs`.
+Implement the design in `df-docs/`.
 ```
 
 A new chat saves context tokens, and the topics you handed off do not distract the agent.
 
-Before you open the pull request, remove `/df-docs`. It is better not to keep old design documents: they describe what you wanted before the code existed.
+Before you open the pull request, remove `df-docs/`. It is better not to keep old design documents: they describe what you wanted before the code existed.
 
 ## Use another design directory
 
@@ -151,4 +151,4 @@ The agent remembers the choice in `~/.duck-flamingo/projects.md`, with one line 
 /Users/me/work/shop: /Users/me/designs/shop
 ```
 
-To change the directory, name the new one in a command or edit the line. To go back to `/df-docs`, delete the line.
+To change the directory, name the new one in a command or edit the line. To go back to `df-docs/`, delete the line.

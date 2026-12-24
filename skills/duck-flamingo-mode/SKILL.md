@@ -19,7 +19,7 @@ You and the user work on a design until the user asks for the implementation. Yo
 
 When the user describes a feature or a change while this mode is active, treat it as input for design. Follow [design](../design/SKILL.md). It is not a request to implement.
 
-The mode ends when the user asks to implement the design. Suggest a new chat for the implementation, with the request "Implement the design in `/df-docs`." If the user wants to continue in this chat, continue.
+The mode ends when the user asks to implement the design. Suggest a new chat for the implementation, with the request "Implement the design in `df-docs/`." If the user wants to continue in this chat, continue.
 
 ## What you may write
 
@@ -36,15 +36,15 @@ Look for the directory in this order. Stop at the first match.
 
 1. The directory that the user names in the command.
 2. The line for this project in `~/.duck-flamingo/projects.md`.
-3. `/df-docs`, if it exists. `/df-docs` means `df-docs` at the project root.
+3. `df-docs/`, if it exists. `df-docs/` is a directory at the project root.
 
 If nothing matches, this is the first use. Only design creates the directory. The other commands say that there is no design yet, suggest `/df:design`, and stop.
 
-On first use, ask the user which directory to use and propose `/df-docs`. Stop and wait for the answer before you write any file. Recommend a directory under version control. It can be outside this repository.
+On first use, ask the user which directory to use and propose `df-docs/`. Stop and wait for the answer before you write any file. Recommend a directory under version control. It can be outside this repository.
 
 ### Remember another directory
 
-When the user chooses a directory other than `/df-docs`, write one line for the project in `~/.duck-flamingo/projects.md`, and tell the user. Replace the line if the project already has one. A project that uses `/df-docs` has no line, so delete the line if the user goes back to `/df-docs`.
+When the user chooses a directory other than `df-docs/`, write one line for the project in `~/.duck-flamingo/projects.md`, and tell the user. Replace the line if the project already has one. A project that uses `df-docs/` has no line, so delete the line if the user goes back to `df-docs/`.
 
 ```text
 /Users/me/work/shop: /Users/me/designs/shop
