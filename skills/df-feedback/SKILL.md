@@ -1,13 +1,13 @@
 ---
-name: feedback
-description: Reads the user's feedback on Duck Flamingo design documents, from a commit or from uncommitted changes, and then updates the design. Use when the user runs /df:feedback, with or without a commit hash, or asks Duck Flamingo to apply feedback.
+name: df-feedback
+description: Reads the user's feedback on Duck Flamingo design documents, from a commit or from uncommitted changes, and then updates the design. Use when the user runs /df:df-feedback, with or without a commit hash, or asks Duck Flamingo to apply feedback.
 ---
 
-# /df:feedback
+# /df:df-feedback
 
-Read [duck-flamingo-mode](../duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
+Read [df-duck-flamingo-mode](../df-duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
 
-The user can pass the hash of the commit that contains the feedback: `/df:feedback 88a0333`.
+The user can pass the hash of the commit that contains the feedback: `/df:df-feedback 88a0333`.
 
 ## Find the feedback
 
@@ -25,7 +25,7 @@ Every kind of change in the diff counts: `FEEDBACK.md`, an answer under a questi
 1. Read the feedback and the documents it refers to.
 2. Report each point in the chat, with what it changes.
 3. If the feedback asks for a test, run it and report the result.
-4. Follow [design](../design/SKILL.md) from step 3. The commit message is `design: apply feedback <hash>`, with the short hash of the feedback commit.
+4. Follow [df-design](../df-design/SKILL.md) from step 3. The commit message is `design: apply feedback <hash>`, with the short hash of the feedback commit.
 
 Do not wait for a go-ahead between these steps. If a point is unclear or contradicts another one, write it as an open question and apply the rest. The question describes the choice that is open. It does not quote the feedback or say who asked for what.
 

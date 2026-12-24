@@ -1,11 +1,11 @@
 ---
-name: design
-description: Turns files, transcripts, or a braindump into Duck Flamingo design documents with requirements, proposals, and open questions. Use when the user runs /df:design or asks Duck Flamingo to write or update the design.
+name: df-design
+description: Turns files, transcripts, or a braindump into Duck Flamingo design documents with requirements, proposals, and open questions. Use when the user runs /df:df-design or asks Duck Flamingo to write or update the design.
 ---
 
-# /df:design
+# /df:df-design
 
-Read [duck-flamingo-mode](../duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
+Read [df-duck-flamingo-mode](../df-duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
 
 The input is what the user passes or says in the chat, the current design documents, and the current code if there is any.
 
@@ -22,12 +22,12 @@ The input is what the user passes or says in the chat, the current design docume
 
 Run steps 3 to 8 every time.
 
-End with a short summary in the chat: what changed, and all the [open points](../duck-flamingo-mode/SKILL.md#open-points).
+End with a short summary in the chat: what changed, and all the [open points](../df-duck-flamingo-mode/SKILL.md#open-points).
 
-If there are no open points and the design has at least four thematic files, without counting `README.md` and `open-questions.md`, suggest `/df:review` in the last line of the summary. Write one sentence in the language of the chat:
+If there are no open points and the design has at least four thematic files, without counting `README.md` and `open-questions.md`, suggest `/df:df-review` in the last line of the summary. Write one sentence in the language of the chat:
 
 ```text
-There are no open points and the design has 5 files: if you want, `/df:review` looks for gaps and contradictions before the implementation.
+There are no open points and the design has 5 files: if you want, `/df:df-review` looks for gaps and contradictions before the implementation.
 ```
 
 Do not wait for an answer, and do not start the review yourself. Do not repeat the suggestion if the review already ran in this chat and no requirement has changed since then.
