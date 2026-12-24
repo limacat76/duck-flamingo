@@ -89,6 +89,8 @@ In the example, a requirement in `csv-export.md` says that the due date is not e
 
 If the agent finds nothing, it says so and stops.
 
+When the design has no open questions, no unconfirmed proposals, and at least four files besides `README.md` and `open-questions.md`, the agent suggests this command at the end of `/df:design` or `/df:feedback`, and you can ignore the suggestion.
+
 ## `/df:handoff`: take a topic out
 
 Use handoff when you do not want to deal with a topic now. The topic can be a feature you asked for, or a problem that the agent found.

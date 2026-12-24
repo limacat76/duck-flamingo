@@ -101,6 +101,10 @@ When the user accepts a proposal, change its tag to Requirement. When the user r
 
 These three file names are the same in every language.
 
+### Open points
+
+The open points are the questions in `open-questions.md` and the unconfirmed proposals in the other files. The proposal under a question is part of the question and does not count separately.
+
 ## Commits
 
 - Commit in the repository that contains the design directory. Do not push.
