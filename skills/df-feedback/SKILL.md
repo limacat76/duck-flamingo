@@ -5,7 +5,7 @@ description: Reads the user's feedback on Duck Flamingo design documents, from a
 
 # /df:df-feedback
 
-Read [df-duck-flamingo-mode](../df-duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
+Read [df-mode](../df-mode/SKILL.md) first. Its rules apply to every step.
 
 The user can pass the hash of the commit that contains the feedback: `/df:df-feedback 88a0333`.
 

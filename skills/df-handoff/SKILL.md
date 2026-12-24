@@ -5,7 +5,7 @@ description: Takes a topic out of a Duck Flamingo design, writes it to a handoff
 
 # /df:df-handoff
 
-Read [df-duck-flamingo-mode](../df-duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
+Read [df-mode](../df-mode/SKILL.md) first. Its rules apply to every step.
 
 The topic is usually a feature that the user asked for. It can also be a problem that you found, such as a possible bug. If the user does not name the topic, it is the last one you raised.
 

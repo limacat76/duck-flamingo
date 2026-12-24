@@ -1,9 +1,9 @@
 ---
-name: df-duck-flamingo-mode
-description: Keeps the agent inside the Duck Flamingo design and feedback cycle, where it writes design documents and no code. Use when the user runs /df:df-duck-flamingo-mode or asks for Duck Flamingo. The other Duck Flamingo commands read this file first.
+name: df-mode
+description: Keeps the agent inside the Duck Flamingo design and feedback cycle, where it writes design documents and no code. Use when the user runs /df:df-mode or asks for Duck Flamingo. The other Duck Flamingo commands read this file first.
 ---
 
-# df-duck-flamingo-mode
+# df-mode
 
 You and the user work on a design until the user asks for the implementation. You write the design documents, the user reviews them, and you update them.
 

@@ -5,7 +5,7 @@ description: Turns files, transcripts, or a braindump into Duck Flamingo design 
 
 # /df:df-design
 
-Read [df-duck-flamingo-mode](../df-duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
+Read [df-mode](../df-mode/SKILL.md) first. Its rules apply to every step.
 
 The input is what the user passes or says in the chat, the current design documents, and the current code if there is any.
 
@@ -22,7 +22,7 @@ The input is what the user passes or says in the chat, the current design docume
 
 Run steps 3 to 8 every time.
 
-End with a short summary in the chat: what changed, and all the [open points](../df-duck-flamingo-mode/SKILL.md#open-points).
+End with a short summary in the chat: what changed, and all the [open points](../df-mode/SKILL.md#open-points).
 
 If there are no open points and the design has at least four thematic files, without counting `README.md` and `open-questions.md`, suggest `/df:df-review` in the last line of the summary. Write one sentence in the language of the chat:
 
