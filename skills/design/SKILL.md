@@ -22,7 +22,15 @@ The input is what the user passes or says in the chat, the current design docume
 
 Run steps 3 to 8 every time.
 
-End with a short summary in the chat: what changed, and which questions are open.
+End with a short summary in the chat: what changed, and all the [open points](../duck-flamingo-mode/SKILL.md#open-points).
+
+If there are no open points and the design has at least four thematic files, without counting `README.md` and `open-questions.md`, suggest `/df:review` in the last line of the summary. Write one sentence in the language of the chat:
+
+```text
+There are no open points and the design has 5 files: if you want, `/df:review` looks for gaps and contradictions before the implementation.
+```
+
+Do not wait for an answer, and do not start the review yourself. Do not repeat the suggestion if the review already ran in this chat and no requirement has changed since then.
 
 ## README
 
