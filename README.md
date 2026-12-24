@@ -61,7 +61,7 @@ Without `--trust`, Grok shows the source and stops. After the install, start a n
 | `/df:df-feedback` | Reads your comments and updates the design |
 | `/df:df-review` | Finds what the design leaves unspecified, or where it contradicts itself |
 | `/df:df-handoff` | Takes a topic out of the design and saves it for later |
-| `/df:df-duck-flamingo-mode` | Keeps the agent in the cycle for the whole chat |
+| `/df:df-mode` | Keeps the agent in the cycle for the whole chat |
 
 Start with `/df:df-design` and a description of what you want. [docs/usage.md](docs/usage.md) shows each command with an example.
 

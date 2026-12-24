@@ -5,7 +5,7 @@ description: Reads Duck Flamingo design documents with a critical eye and propos
 
 # /df:df-review
 
-Read [df-duck-flamingo-mode](../df-duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
+Read [df-mode](../df-mode/SKILL.md) first. Its rules apply to every step.
 
 ## What to report
 
