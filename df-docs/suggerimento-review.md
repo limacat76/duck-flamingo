@@ -25,6 +25,8 @@ There are no open points and the design has 5 files: if you want, `/df:review` l
 
 **Requisito.** Un punto aperto è una domanda in `open-questions.md` oppure una proposta non confermata in un file tematico.
 
-**Proposta.** Il riepilogo finale di `/df:design` elenca tutti i punti aperti: le domande e le proposte da confermare. In `skills/design/SKILL.md` la frase sul riepilogo cambia di conseguenza, e `skills/duck-flamingo-mode/SKILL.md` contiene la definizione di punto aperto.
+**Requisito.** Il riepilogo finale di `/df:design` elenca tutti i punti aperti: le domande e le proposte da confermare. In `skills/design/SKILL.md` la frase sul riepilogo cambia di conseguenza, e `skills/duck-flamingo-mode/SKILL.md` contiene la definizione di punto aperto.
+
+Secondo te è meglio specificare "le domande in open-questions.md e le proposte negli altri file"?
 
 **Perché.** Una proposta non confermata blocca il suggerimento, quindi l'utente deve vederla nel riepilogo.
