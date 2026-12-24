@@ -6,7 +6,7 @@
 
 Duck Flamingo is a plugin for Claude Code and Grok Build. It runs a design and feedback cycle: you describe what you want, the agent writes a short design, you comment on it, and the agent updates it until it is ready to implement.
 
-The design is a set of Markdown files in `/df-docs`, at the root of your project. The agent writes no product code during the cycle.
+The design is a set of Markdown files in `df-docs/`, at the root of your project. The agent writes no product code during the cycle.
 
 ## Why
 
@@ -28,7 +28,7 @@ Duck Flamingo replaces the interview about the requirements. It comes before you
 
 ## Remove the design before the pull request
 
-`/df-docs` is a working design, not documentation. Remove it before you open the pull request, and do not keep old design documents. After the implementation, you can start fresh and let the architecture speak for itself. Git keeps the history of the design if you need it.
+`df-docs/` is a working design, not documentation. Remove it before you open the pull request, and do not keep old design documents. After the implementation, you can start fresh and let the architecture speak for itself. Git keeps the history of the design if you need it.
 
 ## Install in Claude Code
 
