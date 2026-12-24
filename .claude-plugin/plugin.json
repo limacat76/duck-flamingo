@@ -1,6 +1,6 @@
 {
   "name": "df",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Design and feedback cycle: the agent writes the design, you review it, and the agent updates it until it is ready to implement.",
   "author": {
     "name": "limacat76"
