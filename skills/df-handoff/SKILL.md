@@ -1,11 +1,11 @@
 ---
-name: handoff
-description: Takes a topic out of a Duck Flamingo design, writes it to a handoff file for later, and stops raising it. Use when the user runs /df:handoff or asks Duck Flamingo to hand off a feature or a problem.
+name: df-handoff
+description: Takes a topic out of a Duck Flamingo design, writes it to a handoff file for later, and stops raising it. Use when the user runs /df:df-handoff or asks Duck Flamingo to hand off a feature or a problem.
 ---
 
-# /df:handoff
+# /df:df-handoff
 
-Read [duck-flamingo-mode](../duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
+Read [df-duck-flamingo-mode](../df-duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
 
 The topic is usually a feature that the user asked for. It can also be a problem that you found, such as a possible bug. If the user does not name the topic, it is the last one you raised.
 

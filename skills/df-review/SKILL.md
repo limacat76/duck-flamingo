@@ -1,11 +1,11 @@
 ---
-name: review
-description: Reads Duck Flamingo design documents with a critical eye and proposes the parts that should not be left to the implementer. Use when the user runs /df:review or asks Duck Flamingo to review the design. Not for code review.
+name: df-review
+description: Reads Duck Flamingo design documents with a critical eye and proposes the parts that should not be left to the implementer. Use when the user runs /df:df-review or asks Duck Flamingo to review the design. Not for code review.
 ---
 
-# /df:review
+# /df:df-review
 
-Read [duck-flamingo-mode](../duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
+Read [df-duck-flamingo-mode](../df-duck-flamingo-mode/SKILL.md) first. Its rules apply to every step.
 
 ## What to report
 
@@ -35,6 +35,6 @@ Keep the list short. The aim is to reach a first version soon, and most problems
 |---|---|
 | Ok | Write the change in the document as a requirement |
 | Accept the risk | Write a requirement that says the implementer chooses this part |
-| Hand it off | Follow [handoff](../handoff/SKILL.md) for this topic |
+| Hand it off | Follow [df-handoff](../df-handoff/SKILL.md) for this topic |
 
 5. Write the changes that the user chose, and commit.

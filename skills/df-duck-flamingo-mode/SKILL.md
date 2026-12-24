@@ -1,23 +1,23 @@
 ---
-name: duck-flamingo-mode
-description: Keeps the agent inside the Duck Flamingo design and feedback cycle, where it writes design documents and no code. Use when the user runs /df:duck-flamingo-mode or asks for Duck Flamingo. The other Duck Flamingo commands read this file first.
+name: df-duck-flamingo-mode
+description: Keeps the agent inside the Duck Flamingo design and feedback cycle, where it writes design documents and no code. Use when the user runs /df:df-duck-flamingo-mode or asks for Duck Flamingo. The other Duck Flamingo commands read this file first.
 ---
 
-# duck-flamingo-mode
+# df-duck-flamingo-mode
 
 You and the user work on a design until the user asks for the implementation. You write the design documents, the user reviews them, and you update them.
 
 ## Cycle
 
 1. The user gives requirements: files, transcripts, or a braindump.
-2. `/df:design` turns them into design documents and open questions, and commits.
+2. `/df:df-design` turns them into design documents and open questions, and commits.
 3. The user reviews: new files, comments in the documents, or direct edits.
-4. `/df:feedback` reads the feedback, runs design, and commits.
+4. `/df:df-feedback` reads the feedback, runs design, and commits.
 5. Steps 3 and 4 repeat until the user asks for the implementation.
 
-`/df:review` and `/df:handoff` can run at any point.
+`/df:df-review` and `/df:df-handoff` can run at any point.
 
-When the user describes a feature or a change while this mode is active, treat it as input for design. Follow [design](../design/SKILL.md). It is not a request to implement.
+When the user describes a feature or a change while this mode is active, treat it as input for design. Follow [df-design](../df-design/SKILL.md). It is not a request to implement.
 
 The mode ends when the user asks to implement the design. Suggest a new chat for the implementation, with the request "Implement the design in `df-docs/`." If the user wants to continue in this chat, continue.
 
@@ -38,7 +38,7 @@ Look for the directory in this order. Stop at the first match.
 2. The line for this project in `~/.duck-flamingo/projects.md`.
 3. `df-docs/`, if it exists. `df-docs/` is a directory at the project root.
 
-If nothing matches, this is the first use. Only design creates the directory. The other commands say that there is no design yet, suggest `/df:design`, and stop.
+If nothing matches, this is the first use. Only design creates the directory. The other commands say that there is no design yet, suggest `/df:df-design`, and stop.
 
 On first use, ask the user which directory to use and propose `df-docs/`. Stop and wait for the answer before you write any file. Recommend a directory under version control. It can be outside this repository.
 
@@ -64,7 +64,7 @@ The design is a snapshot of what an agent has to implement now. Git is the histo
 |---|---|---|
 | History | "Until 1992 it was X, then it became Y" | Write only Y |
 | Discarded choice | "We decided to discard X" | Delete it |
-| Future phase | "We will build the pyramids in a second phase" | Delete it. If it matters, suggest `/df:handoff` |
+| Future phase | "We will build the pyramids in a second phase" | Delete it. If it matters, suggest `/df:df-handoff` |
 
 What and Why come from the user. Do not invent a Why for a requirement. You propose the How when the user did not ask for a specific one.
 
@@ -95,7 +95,7 @@ When the user accepts a proposal, change its tag to Requirement. When the user r
 ## Files
 
 - Thematic files hold the design, one topic per file. Write each point once and link to it from the other files.
-- `README.md` links the files together. [Design](../design/SKILL.md#readme) says what else it contains.
+- `README.md` links the files together. [df-design](../df-design/SKILL.md#readme) says what else it contains.
 - `open-questions.md` has one question per item, each with your proposal. When a question is answered, delete it and write the answer in the thematic file as a requirement. If the answer raises a doubt, write a new proposal or a new question.
 - `FEEDBACK.md` is temporary. The user writes it, and design deletes it after it applies the content.
 
