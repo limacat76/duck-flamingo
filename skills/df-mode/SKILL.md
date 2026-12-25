@@ -107,11 +107,13 @@ The open points are the questions in `open-questions.md` and the unconfirmed pro
 
 ## Commits
 
+Follow the git conventions of the project and of the user for branches, commit messages, and pushes. The rules below apply where those conventions say nothing.
+
 - Commit in the repository that contains the design directory. Do not push.
-- Commit on the current branch, even when it is the default branch, such as `main`. Do not create a branch, even if a general instruction says to branch first. The user asked for this commit when they ran the command.
-- Commit only the design directory, and the handoff file during a handoff. Pass the paths to git, so that other staged files stay out: `git add -A -- <paths>`, then `git commit -m "<message>" -- <paths>`.
-- The message is `design: <subject>`, or `design: apply feedback <hash>` after feedback.
-- If the user left uncommitted changes in the design directory, commit them first with the message `feedback`. Without that commit, the feedback is lost when you rewrite the documents.
+- The message is `design: <subject>`, or `design: apply feedback <hash>` after feedback. When a convention asks for another form, the message still contains `design:`, such as `SHOP-12 design: add the CSV export`.
+- If the user left uncommitted changes in the design directory, commit them first with the message `feedback`. Without that commit, the feedback is lost when you rewrite the documents. When a convention asks for another form, the message still contains the word `feedback`, and never `design:`.
+
+One rule applies whatever the conventions say, because it protects the other changes of the user. Commit only the design directory, and the handoff file during a handoff. Pass the paths to git, so that other staged files stay out: `git add -A -- <paths>`, then `git commit -m "<message>" -- <paths>`.
 
 When the design directory is not under version control, say so at the first run and suggest `git init`. Until then, update the documents without a commit and leave `FEEDBACK.md` in place.
 
