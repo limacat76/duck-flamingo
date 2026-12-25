@@ -1,10 +1,10 @@
 # Regole comuni con il braindump
 
-**Proposta.** Le regole che valgono sia per `/df:df-braindump` sia per `/df:df-expand` stanno una volta sola in `skills/df-mode/dialogue.md`, accanto a `worktree.md`. Le due skill lo leggono all'inizio.
+**Requisito.** Le regole che valgono sia per `/df:df-braindump` sia per `/df:df-expand` stanno una volta sola in `skills/df-mode/dialogue.md`, accanto a `worktree.md`. Le due skill lo leggono all'inizio.
 
 **Perché.** È un file di supporto e non una skill: una skill `df-dialogue-mode` comparirebbe tra i comandi, ma da sola non farebbe niente per l'utente.
 
-**Proposta.** `dialogue.md` contiene queste regole:
+**Requisito.** `dialogue.md` contiene queste regole:
 
 | Tema | Regola |
 |---|---|
@@ -18,6 +18,6 @@
 | Strumenti | L'agente non usa strumenti che bloccano la chat in attesa di una scelta |
 | Chiusura | L'agente non propone di chiudere. Quando l'utente chiude, salva l'ultimo messaggio, legge `df-mode` e segue `df-design` |
 
-**Proposta.** Ogni skill contiene solo le regole sue e non rimanda all'altra. Al braindump restano la voce, le tre domande e i suoi file. All'espansione restano i [suggerimenti](conversazione.md#suggerimenti), le [ricerche](ricerche.md) e i [file](file-e-design.md).
+**Requisito.** Ogni skill contiene solo le regole sue e non rimanda all'altra. Al braindump restano la voce, le tre domande e i suoi file. All'espansione restano i [suggerimenti](conversazione.md#suggerimenti), le [ricerche](ricerche.md) e i [file](file-e-design.md).
 
 **Perché.** Le regole per la voce e per le tre domande contraddicono quelle dell'espansione, e un agente che legge entrambe le può mescolare.
