@@ -95,11 +95,9 @@ Agente: quindi uno shetland pony?
 
 **Requisito.** Se nel checkout corrente c'è già un design, o vale uno dei casi in cui il [nuovo design](nuovo-design.md) non suggerisce il worktree, l'agente non ne apre uno e lavora lì.
 
-**Proposta.** Quando una chat nuova parte dal checkout principale, l'agente cerca prima un worktree con `df-braindump/` e senza design, e continua lì. Se ce n'è più di uno, usa il più recente e lo dice.
+**Requisito.** Un braindump porta a un design, e ogni design è per una feature diversa. L'agente guarda solo il checkout corrente e non cerca braindump in altri worktree o branch. Una chat nuova dal checkout principale comincia quindi un braindump nuovo. Per riprenderne uno, l'utente apre la chat nel suo worktree.
 
-No. Mi aspetto che un braindump porti a un design, e che ogni design sia per una feature diversa. Se facessimo una cosa diversa "branch-creato-da-collega-che-ci-ha-lasciato" aprirebbe il braindump lì e dovresti fare ricerche costose.
-
-**Perché.** Senza questa ricerca, ogni chat nuova aprirebbe un altro worktree e il braindump resterebbe diviso.
+**Perché.** Una ricerca tra i worktree è costosa e può portare il braindump nel branch sbagliato, per esempio quello abbandonato da un collega.
 
 ## Passaggio al design
 
