@@ -10,9 +10,11 @@ Leggi in quest'ordine:
 2. [Ricerche](ricerche.md)
 3. [File e passaggio al design](file-e-design.md)
 4. [Regole comuni con il braindump](regole-comuni.md)
-5. [Altre skill, documentazione e versione](integrazione.md)
-6. [Verifica](verifica.md)
-7. [Domande aperte](open-questions.md)
+5. [Altre skill e versione](integrazione.md)
+6. [Documentazione](documentazione.md)
+7. [Testo di `FOUNDATION.md`](foundation.md)
+8. [Verifica](verifica.md)
+9. [Domande aperte](open-questions.md)
 
 ## Per chi implementa
 

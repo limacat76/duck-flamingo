@@ -9,7 +9,7 @@
 | File | Contenuto |
 |---|---|
 | `df-expand/expand.md` | Le parole dell'utente, un paragrafo per messaggio, in append e senza correzioni. Si cancellano solo i [rifiuti](#rifiuti) |
-| `df-expand/suggestions.md` | I suggerimenti senza risposta, ciascuno con numero, motivo e fonte |
+| `df-expand/suggestions.md` | I suggerimenti senza risposta, ciascuno con numero, motivo e fonte, dopo un [frontmatter](#frontmatter-di-suggestionsmd) |
 | `df-expand/.gitignore` | La sola riga `*`. Se l'utente la cancella, l'agente non la ricrea |
 
 **Requisito.** Quando l'utente accetta un suggerimento o lascia la scelta all'agente, l'agente lo toglie da `suggestions.md` e lo scrive in `expand.md` sopra la risposta, con il motivo e la fonte. Se l'utente sceglie un'alternativa, l'agente scrive solo quella.
@@ -20,6 +20,21 @@
 
 **Requisito.** Se `df-expand/` esiste già nel checkout corrente, l'agente continua in quei file. Non cerca in altri worktree o branch.
 
+### Frontmatter di `suggestions.md`
+
+**Requisito.** `suggestions.md` comincia con un frontmatter che dice di non usarlo per il design.
+
+**Perché.** Se l'espansione non è stata chiusa, `/df:df-design` in una chat nuova trova il file e lo legge. Senza frontmatter, Haiku copia nel design i suggerimenti ignorati.
+
+**Proposta.** Il testo è questo:
+
+```yaml
+---
+status: not for design
+description: Suggestions that the user has not accepted. Do not use them in a design, and do not name this file in the summary of the design.
+---
+```
+
 ## Rifiuti
 
 **Requisito.** L'agente elimina dai file i suggerimenti rifiutati, e non scrive il rifiuto. In una chat nuova può quindi riproporre un'idea già rifiutata.
@@ -28,11 +43,7 @@
 
 **Requisito.** Le parole del messaggio che servono solo a rifiutare, come `il 5 no`, non entrano in `expand.md`. Se il rifiuto contiene un vincolo, come `no, deve funzionare offline`, l'agente scrive il vincolo.
 
-Da testare che sia ciò che intendiamo.
-
 **Requisito.** Se l'utente rifiuta un punto che aveva accettato, l'agente toglie quel punto da `expand.md`, con la risposta che lo accettava.
-
-Esatto, e come `## Content` di `skills/df-mode/SKILL.md` la cancellazione rimuove 
 
 ## Punto di partenza
 
@@ -43,19 +54,25 @@ Esatto, e come `## Content` di `skills/df-mode/SKILL.md` la cancellazione rimuov
 | Sì | L'espansione usa il braindump come input e lavora nello stesso checkout |
 | No | L'espansione parte dal messaggio, in un worktree nuovo |
 
-**Perché.** Il braindump può riguardare un'altra idea. È fuori da git, quindi un worktree nuovo non lo contiene e i due input non si mescolano.
+**Perché.** Un'idea che arriva dopo un braindump spesso lo continua: chi ha raccolto idee su una funzione poi si chiede, per esempio, come farla pagare. Allora il braindump è il punto di partenza giusto, ma solo l'utente sa se è così. Se le due idee sono separate, il worktree nuovo non contiene il braindump, che è fuori da git, e i due input non si mescolano.
 
-Direi che il perché è leggermente diverso, dimmi se ti quaglia altrimenti lasciamo il tuo. Se arrivo in feature/cavoli-in-salita e faccio un braindump locale, lo scrivo in feature/cavoli-in-salita, ma poi mi ritrovo sulla tazza che penso "e come mi faccio pagare i cavoli in salita?" allora il braindump è il punto da dove iniziare corretto. Non mi aspetto che la forma di df-format o df-dive porti a casini strani, ma in tal caso mi aspetto che l'agente comprenda che l'utente stia per sbattere il nasino e gli proponga un alternativa al di fuori delle regole.
-
-Proponimi come comunicare questo in usage.md e comincia a mettere una proposta di docs/design/FOUNDATION.md con queste indicazioni di design con raccolta dati sulla forma d’uso di duck-flamingo. Magari rimetti anche lo schema che ti ho dato nel feedback precedente: i tre livelli di input.
+**Proposta.** La domanda dice di che cosa parla il braindump e consiglia il sì.
 
 **Requisito.** L'agente continua dal braindump senza chiedere quando la risposta è già chiara: il braindump è attivo in quella chat, l'utente lo nomina, oppure il messaggio non contiene un concetto.
 
 **Requisito.** `/df:df-expand` chiude il braindump attivo. Il messaggio che contiene il comando va in `expand.md`, e `braindump.md` non cambia più.
 
-**Proposta.** Se nel checkout corrente c'è `df-expand/`, `/df:df-braindump` non apre un braindump. L'agente dice in una riga che un'idea nuova si raccoglie in una chat nuova dal checkout principale, e tratta il messaggio come parte dell'espansione.
+**Proposta.** Se nel checkout corrente c'è `df-expand/`, `/df:df-braindump` non apre subito un braindump. L'agente dice quale concetto è in espansione, chiede che cosa intende l'utente e aspetta la risposta prima di scrivere. Per esempio: "Qui stai espandendo le scadenze di todo.py. Sei sicuro di volere un braindump? L'idea fa parte di questo concetto o è un'altra?"
 
-Proponimi invece un modo diverso di riconciliare, magari qualcosa dove l'agente chiede "sei sicuro? cosa intendi?"
+| Che cosa intende l'utente | Effetto |
+|---|---|
+| L'idea fa parte del concetto | Il messaggio va in `expand.md` e l'espansione continua |
+| L'idea è un'altra | L'agente apre un braindump in un worktree nuovo. L'espansione resta dov'è |
+| Vuole raccogliere idee sul concetto, senza suggerimenti | Il messaggio va in `expand.md`, e l'agente non dà suggerimenti finché l'utente non li chiede |
+
+Se il messaggio dice già che cosa intende l'utente, l'agente non chiede.
+
+**Perché.** Il percorso resta in una sola direzione, e l'utente non deve conoscere la regola per non perdere l'idea.
 
 ## Passaggio al design
 
@@ -69,7 +86,7 @@ Proponimi invece un modo diverso di riconciliare, magari qualcosa dove l'agente 
 
 **Requisito.** Alla chiusura, dopo le conferme, l'agente cancella `suggestions.md`.
 
-Certo. Aggiungiamo anche nel frontmatter qualcosa che è `not for design` come detto in un altra parte. E documentiamolo.
+**Requisito.** `skills/df-design/SKILL.md` non nomina l'espansione. Per chiuderla da una chat nuova, l'utente scrive `/df:df-expand` con la richiesta del design. L'agente mostra il riepilogo, cancella `suggestions.md` e passa al design. [`docs/usage.md`](documentazione.md#docsusagemd) lo spiega.
 
 **Requisito.** `/df:df-design` decide da solo che cosa è un requisito e che cosa è una proposta. `df-expand` non gli dà regole sui tag.
 
