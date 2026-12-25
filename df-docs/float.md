@@ -1,6 +1,8 @@
-# Ritorno dal dive
+# `/df:df-float`
 
-**Requisito.** Una nuova skill chiude un [dive](dive.md) completato. Riporta il branch del dive sul branch di origine con un merge "lezione imparata". Il nome del comando è tra le [domande aperte](open-questions.md#nome-del-comando-di-ritorno).
+**Requisito.** Una nuova skill, `skills/df-float/SKILL.md`, chiude un [dive](dive.md) completato. Riporta il branch del dive sul branch di origine con un merge "lezione imparata".
+
+**Perché.** Il nome viene dall'anatra, che dopo il tuffo torna a galla.
 
 **Requisito.** Se sul branch del dive c'è un'implementazione, il merge la mantiene.
 

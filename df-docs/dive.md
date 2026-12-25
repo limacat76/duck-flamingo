@@ -12,9 +12,7 @@
 
 **Requisito.** L'agente crea la sottodirectory con il nome che l'utente dà nel comando. Se manca, lo chiede.
 
-**Proposta.** Quando chiede il nome, ne propone uno ricavato dalla conversazione. Se la sottodirectory esiste già, continua quel dive.
-
-È necessario che la seconda parte sia parte del requisito? Io immagino che un utente risolva un problema alla volta col proprio agente e che una volta che ha specificato meglio il design con delle prove non torni più su how-the-skate-rolls.
+**Requisito.** Quando chiede il nome, ne propone uno ricavato dalla conversazione.
 
 **Requisito.** Un dive ha la stessa struttura del design principale: `README.md`, file tematici e `open-questions.md`. Il promemoria sulla pull request e la sezione per chi implementa stanno solo nel `README.md` principale. Il `README.md` del livello superiore ha un link al dive.
 
@@ -36,9 +34,9 @@
 Branch: `design/how-the-skate-rolls`, from `feat/skate-park`
 ```
 
-**Requisito.** Il dive attivo è quello con la riga `Branch` uguale al branch corrente. `/df:df-feedback`, `/df:df-review` e `/df:df-handoff` leggono tutto il design e lavorano sul dive attivo. Senza un dive attivo, lavorano sul design principale. Se il progetto non è sotto git, lavorano sul dive che l'utente nomina.
+**Requisito.** Il dive attivo è quello con la riga `Branch` uguale al branch corrente. `/df:df-feedback`, `/df:df-review` e `/df:df-handoff` leggono tutto il design e lavorano sul dive attivo. Se il progetto non è sotto git, lavorano sul dive che l'utente nomina.
 
-Sì, in teoria dovrebbe essere ricavabile anche dal fatto che l'utente modifica i file nel dive.
+**Requisito.** Se nessuna riga `Branch` corrisponde, il dive attivo si ricava dai file che l'utente ha modificato: è il dive che li contiene. Se non si ricava nemmeno così, i comandi lavorano sul design principale.
 
 ## Conversazione
 
