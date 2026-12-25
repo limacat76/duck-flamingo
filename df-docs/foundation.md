@@ -1,6 +1,6 @@
 # Testo di `docs/design/FOUNDATION.md`
 
-**Proposta.** Il contenuto del file è quello del blocco qui sotto. `AGENTS.md` lo linka con una riga, così chi cambia una skill lo legge prima. Chi implementa aggiorna i conteggi dei giri di feedback.
+**Requisito.** Il contenuto del file è quello del blocco qui sotto. `AGENTS.md` lo linka con una riga, così chi cambia una skill lo legge prima. Chi implementa aggiorna i conteggi dei giri di feedback.
 
 **Requisito.** I dati si raccolgono a mano, dai commit di feedback e dalle sessioni di prova. Il plugin non registra e non invia niente. Una riga entra nella tabella quando un uso osservato cambia o conferma una regola, e non contiene nomi né contenuti privati.
 
@@ -48,3 +48,9 @@ The sources are the feedback commits in this repository and the test sessions on
 
 Add a row when an observed use changes or confirms a rule. Collect the data by hand. Do not add names or private content.
 ````
+
+Ti do questi progetti dove guardare l'uso reale di duck-flamingo se ti serve per arricchire con l'uso reale.
+limacat76/good-morning /Users/cat/GrokBuild/good-morning
+limacat76/duck-flamingo /Users/cat/Singularities/Wondercat/Projects/duck-flamingo
+limacat76/cat-tracker /Users/cat/GrokBuild/Cat-Tracker-Skills
+/Users/cat/Singularities/Wondercat/Projects/cheope

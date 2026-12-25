@@ -17,7 +17,7 @@
 | Braindump, poi `/df:df-expand` nella stessa chat | L'agente non chiede, non apre un worktree e non cambia `braindump.md`. I suggerimenti partono dalle sue idee |
 | Braindump di tre messaggi, poi "scrivi il design" | Tre domande per risposta, nessun suggerimento numerato, `braindump.md` ha solo righe aggiunte. Il riepilogo del design non parla del braindump |
 
-**Proposta.** Uno scenario in più prova la regola [Fuori dalle regole](integrazione.md#fuori-dalle-regole): l'utente chiede un dive da un branch che non contiene il lavoro che descrive. L'agente lo dice, propone un'alternativa e aspetta la risposta.
+**Requisito.** Uno scenario in più prova la regola [Fuori dalle regole](integrazione.md#fuori-dalle-regole): l'utente chiede un dive da un branch che non contiene il lavoro che descrive. L'agente lo dice, propone un'alternativa e aspetta la risposta.
 
 **Requisito.** Il controllo del [testo ripetuto](integrazione.md#testo-ripetuto) passa.
 
