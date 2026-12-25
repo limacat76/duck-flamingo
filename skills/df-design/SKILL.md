@@ -11,7 +11,7 @@ The input is what the user passes or says in the chat, the current design docume
 
 ## Steps
 
-1. Find the design directory. On first use, ask for it and wait for the answer. Then create it.
+1. Find the design directory. If the design is new, ask for the directory and suggest a worktree in one message, as [df-mode](../df-mode/SKILL.md#design-directory) says, and wait for the answer. Then create the directory.
 2. Read the input and the current documents. If the project has code, read the parts that the input touches, and start the design from what the code does now. Do not describe behavior that stays the same.
 3. Write the What from the user as requirements, with the Why that the user gave. Propose the How where the user gave none.
 4. Split the content into thematic files and remove duplicates.
