@@ -24,7 +24,7 @@ Agente: quindi uno shetland pony?
 
 **Requisito.** Prima di chiudere, l'agente salva nel braindump anche l'ultimo messaggio. Una scelta lasciata all'agente, come "fai tu", è una risposta e nel design diventa una proposta.
 
-Sì, diventa una proposta e non un requisito perché se diventasse requisito potrebbe sfuggire a una revisione successiva.
+**Perché.** Come requisito, la scelta dell'agente potrebbe sfuggire a una revisione successiva.
 
 ## Voce
 
@@ -58,6 +58,10 @@ Sì, diventa una proposta e non un requisito perché se diventasse requisito pot
 ## File
 
 **Requisito.** Il braindump usa due file: il braindump, solo in append, e le domande aperte. Ogni domanda ha il suo perché.
+
+**Requisito.** Nel file delle domande entrano solo le tre date all'utente. Le altre sette servono a scegliere, e l'agente le prepara di nuovo al giro dopo se sono ancora importanti.
+
+**Perché.** Il file resta breve, e l'agente lo rilegge a ogni giro per togliere le domande obsolete.
 
 **Requisito.** Una domanda resta nel file finché l'utente non risponde o un nuovo braindump non la rende obsoleta.
 
