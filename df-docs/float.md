@@ -20,6 +20,12 @@
 4. Fa il merge sul branch di origine e, nello stesso commit, toglie la riga `Branch` dal `README.md` del dive. Se il merge è annullato, il dive resta attivo.
 5. Mostra il riepilogo e il consiglio finale.
 
+## File del dive
+
+**Requisito.** Dopo il ritorno, i file del dive restano nella loro sottodirectory, senza un'indicazione di stato. Le domande aperte dicono che cosa manca nel design, e il codice dice che cosa è implementato. La riga `Branch` indica solo i dive in corso.
+
+**Perché.** Riscrivere i file in un altro documento può far perdere proprio il dettaglio che mancava all'agente. Uno stato scritto a mano può non corrispondere al codice.
+
 ## Merge
 
 **Requisito.** Il merge usa `--no-ff`, così la storia mostra il dive come un'unità. Se il progetto ha un'altra convenzione, come squash o pull request, vale quella.
