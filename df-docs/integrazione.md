@@ -12,15 +12,34 @@
 
 | File | Modifica |
 |---|---|
-| Il file delle [regole comuni](regole-comuni.md) | È nuovo |
-| `skills/df-mode/SKILL.md` | Nella descrizione, `/df:df-expand` è un'altra eccezione alla lettura iniziale di `df-mode`. Il ciclo dice che l'espansione è un passaggio opzionale tra l'input e il design |
-| `skills/df-braindump/SKILL.md` | Le regole comuni passano nel loro file. Si aggiungono i due casi con `df-expand` descritti in [Punto di partenza](file-e-design.md#punto-di-partenza). Il resto del comportamento non cambia |
+| `skills/df-dialogue-mode/SKILL.md` | È nuova e contiene le [regole comuni](regole-comuni.md) |
+| `skills/df-mode/SKILL.md` | Nella descrizione, `/df:df-expand` è un'altra eccezione alla lettura iniziale di `df-mode`. Il ciclo dice che l'espansione è un passaggio opzionale tra l'input e il design. `## Content` contiene il criterio per le cancellazioni, come dice [Testo ripetuto](#testo-ripetuto) |
+| `skills/df-braindump/SKILL.md` | Le regole comuni passano in `df-dialogue-mode`. Si aggiungono i due casi con `df-expand` descritti in [Punto di partenza](file-e-design.md#punto-di-partenza). Il resto del comportamento non cambia |
 
 ## Fuori dalle regole
 
 **Requisito.** Se l'agente capisce che seguire le regole porta l'utente a un problema, per esempio con un braindump o un dive aperto dal branch sbagliato, glielo dice e propone un'alternativa, anche fuori dalle regole.
 
-**Requisito.** La regola è una frase in `skills/df-mode/SKILL.md` e una nelle [regole comuni](regole-comuni.md), così vale per tutti i comandi. L'agente propone e aspetta la risposta. Restano fermi i limiti su che cosa può scrivere.
+**Requisito.** La regola è una frase in `skills/df-mode/SKILL.md` e una in `skills/df-dialogue-mode/SKILL.md`, così vale per tutti i comandi. L'agente propone e aspetta la risposta. Restano fermi i limiti su che cosa può scrivere.
+
+## Testo ripetuto
+
+**Requisito.** Una regola che serve sia nel ciclo di design sia nelle chat libere può stare in due skill con lo stesso testo. Un controllo assicura che le copie restino uguali.
+
+**Perché.** Durante una chat libera l'agente non legge `df-mode`, quindi un link a quel file non basta.
+
+**Proposta.** Ogni testo ripetuto è una sezione con lo stesso titolo e lo stesso contenuto nelle due skill. Le sezioni sono due:
+
+| Sezione | Dove sta |
+|---|---|
+| `### Deleted points`: dopo una cancellazione il testo si legge come se il punto non ci fosse mai stato, e l'agente non scrive che c'era | `df-mode`, dentro `## Content`, e `df-expand` |
+| `### When a rule harms the user`: la regola di [Fuori dalle regole](#fuori-dalle-regole) | `df-mode` e `df-dialogue-mode` |
+
+La tabella dei segnali di `## Content` resta solo in `df-mode`.
+
+**Perché.** La tabella toglie anche la storia e le fasi future, che in `expand.md` sono parole dell'utente e devono restare.
+
+**Proposta.** Il controllo è uno unit test, `tests/test_shared_sections.py`, con la sola libreria standard di Python. Contiene l'elenco delle sezioni e dei file, e fallisce se una sezione manca o se le copie sono diverse. Si lancia con `python3 -m unittest discover tests`, e `AGENTS.md` lo dice in una riga. Che gli agenti seguano le regole lo controllano gli scenari di [Verifica](verifica.md).
 
 ## Versione
 

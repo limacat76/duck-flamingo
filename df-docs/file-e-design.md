@@ -43,7 +43,9 @@ description: Suggestions that the user has not accepted. Do not use them in a de
 
 **Requisito.** Le parole del messaggio che servono solo a rifiutare, come `il 5 no`, non entrano in `expand.md`. Se il rifiuto contiene un vincolo, come `no, deve funzionare offline`, l'agente scrive il vincolo.
 
-**Requisito.** Se l'utente rifiuta un punto che aveva accettato, l'agente toglie quel punto da `expand.md`, con la risposta che lo accettava.
+**Requisito.** Se l'utente rifiuta un punto che aveva accettato, l'agente toglie quel punto da `expand.md`: il suggerimento, il motivo, la fonte, la risposta che lo accettava e le frasi di altri messaggi che parlano solo di quel punto. Le altre frasi restano come sono.
+
+**Requisito.** Dopo la cancellazione, `expand.md` si legge come se il punto non ci fosse mai stato. L'agente non scrive che c'era. È lo stesso criterio di `## Content` in `skills/df-mode/SKILL.md`, e il testo è [ripetuto nelle due skill](integrazione.md#testo-ripetuto).
 
 ## Punto di partenza
 

@@ -1,6 +1,6 @@
 # Testo di `docs/design/FOUNDATION.md`
 
-**Proposta.** Il contenuto del file è quello del blocco qui sotto. `AGENTS.md` lo linka con una riga, così chi cambia una skill lo legge prima.
+**Proposta.** Il contenuto del file è quello del blocco qui sotto. `AGENTS.md` lo linka con una riga, così chi cambia una skill lo legge prima. Chi implementa aggiorna i conteggi dei giri di feedback.
 
 **Requisito.** I dati si raccolgono a mano, dai commit di feedback e dalle sessioni di prova. Il plugin non registra e non invia niente. Una riga entra nella tabella quando un uso osservato cambia o conferma una regola, e non contiene nomi né contenuti privati.
 
@@ -42,8 +42,8 @@ The sources are the feedback commits in this repository and the test sessions on
 | The user repeats the command in every message: `/df:df-braindump I want a pony`, then `/df:df-braindump brown` | Feedback | A repeated command continues the same chat |
 | The user wants to dictate the braindump | Feedback | The replies of the braindump are short and clear when read aloud |
 | The user collects ideas about a feature, and later wonders how to charge for it | Feedback | `/df:df-expand` asks whether to continue from the braindump |
-| In 10 rounds of feedback on 4 designs, the user always wrote in the documents and never used `FEEDBACK.md` | Git history, December 2026 | Every kind of change in the documents counts as feedback |
-| In 8 of those 10 rounds, the user accepted proposals by changing the tag to Requirement | Git history, December 2026 | An edited tag is an answer |
+| In 11 rounds of feedback on 4 designs, the user always wrote in the documents and never used `FEEDBACK.md` | Git history, December 2026 | Every kind of change in the documents counts as feedback |
+| In 9 of those 11 rounds, the user accepted proposals by changing the tag to Requirement | Git history, December 2026 | An edited tag is an answer |
 | With an expansion still open, `/df:df-design` in a new chat copied the ignored suggestions into the design in 3 of 3 sessions with Haiku and 0 of 3 with Sonnet. With `not for design` in the first lines of the file, it copied them in 0 of 16 sessions, 8 per model | Test sessions, December 2026 | `suggestions.md` starts with that frontmatter |
 
 Add a row when an observed use changes or confirms a rule. Collect the data by hand. Do not add names or private content.
