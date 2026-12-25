@@ -26,7 +26,7 @@ Use `--no-ff`, so that the history shows the dive as one unit. If the project ha
 1. Find the checkout of the branch the dive comes from with `git worktree list`. If another worktree has it, merge there with `git -C <path>`. If no worktree has it, run `git switch` in the current checkout.
 2. If that checkout has uncommitted changes, say so and stop. Another worktree inside the checkout is not a change.
 3. Run `git merge --no-ff --no-commit <branch of the dive>`.
-4. Resolve the conflicts in the design documents. If a conflict touches any other file, run `git merge --abort`, list the files, and ask the user how to proceed. Do not resolve it yourself, because that is writing code. The dive stays active.
+4. Resolve the conflicts in the design documents. If a conflict touches any other file, run `git merge --abort`, list the files, and end your reply with a question that asks the user how to proceed. Do not resolve it yourself, because that is writing code. The dive stays active.
 5. Delete the `Branch` line from the `README.md` of the dive in that checkout, and add the file with `git add`.
 6. Commit the merge with `git commit -m "design: lesson learned from <dive>"`. Pass no paths, because git refuses them during a merge. The merge keeps all the changes of the dive, code included.
 
