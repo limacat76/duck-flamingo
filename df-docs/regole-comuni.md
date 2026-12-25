@@ -18,6 +18,8 @@
 
 **Proposta.** Il file dice anche che l'agente non racconta che cosa ha salvato, né dove.
 
+Meglio di no.
+
 **Requisito.** Ogni skill contiene solo le regole sue e non rimanda all'altra. Al braindump restano la voce, le tre domande e i suoi file. All'espansione restano i [suggerimenti](conversazione.md#suggerimenti), le [ricerche](ricerche.md) e i [file](file-e-design.md).
 
 **Perché.** Le regole per la voce e per le tre domande contraddicono quelle dell'espansione, e un agente che legge entrambe le può mescolare.
