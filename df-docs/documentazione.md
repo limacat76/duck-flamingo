@@ -18,7 +18,7 @@ I testi per `README.md` e `docs/` sono in inglese, come chiede `AGENTS.md`.
 
 **Requisito.** La sezione spiega da dove parte l'espansione, a che cosa serve il frontmatter di `suggestions.md` e come si chiude l'espansione da una chat nuova.
 
-**Proposta.** Dopo l'esempio, il testo è questo:
+**Requisito.** Dopo l'esempio, il testo è questo:
 
 ```markdown
 The files are in `df-expand/`, at the root of the worktree:

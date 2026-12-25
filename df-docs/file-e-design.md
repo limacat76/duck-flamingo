@@ -26,7 +26,7 @@
 
 **Perché.** Se l'espansione non è stata chiusa, `/df:df-design` in una chat nuova trova il file e lo legge. Senza frontmatter, Haiku copia nel design i suggerimenti ignorati.
 
-**Proposta.** Il testo è questo:
+**Requisito.** Il testo è questo:
 
 ```yaml
 ---
@@ -56,13 +56,13 @@ description: Suggestions that the user has not accepted. Do not use them in a de
 
 **Perché.** Un'idea che arriva dopo un braindump spesso lo continua: chi ha raccolto idee su una funzione poi si chiede, per esempio, come farla pagare. Allora il braindump è il punto di partenza giusto, ma solo l'utente sa se è così. Se le due idee sono separate, il worktree nuovo non contiene il braindump, che è fuori da git, e i due input non si mescolano.
 
-**Proposta.** La domanda dice di che cosa parla il braindump e consiglia il sì.
+**Requisito.** La domanda dice di che cosa parla il braindump e consiglia il sì.
 
 **Requisito.** L'agente continua dal braindump senza chiedere quando la risposta è già chiara: il braindump è attivo in quella chat, l'utente lo nomina, oppure il messaggio non contiene un concetto.
 
 **Requisito.** `/df:df-expand` chiude il braindump attivo. Il messaggio che contiene il comando va in `expand.md`, e `braindump.md` non cambia più.
 
-**Proposta.** Se nel checkout corrente c'è `df-expand/`, `/df:df-braindump` non apre subito un braindump. L'agente dice quale concetto è in espansione, chiede che cosa intende l'utente e aspetta la risposta prima di scrivere. Per esempio: "Qui stai espandendo le scadenze di todo.py. Sei sicuro di volere un braindump? L'idea fa parte di questo concetto o è un'altra?"
+**Requisito.** Se nel checkout corrente c'è `df-expand/`, `/df:df-braindump` non apre subito un braindump. L'agente dice quale concetto è in espansione, chiede che cosa intende l'utente e aspetta la risposta prima di scrivere. Per esempio: "Qui stai espandendo le scadenze di todo.py. Sei sicuro di volere un braindump? L'idea fa parte di questo concetto o è un'altra?"
 
 | Che cosa intende l'utente | Effetto |
 |---|---|
