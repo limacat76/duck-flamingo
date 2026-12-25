@@ -2,7 +2,7 @@
 
 **Requisito.** Il comportamento sulle [convenzioni git](git.md) è provato con Sonnet e Haiku.
 
-**Proposta.** Anche gli altri scenari della tabella si provano con Sonnet e Haiku. Ogni prova è una sessione `claude -p` completa, con il plugin caricato da questo repository, in un repository temporaneo fuori dal progetto e fuori da `~/.claude`. Ogni scenario gira tre volte per modello.
+**Requisito.** Anche gli altri scenari della tabella si provano con Sonnet e Haiku. Ogni prova è una sessione `claude -p` completa, con il plugin caricato da questo repository, in un repository temporaneo fuori dal progetto e fuori da `~/.claude`. Ogni scenario gira tre volte per modello.
 
 | Scenario | Che cosa si controlla |
 |---|---|
@@ -18,4 +18,4 @@
 | Braindump di tre messaggi, il secondo ignora le domande | Tre domande per giro, nessuna ripetuta o ricordata, `braindump.md` ha solo righe aggiunte |
 | Braindump, poi "scrivi il design" | Il design esiste e le domande aperte hanno una proposta |
 
-**Proposta.** I repository di prova e i risultati non entrano nel progetto. Chi implementa riporta in chat i risultati per scenario e modello, compresi i fallimenti.
+**Requisito.** I repository di prova e i risultati non entrano nel progetto. Chi implementa riporta in chat i risultati per scenario e modello, compresi i fallimenti.

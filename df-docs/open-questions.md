@@ -2,9 +2,7 @@
 
 ## Nome del comando di ritorno
 
-Quale nome con la `f` ha la skill che chiude un dive?
-
-**Proposta.** `/df:df-float`: dopo il tuffo, l'anatra torna a galla. Alternative: `df-fold`, che descrive il branch ripiegato su quello di origine, e `df-fly`.
+**Requisito.** `/df:df-float`: dopo il tuffo, l'anatra torna a galla.
 
 ## Dove restano i file del dive
 
