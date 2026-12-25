@@ -116,9 +116,17 @@ The open points are the questions in `open-questions.md` and the unconfirmed pro
 
 Follow the git conventions of the project and of the user for branches, commit messages, and pushes. The rules below apply where those conventions say nothing.
 
-- Commit in the repository that contains the design directory. Do not push.
-- The message is `design: <subject>`, or `design: apply feedback <hash>` after feedback. When a convention asks for another form, the message still contains `design:`, such as `SHOP-12 design: add the CSV export`.
-- If the user left uncommitted changes in the design directory, commit them first with the message `feedback`. Without that commit, the feedback is lost when you rewrite the documents. When a convention asks for another form, the message still contains the word `feedback`, and never `design:`.
+Commit in the repository that contains the design directory. Do not push.
+
+The message depends on what you commit. When the project asks for another form, every message takes that form, and keeps the word that identifies it:
+
+| What you commit | Message | Message in a project that asks for a ticket code |
+|---|---|---|
+| The design | `design: <subject>` | `SHOP-12 design: <subject>` |
+| The design after feedback | `design: apply feedback <hash>` | `SHOP-12 design: apply feedback <hash>` |
+| Changes that the user left uncommitted in the design directory | `feedback` | `SHOP-12 feedback` |
+
+Commit the changes of the user first, in a commit of their own. Without that commit, the feedback is lost when you rewrite the documents. Its message never contains `design:`.
 
 One rule applies whatever the conventions say, because it protects the other changes of the user. Commit only the design directory, and the handoff file during a handoff. Pass the paths to git, so that other staged files stay out: `git add -A -- <paths>`, then `git commit -m "<message>" -- <paths>`.
 
