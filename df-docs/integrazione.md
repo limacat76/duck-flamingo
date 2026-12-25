@@ -39,7 +39,7 @@ La tabella dei segnali di `## Content` resta solo in `df-mode`.
 
 **Perché.** La tabella toglie anche la storia e le fasi future, che in `expand.md` sono parole dell'utente e devono restare.
 
-**Proposta.** Il controllo è uno unit test, `tests/test_shared_sections.py`, con `unittest` e la sola libreria standard di Python:
+**Requisito.** Il controllo è uno unit test, `tests/test_shared_sections.py`, con `unittest` e la sola libreria standard di Python:
 
 | Parte | Contenuto |
 |---|---|
@@ -49,6 +49,8 @@ La tabella dei segnali di `## Content` resta solo in `df-mode`.
 | `test_a_copy_that_changed`, `test_a_missing_section` | Il test copia `skills/` in una directory temporanea, la rompe e controlla il messaggio esatto |
 
 Si lancia con `python3 -m unittest discover -s tests`, e `AGENTS.md` lo dice in una riga. `ruff.toml` fissa la riga a 120 caratteri, e `.gitignore` esclude `__pycache__/`. Che gli agenti seguano le regole lo controllano gli scenari di [Verifica](verifica.md).
+
+Ok per ruff, grazie.
 
 **Perché.** È la forma dei test di `good-morning`: un test che rompe una copia dimostra che il controllo trova davvero l'errore.
 

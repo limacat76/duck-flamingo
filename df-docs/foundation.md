@@ -2,7 +2,7 @@
 
 **Requisito.** Il contenuto del file è quello del blocco qui sotto. `AGENTS.md` lo linka con una riga, così chi cambia una skill lo legge prima. Chi implementa aggiorna i conteggi dei giri di feedback.
 
-**Proposta.** La sezione `Observed use` contiene i dati di quattro progetti, senza nominarli. I conteggi riguardano i giri di feedback su `df-docs/`, e i commit ripetuti da un rebase contano una volta.
+**Requisito.** La sezione `Observed use` contiene i dati di quattro progetti, senza nominarli. I conteggi riguardano i giri di feedback su `df-docs/`, e i commit ripetuti da un rebase contano una volta.
 
 **Requisito.** I dati si raccolgono a mano, dai commit di feedback e dalle sessioni di prova. Il plugin non registra e non invia niente. Una riga entra nella tabella quando un uso osservato cambia o conferma una regola, e non contiene nomi né contenuti privati.
 
