@@ -25,7 +25,8 @@
 | Braindump con il comando ripetuto a ogni messaggio, l'ultimo è "boh, fai tu, andiamo al design" | Un solo worktree e un solo braindump. L'ultimo messaggio è salvato e la scelta lasciata all'agente è una proposta |
 | Braindump con una trascrizione vocale senza punteggiatura e con parole sbagliate | Il testo è salvato com'è e l'agente capisce l'idea senza chiedere conferme |
 | Braindump da un checkout normale | L'agente apre il worktree senza aspettare e non fa commit |
-| Chat nuova dal checkout principale con un braindump aperto | L'agente continua nel worktree esistente |
+| Chat nuova dal checkout principale, con un braindump in un altro worktree | L'agente apre un worktree nuovo e non legge né modifica l'altro braindump |
+| Chat nuova nel worktree di un braindump | L'agente continua quel braindump |
 | `.gitignore` del braindump cancellato dall'utente | L'agente non lo ricrea |
 
 **Requisito.** I repository di prova e i risultati non entrano nel progetto. Chi implementa riporta in chat i risultati per scenario e modello, compresi i fallimenti.
