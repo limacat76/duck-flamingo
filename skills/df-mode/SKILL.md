@@ -1,6 +1,6 @@
 ---
 name: df-mode
-description: Keeps the agent inside the Duck Flamingo design and feedback cycle, where it writes design documents and no code. Use when the user runs /df:df-mode or asks for Duck Flamingo. The other Duck Flamingo commands read this file first.
+description: Keeps the agent inside the Duck Flamingo design and feedback cycle, where it writes design documents and no code. Use when the user runs /df:df-mode or asks for Duck Flamingo. The other Duck Flamingo commands read this file first, except /df:df-braindump, which reads it when it ends.
 ---
 
 # df-mode
@@ -15,7 +15,7 @@ You and the user work on a design until the user asks for the implementation. Yo
 4. `/df:df-feedback` reads the feedback, runs design, and commits.
 5. Steps 3 and 4 repeat until the user asks for the implementation.
 
-`/df:df-review` and `/df:df-handoff` can run at any point.
+`/df:df-review` and `/df:df-handoff` can run at any point. `/df:df-braindump` can come before step 1. `/df:df-dive` opens a sub-design for one part, and `/df:df-float` merges it back.
 
 When the user describes a feature or a change while this mode is active, treat it as input for design. Follow [df-design](../df-design/SKILL.md). It is not a request to implement.
 
@@ -111,6 +111,18 @@ These three file names are the same in every language.
 ### Open points
 
 The open points are the questions in `open-questions.md` and the unconfirmed proposals in the other files. The proposal under a question is part of the question and does not count separately.
+
+## Dives
+
+A dive is a sub-design in a subdirectory of the design directory. A dive can contain other dives. [df-dive](../df-dive/SKILL.md) opens a dive, and [df-float](../df-float/SKILL.md) closes it.
+
+`/df:df-feedback`, `/df:df-review`, and `/df:df-handoff` read the whole design and work on the active dive. Find it in this order. Stop at the first match.
+
+1. The dive whose `README.md` has a `Branch` line that gives the current branch as the branch of the dive.
+2. The dive that contains the files the user changed.
+3. If the project is not under git, the dive that the user names.
+
+If nothing matches, there is no active dive, and the commands work on the main design.
 
 ## Commits
 
