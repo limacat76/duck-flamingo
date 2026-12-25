@@ -28,6 +28,8 @@ This makes it the opposite of three common practices:
 - a long interview, where the agent asks you one direct question after another
 - specs that stay committed in the repository
 
+The braindump asks questions too, but it is not an interview, because you can ignore every one of them.
+
 Its practices are closer to those of [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 
 ## Where it fits
@@ -57,13 +59,16 @@ Without `--trust`, Grok shows the source and stops. After the install, start a n
 
 | Command | What it does |
 |---|---|
+| `/df:df-braindump` | Collects your ideas in a free chat, and asks questions that you can ignore |
 | `/df:df-design` | Turns your notes into requirements, proposals, and open questions |
 | `/df:df-feedback` | Reads your comments and updates the design |
 | `/df:df-review` | Finds what the design leaves unspecified, or where it contradicts itself |
 | `/df:df-handoff` | Takes a topic out of the design and saves it for later |
+| `/df:df-dive` | Opens a sub-design, on its own branch, for a part that the agent did not understand |
+| `/df:df-float` | Merges a finished dive back into the branch it came from |
 | `/df:df-mode` | Keeps the agent in the cycle for the whole chat |
 
-Start with `/df:df-design` and a description of what you want. [docs/usage.md](docs/usage.md) shows each command with an example.
+Start with `/df:df-design` and a description of what you want, or with `/df:df-braindump` if you are not sure yet. [docs/usage.md](docs/usage.md) shows each command with an example.
 
 ## License
 
