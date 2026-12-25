@@ -10,19 +10,39 @@
 
 **Requisito.** Chiudono il braindump una richiesta esplicita, come "scrivi il design", oppure `/df:df-design`. L'agente non propone di chiudere.
 
-**Requisito.** Durante il braindump l'agente legge il codice e il design, e scrive solo i due file del braindump.
+**Requisito.** Durante il braindump l'agente legge il codice e il design, e scrive solo in `df-braindump/`.
+
+**Requisito.** L'utente può ripetere il comando a ogni messaggio. L'agente continua lo stesso braindump. Un solo messaggio può rispondere, lasciare una scelta all'agente e chiudere:
+
+```text
+/df:df-braindump voglio un pony
+Agente: di che colore?
+/df:df-braindump marrone
+Agente: quindi uno shetland pony?
+/df:df-braindump boh, fai tu, andiamo al design
+```
+
+**Proposta.** Prima di chiudere, l'agente salva nel braindump anche l'ultimo messaggio. Una scelta lasciata all'agente, come "fai tu", è una risposta e nel design diventa una proposta.
+
+## Voce
+
+**Requisito.** La skill è adatta alla voce: l'utente può usarla per dettare trascrizioni vocali.
+
+**Proposta.** In pratica:
+
+- L'agente capisce dal contesto le parole trascritte male e la punteggiatura che manca. Non chiede conferma parola per parola. Se un dubbio cambia il senso dell'idea, può diventare una delle tre domande.
+- L'utente può passare il percorso di un file con una trascrizione. L'agente ne aggiunge il testo al braindump.
+- Le risposte in chat si capiscono anche ad ascoltarle: frasi brevi, una frase per domanda, niente tabelle, codice o percorsi, tranne la riga che annuncia il [worktree](#worktree-e-git).
 
 ## Domande
 
-**Requisito.** A ogni giro l'agente prepara dieci domande e dà le tre più importanti, dallo scope più ampio al più ristretto:
+**Requisito.** A ogni giro l'agente prepara dieci domande e dà le tre più importanti. Le ordina dallo scope più ampio al più ristretto e, a parità di scope, per importanza. Gli scope sono:
 
 1. rispetto a quello che è già implementato
 2. allo stesso livello di dettaglio del braindump
 3. a un livello più dettagliato
 
-**Proposta.** Dà una domanda per livello. Se non c'è codice, la prima riguarda lo scopo del prodotto e chi lo usa.
-
-No, l'ordine è dal più ampio al più ristretto e poi per importanza. 
+**Proposta.** Se non c'è codice, lo scope più ampio è lo scopo del prodotto e chi lo usa.
 
 **Requisito.** L'agente non pressa mai l'utente a rispondere e non lo interrompe.
 
@@ -45,37 +65,42 @@ No, l'ordine è dal più ampio al più ristretto e poi per importanza.
 |---|---|
 | `df-braindump/braindump.md` | Le parole dell'utente, un paragrafo per messaggio, senza tag e senza correzioni |
 | `df-braindump/open-questions.md` | Domande e perché, dallo scope più ampio al più ristretto |
-| `df-braindump/.gitignore` | una direttiva "*" perché il braindump non è da versionare, se cancellato dall'utente in questo branch la skill non la ricrea |
+| `df-braindump/.gitignore` | La sola riga `*`, perché il braindump non va versionato |
 
 **Perché.** La directory di design descrive solo che cosa implementare adesso. Il braindump invece conserva anche le idee che l'utente ha cambiato.
 
+**Requisito.** Se l'utente cancella `.gitignore`, l'agente non lo ricrea.
+
+**Proposta.** L'agente scrive `.gitignore` solo quando crea `df-braindump/`. Se la directory c'è e il file manca, l'ha cancellato l'utente.
+
 **Requisito.** Quando l'utente risponde a una domanda, l'agente aggiunge al braindump la domanda in una riga e sotto la risposta, poi toglie la domanda dal file. Così una risposta come "sì, solo la prima" si capisce anche dopo.
-
-**Proposta.** L'agente non chiede dove mettere i file. Alla prima scrittura dice il percorso e ricorda di togliere la directory prima della pull request.
-
-No, df-braindump non usa git e non committa. Il design viene assorbito dopo df-braindump.
 
 **Requisito.** Se `df-braindump/` esiste già, l'agente continua in quei file.
 
+## Worktree e git
+
+**Requisito.** Il braindump non fa commit. L'unico uso di git è aprire il worktree.
+
+**Requisito.** Il braindump apre il worktree in cui poi `/df:df-design` scrive il design.
+
+**Proposta.** L'agente lo apre al primo messaggio senza aspettare una risposta, e dice branch e percorso in una riga. Se l'utente non lo vuole, continua nel checkout corrente.
+
+**Perché.** Una domanda che blocca il primo messaggio interromperebbe l'utente.
+
+**Proposta.** Se nel checkout corrente c'è già un design, o vale uno dei casi in cui il [nuovo design](nuovo-design.md) non suggerisce il worktree, l'agente non ne apre uno e lavora lì.
+
+**Proposta.** Quando una chat nuova parte dal checkout principale, l'agente cerca prima un worktree con `df-braindump/` e senza design, e continua lì. Se ce n'è più di uno, usa il più recente e lo dice.
+
+**Perché.** Senza questa ricerca, ogni chat nuova aprirebbe un altro worktree e il braindump resterebbe diviso.
+
 ## Passaggio al design
 
-**Proposta.** Durante il braindump l'agente non fa commit. All'uscita, `/df:df-design` apre il [nuovo design](nuovo-design.md), sposta `df-braindump/` nel worktree se l'utente lo accetta, e la mette nel primo commit insieme al design.
+**Requisito.** `/df:df-design` legge `braindump.md` e scrive il design. Le domande aperte del braindump non passano al design.
 
-"Durante il braindump l'agente non fa commit." <- esatto
-"sposta `df-braindump/` nel worktree" <- no, facciamo in modo che df-braindump apra il worktree, in ogni caso mi aspetto che /df-braindump sia usato tipo (semplifico molto):
-
-```
-/df-braindump voglio un pony
-Claude: di che colore?
-/df-braindump marrone
-Claude: quindi uno shetland pony?
-/df-braindump boh, fai tu, andiamo al design
-```
-
-Considerala anche una skill molto vocale, da usare per fare delle trascrizioni vocali.
+**Proposta.** `/df:df-design` non legge `df-braindump/open-questions.md`. I dubbi che trova da solo mentre scrive vanno in `open-questions.md` del design, come sempre.
 
 **Requisito.** Se due idee nel braindump si contraddicono, vale l'ultima.
 
-**Proposta.** Le domande ancora aperte passano in `open-questions.md` del design, ognuna con una proposta dell'agente, ed escono dal file del braindump. Restano fuori quelle a cui il design risponde già.
+**Proposta.** Il riepilogo di `/df:df-design` avvisa che il braindump esiste solo in quel worktree e che si perde quando il worktree viene rimosso.
 
-No. /df:design rivede il design senza le domande.
+**Perché.** `git worktree remove` cancella i file ignorati senza avvisare.

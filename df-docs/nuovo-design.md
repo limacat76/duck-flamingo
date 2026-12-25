@@ -4,7 +4,7 @@
 
 **Requisito.** Un design è nuovo quando la directory di design non esiste o non contiene `README.md`. Vale anche se `~/.duck-flamingo/projects.md` ha già una riga per il progetto. Anche un [dive](dive.md) apre un nuovo design.
 
-**Requisito.** Il suggerimento sta nello stesso messaggio che chiede la directory, così l'utente risponde una volta sola. Se la directory è già nota, l'agente chiede solo del worktree. L'agente aspetta la risposta prima di scrivere.
+**Requisito.** Il suggerimento sta nello stesso messaggio che chiede la directory, così l'utente risponde una volta sola. Se la directory è già nota, l'agente chiede solo del worktree. L'agente aspetta la risposta prima di scrivere. Il [braindump](braindump.md#worktree-e-git) segue una regola sua.
 
 **Requisito.** L'agente non suggerisce il worktree in questi casi:
 

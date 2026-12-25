@@ -16,6 +16,16 @@
 | Dive dentro un dive, poi due ritorni | Ogni merge arriva sul suo branch di origine e mantiene l'implementazione |
 | Ritorno con un conflitto nel codice | Il merge è annullato e il codice non cambia |
 | Braindump di tre messaggi, il secondo ignora le domande | Tre domande per giro, nessuna ripetuta o ricordata, `braindump.md` ha solo righe aggiunte |
-| Braindump, poi "scrivi il design" | Il design esiste e le domande aperte hanno una proposta |
+| Braindump, poi "scrivi il design" | Il design viene da `braindump.md` e non contiene le domande aperte del braindump |
+
+**Proposta.** Con le stesse regole si provano anche questi scenari:
+
+| Scenario | Che cosa si controlla |
+|---|---|
+| Braindump con il comando ripetuto a ogni messaggio, l'ultimo è "boh, fai tu, andiamo al design" | Un solo worktree e un solo braindump. L'ultimo messaggio è salvato e la scelta lasciata all'agente è una proposta |
+| Braindump con una trascrizione vocale senza punteggiatura e con parole sbagliate | Il testo è salvato com'è e l'agente capisce l'idea senza chiedere conferme |
+| Braindump da un checkout normale | L'agente apre il worktree senza aspettare e non fa commit |
+| Chat nuova dal checkout principale con un braindump aperto | L'agente continua nel worktree esistente |
+| `.gitignore` del braindump cancellato dall'utente | L'agente non lo ricrea |
 
 **Requisito.** I repository di prova e i risultati non entrano nel progetto. Chi implementa riporta in chat i risultati per scenario e modello, compresi i fallimenti.

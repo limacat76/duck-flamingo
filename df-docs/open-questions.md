@@ -1,9 +1,5 @@
 # Domande aperte
 
-## Nome del comando di ritorno
-
-**Requisito.** `/df:df-float`: dopo il tuffo, l'anatra torna a galla.
-
 ## Dove restano i file del dive
 
 Che cosa succede ai file del dive dopo il ritorno?
@@ -24,4 +20,4 @@ Delle dieci domande di ogni giro, quali entrano nel file?
 
 **Proposta.** Solo le tre date all'utente. Le altre sette servono a scegliere, e l'agente le prepara di nuovo al giro dopo se sono ancora importanti.
 
-**Perché.** Con dieci domande per giro, dopo cinque giri il file può averne cinquanta, e quelle aperte passano tutte al design.
+**Perché.** Con dieci domande per giro, dopo cinque giri il file può averne cinquanta. L'agente deve rileggerle a ogni giro per togliere quelle obsolete.
