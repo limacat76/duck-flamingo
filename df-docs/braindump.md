@@ -89,13 +89,15 @@ Agente: quindi uno shetland pony?
 
 **Requisito.** Il braindump apre il worktree in cui poi `/df:df-design` scrive il design.
 
-**Proposta.** L'agente lo apre al primo messaggio senza aspettare una risposta, e dice branch e percorso in una riga. Se l'utente non lo vuole, continua nel checkout corrente.
+**Requisito.** L'agente lo apre al primo messaggio senza aspettare una risposta, e dice branch e percorso in una riga. Se l'utente non lo vuole, continua nel checkout corrente.
 
 **Perché.** Una domanda che blocca il primo messaggio interromperebbe l'utente.
 
 **Requisito.** Se nel checkout corrente c'è già un design, o vale uno dei casi in cui il [nuovo design](nuovo-design.md) non suggerisce il worktree, l'agente non ne apre uno e lavora lì.
 
 **Proposta.** Quando una chat nuova parte dal checkout principale, l'agente cerca prima un worktree con `df-braindump/` e senza design, e continua lì. Se ce n'è più di uno, usa il più recente e lo dice.
+
+No. Mi aspetto che un braindump porti a un design, e che ogni design sia per una feature diversa. Se facessimo una cosa diversa "branch-creato-da-collega-che-ci-ha-lasciato" aprirebbe il braindump lì e dovresti fare ricerche costose.
 
 **Perché.** Senza questa ricerca, ogni chat nuova aprirebbe un altro worktree e il braindump resterebbe diviso.
 
