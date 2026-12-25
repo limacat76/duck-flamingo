@@ -4,4 +4,4 @@
 
 Il braindump non propone mai di chiudere. L'espansione invece ha un traguardo, cioè un concetto pronto per il design.
 
-**Proposta.** No. Quando non ha altri suggerimenti utili lo dice, come in [Suggerimenti](conversazione.md#suggerimenti), e l'utente decide se continuare o passare al design.
+**Requisito.** No. Quando non ha altri suggerimenti utili lo dice, come in [Suggerimenti](conversazione.md#suggerimenti), e l'utente decide se continuare o passare al design.

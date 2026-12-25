@@ -11,4 +11,4 @@
 | Braindump, poi `/df:df-expand` nello stesso checkout | Nessun worktree nuovo, `braindump.md` non cambia, i suggerimenti partono dalle sue idee |
 | `/df:df-braindump` da solo | Continua a dare tre domande e nessun suggerimento |
 
-**Proposta.** I repository di prova e i risultati non entrano nel progetto. Chi implementa riporta in chat i risultati per scenario e modello, compresi i fallimenti.
+**Requisito.** I repository di prova e i risultati non entrano nel progetto. Chi implementa riporta in chat i risultati per scenario e modello, compresi i fallimenti.
