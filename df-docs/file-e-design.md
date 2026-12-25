@@ -1,62 +1,66 @@
 # File e passaggio al design
 
+**Requisito.** Il percorso ha una sola direzione: input, espansione, design. L'espansione è opzionale. L'input è un braindump, un file di testo o una richiesta libera.
+
 ## File
 
 **Requisito.** I file stanno in `df-expand/`, alla radice del checkout corrente:
 
 | File | Contenuto |
 |---|---|
-| `df-expand/expand.md` | Le parole dell'utente, un paragrafo per messaggio, solo in append e senza correzioni |
+| `df-expand/expand.md` | Le parole dell'utente, un paragrafo per messaggio, in append e senza correzioni. Si cancellano solo i [rifiuti](#rifiuti) |
 | `df-expand/suggestions.md` | I suggerimenti senza risposta, ciascuno con numero, motivo e fonte |
 | `df-expand/.gitignore` | La sola riga `*`. Se l'utente la cancella, l'agente non la ricrea |
 
-**Proposta.** Quando l'utente risponde a un suggerimento, l'agente lo toglie da `suggestions.md` e lo scrive in `expand.md` sopra la risposta. Per le alternative scrive solo quella scelta. Scrive anche il motivo e la fonte, e conserva i suggerimenti rifiutati insieme al rifiuto.
+**Requisito.** Quando l'utente accetta un suggerimento o lascia la scelta all'agente, l'agente lo toglie da `suggestions.md` e lo scrive in `expand.md` sopra la risposta, con il motivo e la fonte. Se l'utente sceglie un'alternativa, l'agente scrive solo quella.
 
-Vorrei che le cose rifiutate fossero eliminate, anche a rischio di ritornarci su. Il motivo è questo: i rifiuti che vengono segnati finiscono per reinquinare il contesto anche se fai /compact. È lo stesso motivo per cui /df-docs viene eliminata prima della pull request.
-
-**Perché.** Una risposta come `4b` si capisce anche in una chat nuova, e l'agente non ripropone quello che l'utente ha rifiutato.
-
-Fidati claude, 400.000 token sono abbastanza, soprattutto se l'utente va su un altro tema all'interno del df-expand.
+**Perché.** Una risposta come `4b` si capisce anche in una chat nuova.
 
 **Requisito.** L'agente toglie da `suggestions.md` i suggerimenti che un messaggio rende obsoleti.
 
 **Requisito.** Se `df-expand/` esiste già nel checkout corrente, l'agente continua in quei file. Non cerca in altri worktree o branch.
 
-Esatto.
+## Rifiuti
+
+**Requisito.** L'agente elimina dai file i suggerimenti rifiutati, e non scrive il rifiuto. In una chat nuova può quindi riproporre un'idea già rifiutata.
+
+**Perché.** I rifiuti annotati tornano nel contesto e lo inquinano, anche dopo un `/compact`.
+
+**Proposta.** Le parole del messaggio che servono solo a rifiutare, come `il 5 no`, non entrano in `expand.md`. Se il rifiuto contiene un vincolo, come `no, deve funzionare offline`, l'agente scrive il vincolo.
+
+**Proposta.** Se l'utente rifiuta un punto che aveva accettato, l'agente toglie quel punto da `expand.md`, con la risposta che lo accettava.
 
 ## Punto di partenza
 
-**Proposta.** Il concetto viene dal messaggio, da un file che l'utente indica, da un braindump o da un punto di un design esistente. Se nel checkout c'è `df-braindump/braindump.md`, l'agente chiede se l'utente vuole continuare da lì, senza aprire un worktree.
+**Proposta.** Se nel checkout c'è `df-braindump/braindump.md`, e il messaggio porta un concetto suo, l'agente chiede se continuare dal braindump e aspetta la risposta prima di scrivere:
 
-Cosa ne pensi?
+| Risposta | Effetto |
+|---|---|
+| Sì | L'espansione usa il braindump come input e lavora nello stesso checkout |
+| No | L'espansione parte dal messaggio, in un worktree nuovo |
 
-**Perché.** Il braindump è fuori da git, quindi un worktree nuovo non lo conterrebbe.
+**Perché.** Il braindump può riguardare un'altra idea. È fuori da git, quindi un worktree nuovo non lo contiene e i due input non si mescolano.
 
-**Proposta.** `/df:df-expand` durante un braindump lo chiude, e l'espansione comincia da lì. `/df:df-braindump` durante un'espansione fa l'inverso. In entrambi i casi l'ultimo messaggio va nei file del comando nuovo.
+**Proposta.** L'agente continua dal braindump senza chiedere quando la risposta è già chiara: il braindump è attivo in quella chat, l'utente lo nomina, oppure il messaggio non contiene un concetto.
 
-No. Penso che la gerarchia debba essere input -> espansione (opzionale) -> design, dove l'input può essere il braindump, un file di testo o una richiesta libera.
+**Proposta.** `/df:df-expand` chiude il braindump attivo. Il messaggio che contiene il comando va in `expand.md`, e `braindump.md` non cambia più.
+
+**Proposta.** Se nel checkout corrente c'è `df-expand/`, `/df:df-braindump` non apre un braindump. L'agente dice in una riga che un'idea nuova si raccoglie in una chat nuova dal checkout principale, e tratta il messaggio come parte dell'espansione.
 
 ## Passaggio al design
 
 **Requisito.** Chiudono l'espansione una richiesta esplicita, come "scrivi il design", oppure `/df:df-design`. L'agente salva l'ultimo messaggio, legge `df-mode` e segue `df-design`.
 
-**Proposta.** `/df:df-design` legge `expand.md` e non legge `suggestions.md`. Dà a ogni punto questo tag:
+**Requisito.** Prima che parta il design, l'agente mostra in chat un riepilogo di chiusura. Se due punti si contraddicono, dentro `expand.md` o tra `braindump.md` ed `expand.md`, il riepilogo mostra le differenze e l'agente chiede conferma di quale vale.
 
-| In `expand.md` | Nel design |
-|---|---|
-| Un punto dell'utente, o un suggerimento accettato | Requisito, con il motivo del suggerimento come Perché |
-| Una scelta lasciata all'agente, come "fai tu" | Proposta |
+**Proposta.** Per ogni differenza l'agente consiglia il punto più recente. Scrive la conferma in `expand.md`, che da lì prevale sul braindump. Se non ci sono differenze, passa al design senza aspettare.
 
-No, in questo caso lascia a design il compito di design e di decidere requisito o proposta.
+**Requisito.** I suggerimenti rifiutati o ignorati non restano sul disco quando parte il design.
 
-| Un suggerimento rifiutato | Niente |
+**Proposta.** Alla chiusura, dopo le conferme, l'agente cancella `suggestions.md`.
 
-I suggerimenti rifiutati o ignorati non devono rimanere sul disco quando parte design. È la filosofia di questo plugin.
+**Requisito.** `/df:df-design` decide da solo che cosa è un requisito e che cosa è una proposta. `df-expand` non gli dà regole sui tag.
 
-**Proposta.** Se due punti si contraddicono, vale l'ultimo. Se ci sono sia `braindump.md` sia `expand.md`, vale `expand.md`.
+**Requisito.** Il riepilogo di `/df:df-design` riguarda solo la directory di design. Non parla di `df-braindump/` né di `df-expand/`.
 
-Chiedi prima conferma mostrando le differenze nel riepilogo della chiusura del ciclo di expand.
-
-**Proposta.** Il riepilogo di `/df:df-design` avvisa che `df-expand/` esiste solo in quel checkout e che si perde quando il worktree viene rimosso.
-
-Mi aspetto che l'utente veda i .gitignore, il riepilogo di /df:df-design deve occuparsi solo della directory df:df-design, non di braindump o di expand. Non inquiniamo ulteriormente design.
+**Perché.** L'utente vede i `.gitignore`, e `df-design` non deve occuparsi delle directory degli altri comandi.
