@@ -9,6 +9,8 @@ Read [df-mode](../df-mode/SKILL.md) first. Its rules apply to every step.
 
 The input is what the user passes or says in the chat, the current design documents, and the current code if there is any.
 
+If `df-braindump/braindump.md` exists at the root of the current checkout, it is input too. When two ideas in it contradict each other, the last one counts. A choice that the user left to you becomes a proposal. Do not read `df-braindump/open-questions.md`. The questions of the braindump stay out of the design, also when you remember them from the chat, because the user chose not to answer them. Where the design needs one of those answers, write a proposal in the thematic file.
+
 ## Steps
 
 1. Find the design directory. If the design is new, ask for the directory and suggest a worktree in one message, as [df-mode](../df-mode/SKILL.md#design-directory) says, and wait for the answer. Then create the directory.
@@ -22,7 +24,7 @@ The input is what the user passes or says in the chat, the current design docume
 
 Run steps 3 to 8 every time.
 
-End with a short summary in the chat: what changed, and all the [open points](../df-mode/SKILL.md#open-points).
+End with a short summary in the chat: what changed, and all the [open points](../df-mode/SKILL.md#open-points). If you created a worktree, give its path and its branch. If you read a braindump, warn that it exists only in this checkout, and that it is lost when the worktree is removed.
 
 If there are no open points and the design has at least four thematic files, without counting `README.md` and `open-questions.md`, suggest `/df:df-review` in the last line of the summary. Write one sentence in the language of the chat:
 
@@ -34,7 +36,7 @@ Do not wait for an answer, and do not start the review yourself. Do not repeat t
 
 ## README
 
-The `README.md` of the design directory contains these parts, in the language of the documents:
+The `README.md` of the design directory contains these parts, in the language of the documents. For the `README.md` of a dive, see [df-dive](../df-dive/SKILL.md#directory).
 
 - A reminder at the top to remove the design directory before the pull request.
 - One or two sentences about what the product or the change is.
