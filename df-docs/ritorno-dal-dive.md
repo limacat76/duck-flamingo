@@ -6,11 +6,11 @@
 
 **Requisito.** Alla fine l'agente consiglia di chiamare `/df:df-review` e di implementare in un agente fresco.
 
-**Proposta.** Il consiglio c'è sempre, anche quando mancano le condizioni che `df-design` usa per suggerire la review. Dice anche in quale directory e su quale branch aprire la chat nuova.
+**Requisito.** Il consiglio c'è sempre, anche quando mancano le condizioni che `df-design` usa per suggerire la review. Dice anche in quale directory e su quale branch aprire la chat nuova.
 
 ## Passi
 
-**Proposta.** Il dive è completato quando l'utente chiama il comando. L'agente fa questi passi:
+**Requisito.** Il dive è completato quando l'utente chiama il comando. L'agente fa questi passi:
 
 1. Trova il dive attivo e il branch di origine nella riga `Branch`. Se non trova un dive attivo, lo dice e si ferma.
 2. Se ci sono modifiche senza commit nella directory di design, segue la regola di `df-mode` sul feedback. Se ce ne sono fuori, le elenca e si ferma.
@@ -20,16 +20,16 @@
 
 ## Merge
 
-**Proposta.** Il merge usa `--no-ff`, così la storia mostra il dive come un'unità. Se il progetto ha un'altra convenzione, come squash o pull request, vale quella.
+**Requisito.** Il merge usa `--no-ff`, così la storia mostra il dive come un'unità. Se il progetto ha un'altra convenzione, come squash o pull request, vale quella.
 
-**Proposta.** Il messaggio è `design: lesson learned from <dive>`, nella forma che chiedono le [convenzioni git](git.md).
+**Requisito.** Il messaggio è `design: lesson learned from <dive>`, nella forma che chiedono le [convenzioni git](git.md).
 
-**Proposta.** Se il branch di origine è aperto in un altro worktree, l'agente fa il merge in quel worktree. Se lì ci sono modifiche senza commit, si ferma e lo dice.
+**Requisito.** Se il branch di origine è aperto in un altro worktree, l'agente fa il merge in quel worktree. Se lì ci sono modifiche senza commit, si ferma e lo dice.
 
-**Proposta.** L'agente risolve i conflitti nei documenti di design. Se un conflitto tocca altri file, annulla il merge con `git merge --abort`, elenca i file e chiede all'utente come procedere.
+**Requisito.** L'agente risolve i conflitti nei documenti di design. Se un conflitto tocca altri file, annulla il merge con `git merge --abort`, elenca i file e chiede all'utente come procedere.
 
 **Perché.** In `df-mode` l'agente non scrive codice, e risolvere un conflitto nel codice è scrivere codice.
 
-**Proposta.** L'agente non cancella il branch e il worktree del dive. Il riepilogo contiene i comandi per farlo.
+**Requisito.** L'agente non cancella il branch e il worktree del dive. Il riepilogo contiene i comandi per farlo.
 
-**Proposta.** Dopo il ritorno da un dive dentro un altro dive, il dive attivo è quello di livello superiore.
+**Requisito.** Dopo il ritorno da un dive dentro un altro dive, il dive attivo è quello di livello superiore.
