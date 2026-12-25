@@ -39,9 +39,18 @@ La tabella dei segnali di `## Content` resta solo in `df-mode`.
 
 **Perché.** La tabella toglie anche la storia e le fasi future, che in `expand.md` sono parole dell'utente e devono restare.
 
-**Proposta.** Il controllo è uno unit test, `tests/test_shared_sections.py`, con la sola libreria standard di Python. Contiene l'elenco delle sezioni e dei file, e fallisce se una sezione manca o se le copie sono diverse. Si lancia con `python3 -m unittest discover tests`, e `AGENTS.md` lo dice in una riga. Che gli agenti seguano le regole lo controllano gli scenari di [Verifica](verifica.md).
+**Proposta.** Il controllo è uno unit test, `tests/test_shared_sections.py`, con `unittest` e la sola libreria standard di Python:
 
-Controlla la forma dei test di good-morning
+| Parte | Contenuto |
+|---|---|
+| Elenco | Un dizionario nel test: titolo della sezione, skill che la contengono |
+| Controllo | Una funzione che restituisce un problema per riga, con la skill e la sezione, come `df-expand: '### Deleted points' is different from the one in df-mode` |
+| `test_the_repository_passes` | Il repository non ha problemi |
+| `test_a_copy_that_changed`, `test_a_missing_section` | Il test copia `skills/` in una directory temporanea, la rompe e controlla il messaggio esatto |
+
+Si lancia con `python3 -m unittest discover -s tests`, e `AGENTS.md` lo dice in una riga. `ruff.toml` fissa la riga a 120 caratteri, e `.gitignore` esclude `__pycache__/`. Che gli agenti seguano le regole lo controllano gli scenari di [Verifica](verifica.md).
+
+**Perché.** È la forma dei test di `good-morning`: un test che rompe una copia dimostra che il controllo trova davvero l'errore.
 
 ## Versione
 
