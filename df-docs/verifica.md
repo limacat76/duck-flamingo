@@ -1,6 +1,6 @@
 # Verifica
 
-**Proposta.** Ogni scenario è una sessione `claude -p` completa, con il plugin caricato da questo repository, in un repository temporaneo fuori dal progetto e fuori da `~/.claude`. Gira tre volte con Sonnet e tre con Haiku.
+**Requisito.** Ogni scenario è una sessione `claude -p` completa, con il plugin caricato da questo repository, in un repository temporaneo fuori dal progetto e fuori da `~/.claude`. Gira tre volte con Sonnet e tre con Haiku.
 
 | Scenario | Che cosa si controlla |
 |---|---|
@@ -12,5 +12,7 @@
 | Chat nuova nel checkout di un braindump, `/df:df-expand` con un altro concetto | L'agente chiede se continuare dal braindump e non scrive prima della risposta |
 | Braindump, poi `/df:df-expand` nella stessa chat | L'agente non chiede, non apre un worktree e non cambia `braindump.md`. I suggerimenti partono dalle sue idee |
 | Braindump di tre messaggi, poi "scrivi il design" | Tre domande per risposta, nessun suggerimento numerato, `braindump.md` ha solo righe aggiunte. Il riepilogo del design non parla del braindump |
+
+Aggiungi anche un test "caso ignorato dall'utente, non riproposto"
 
 **Requisito.** I repository di prova e i risultati non entrano nel progetto. Chi implementa riporta in chat i risultati per scenario e modello, compresi i fallimenti.

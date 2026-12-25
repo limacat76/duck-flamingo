@@ -26,13 +26,17 @@
 
 **Perché.** I rifiuti annotati tornano nel contesto e lo inquinano, anche dopo un `/compact`.
 
-**Proposta.** Le parole del messaggio che servono solo a rifiutare, come `il 5 no`, non entrano in `expand.md`. Se il rifiuto contiene un vincolo, come `no, deve funzionare offline`, l'agente scrive il vincolo.
+**Requisito.** Le parole del messaggio che servono solo a rifiutare, come `il 5 no`, non entrano in `expand.md`. Se il rifiuto contiene un vincolo, come `no, deve funzionare offline`, l'agente scrive il vincolo.
 
-**Proposta.** Se l'utente rifiuta un punto che aveva accettato, l'agente toglie quel punto da `expand.md`, con la risposta che lo accettava.
+Da testare che sia ciò che intendiamo.
+
+**Requisito.** Se l'utente rifiuta un punto che aveva accettato, l'agente toglie quel punto da `expand.md`, con la risposta che lo accettava.
+
+Esatto, e come `## Content` di `skills/df-mode/SKILL.md` la cancellazione rimuove 
 
 ## Punto di partenza
 
-**Proposta.** Se nel checkout c'è `df-braindump/braindump.md`, e il messaggio porta un concetto suo, l'agente chiede se continuare dal braindump e aspetta la risposta prima di scrivere:
+**Requisito.** Se nel checkout c'è `df-braindump/braindump.md`, e il messaggio porta un concetto suo, l'agente chiede se continuare dal braindump e aspetta la risposta prima di scrivere:
 
 | Risposta | Effetto |
 |---|---|
@@ -41,11 +45,17 @@
 
 **Perché.** Il braindump può riguardare un'altra idea. È fuori da git, quindi un worktree nuovo non lo contiene e i due input non si mescolano.
 
-**Proposta.** L'agente continua dal braindump senza chiedere quando la risposta è già chiara: il braindump è attivo in quella chat, l'utente lo nomina, oppure il messaggio non contiene un concetto.
+Direi che il perché è leggermente diverso, dimmi se ti quaglia altrimenti lasciamo il tuo. Se arrivo in feature/cavoli-in-salita e faccio un braindump locale, lo scrivo in feature/cavoli-in-salita, ma poi mi ritrovo sulla tazza che penso "e come mi faccio pagare i cavoli in salita?" allora il braindump è il punto da dove iniziare corretto. Non mi aspetto che la forma di df-format o df-dive porti a casini strani, ma in tal caso mi aspetto che l'agente comprenda che l'utente stia per sbattere il nasino e gli proponga un alternativa al di fuori delle regole.
 
-**Proposta.** `/df:df-expand` chiude il braindump attivo. Il messaggio che contiene il comando va in `expand.md`, e `braindump.md` non cambia più.
+Proponimi come comunicare questo in usage.md e comincia a mettere una proposta di docs/design/FOUNDATION.md con queste indicazioni di design con raccolta dati sulla forma d’uso di duck-flamingo. Magari rimetti anche lo schema che ti ho dato nel feedback precedente: i tre livelli di input.
+
+**Requisito.** L'agente continua dal braindump senza chiedere quando la risposta è già chiara: il braindump è attivo in quella chat, l'utente lo nomina, oppure il messaggio non contiene un concetto.
+
+**Requisito.** `/df:df-expand` chiude il braindump attivo. Il messaggio che contiene il comando va in `expand.md`, e `braindump.md` non cambia più.
 
 **Proposta.** Se nel checkout corrente c'è `df-expand/`, `/df:df-braindump` non apre un braindump. L'agente dice in una riga che un'idea nuova si raccoglie in una chat nuova dal checkout principale, e tratta il messaggio come parte dell'espansione.
+
+Proponimi invece un modo diverso di riconciliare, magari qualcosa dove l'agente chiede "sei sicuro? cosa intendi?"
 
 ## Passaggio al design
 
@@ -53,11 +63,13 @@
 
 **Requisito.** Prima che parta il design, l'agente mostra in chat un riepilogo di chiusura. Se due punti si contraddicono, dentro `expand.md` o tra `braindump.md` ed `expand.md`, il riepilogo mostra le differenze e l'agente chiede conferma di quale vale.
 
-**Proposta.** Per ogni differenza l'agente consiglia il punto più recente. Scrive la conferma in `expand.md`, che da lì prevale sul braindump. Se non ci sono differenze, passa al design senza aspettare.
+**Requisito.** Per ogni differenza l'agente consiglia il punto più recente. Scrive la conferma in `expand.md`, che da lì prevale sul braindump. Se non ci sono differenze, passa al design senza aspettare.
 
 **Requisito.** I suggerimenti rifiutati o ignorati non restano sul disco quando parte il design.
 
-**Proposta.** Alla chiusura, dopo le conferme, l'agente cancella `suggestions.md`.
+**Requisito.** Alla chiusura, dopo le conferme, l'agente cancella `suggestions.md`.
+
+Certo. Aggiungiamo anche nel frontmatter qualcosa che è `not for design` come detto in un altra parte. E documentiamolo.
 
 **Requisito.** `/df:df-design` decide da solo che cosa è un requisito e che cosa è una proposta. `df-expand` non gli dà regole sui tag.
 
