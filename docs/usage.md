@@ -173,6 +173,8 @@ In the example, `todo.py` already has due dates, on the branch `feat/due-dates`:
 /df:df-dive when-a-task-is-late The list is wrong. A task that is due today is already red, and the tasks I finished stay red forever.
 ```
 
+`when-a-task-is-late` is the name of the dive. You can leave it out and only describe the part: the agent proposes a name, and you can change it in your answer.
+
 The agent proposes the branch `design/when-a-task-is-late` and a worktree. After you answer, it writes and commits the dive in `df-docs/when-a-task-is-late/`. The dive says what is correct, which mistake to avoid, and how to check it:
 
 | Correct behavior | Mistake to avoid | How to check it |
