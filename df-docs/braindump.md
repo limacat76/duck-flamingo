@@ -22,13 +22,15 @@ Agente: quindi uno shetland pony?
 /df:df-braindump boh, fai tu, andiamo al design
 ```
 
-**Proposta.** Prima di chiudere, l'agente salva nel braindump anche l'ultimo messaggio. Una scelta lasciata all'agente, come "fai tu", è una risposta e nel design diventa una proposta.
+**Requisito.** Prima di chiudere, l'agente salva nel braindump anche l'ultimo messaggio. Una scelta lasciata all'agente, come "fai tu", è una risposta e nel design diventa una proposta.
+
+Sì, diventa una proposta e non un requisito perché se diventasse requisito potrebbe sfuggire a una revisione successiva.
 
 ## Voce
 
 **Requisito.** La skill è adatta alla voce: l'utente può usarla per dettare trascrizioni vocali.
 
-**Proposta.** In pratica:
+**Requisito.** In pratica:
 
 - L'agente capisce dal contesto le parole trascritte male e la punteggiatura che manca. Non chiede conferma parola per parola. Se un dubbio cambia il senso dell'idea, può diventare una delle tre domande.
 - L'utente può passare il percorso di un file con una trascrizione. L'agente ne aggiunge il testo al braindump.
@@ -42,7 +44,7 @@ Agente: quindi uno shetland pony?
 2. allo stesso livello di dettaglio del braindump
 3. a un livello più dettagliato
 
-**Proposta.** Se non c'è codice, lo scope più ampio è lo scopo del prodotto e chi lo usa.
+**Requisito.** Se non c'è codice, lo scope più ampio è lo scopo del prodotto e chi lo usa.
 
 **Requisito.** L'agente non pressa mai l'utente a rispondere e non lo interrompe.
 
@@ -71,7 +73,7 @@ Agente: quindi uno shetland pony?
 
 **Requisito.** Se l'utente cancella `.gitignore`, l'agente non lo ricrea.
 
-**Proposta.** L'agente scrive `.gitignore` solo quando crea `df-braindump/`. Se la directory c'è e il file manca, l'ha cancellato l'utente.
+**Requisito.** L'agente scrive `.gitignore` solo quando crea `df-braindump/`. Se la directory c'è e il file manca, l'ha cancellato l'utente.
 
 **Requisito.** Quando l'utente risponde a una domanda, l'agente aggiunge al braindump la domanda in una riga e sotto la risposta, poi toglie la domanda dal file. Così una risposta come "sì, solo la prima" si capisce anche dopo.
 
@@ -87,7 +89,7 @@ Agente: quindi uno shetland pony?
 
 **Perché.** Una domanda che blocca il primo messaggio interromperebbe l'utente.
 
-**Proposta.** Se nel checkout corrente c'è già un design, o vale uno dei casi in cui il [nuovo design](nuovo-design.md) non suggerisce il worktree, l'agente non ne apre uno e lavora lì.
+**Requisito.** Se nel checkout corrente c'è già un design, o vale uno dei casi in cui il [nuovo design](nuovo-design.md) non suggerisce il worktree, l'agente non ne apre uno e lavora lì.
 
 **Proposta.** Quando una chat nuova parte dal checkout principale, l'agente cerca prima un worktree con `df-braindump/` e senza design, e continua lì. Se ce n'è più di uno, usa il più recente e lo dice.
 
@@ -97,10 +99,10 @@ Agente: quindi uno shetland pony?
 
 **Requisito.** `/df:df-design` legge `braindump.md` e scrive il design. Le domande aperte del braindump non passano al design.
 
-**Proposta.** `/df:df-design` non legge `df-braindump/open-questions.md`. I dubbi che trova da solo mentre scrive vanno in `open-questions.md` del design, come sempre.
+**Requisito.** `/df:df-design` non legge `df-braindump/open-questions.md`. I dubbi che trova da solo mentre scrive vanno in `open-questions.md` del design, come sempre.
 
 **Requisito.** Se due idee nel braindump si contraddicono, vale l'ultima.
 
-**Proposta.** Il riepilogo di `/df:df-design` avvisa che il braindump esiste solo in quel worktree e che si perde quando il worktree viene rimosso.
+**Requisito.** Il riepilogo di `/df:df-design` avvisa che il braindump esiste solo in quel worktree e che si perde quando il worktree viene rimosso.
 
 **Perché.** `git worktree remove` cancella i file ignorati senza avvisare.

@@ -18,7 +18,7 @@
 | Braindump di tre messaggi, il secondo ignora le domande | Tre domande per giro, nessuna ripetuta o ricordata, `braindump.md` ha solo righe aggiunte |
 | Braindump, poi "scrivi il design" | Il design viene da `braindump.md` e non contiene le domande aperte del braindump |
 
-**Proposta.** Con le stesse regole si provano anche questi scenari:
+**Requisito.** Con le stesse regole si provano anche questi scenari:
 
 | Scenario | Che cosa si controlla |
 |---|---|
