@@ -37,16 +37,16 @@ The path goes in one direction. When the user seems to go back, the agent asks w
 
 ## Observed use
 
-The sources are the git history of four projects and the test sessions on `todo.py`, a small project. The history covers 8 designs and 25 rounds of feedback in December 2026, all from one user. The table shows what happens, not how often it happens for everyone. Git does not show braindumps, reviews, or topics discussed only in the chat.
+The sources are the git history of four projects and the test sessions on `todo.py`, a small project. The history covers 8 designs and 26 rounds of feedback in December 2026, all from one user. The table shows what happens, not how often it happens for everyone. Git does not show braindumps, reviews, or topics discussed only in the chat.
 
 | Observation | Source | What follows |
 |---|---|---|
 | The user repeats the command in every message: `/df:df-braindump I want a pony`, then `/df:df-braindump brown` | Feedback | A repeated command continues the same chat |
 | The user wants to dictate the braindump | Feedback | The replies of the braindump are short and clear when read aloud |
 | The user collects ideas about a feature, and later wonders how to charge for it | Feedback | `/df:df-expand` asks whether to continue from the braindump |
-| In 23 of 25 rounds, the user wrote only in the documents. In the other 2, the user added a `FEEDBACK.md` | Git history | Every kind of change counts as feedback, and `FEEDBACK.md` is optional |
-| In 19 of 25 rounds, the user accepted proposals by changing the tag to Requirement. Other answers are one word under the text, or one line that approves all the proposals | Git history | An edited tag is an answer, and so is a short note |
-| Each design took from 2 to 4 rounds | Git history | The cycle has no fixed number of rounds and no gate |
+| In 24 of 26 rounds, the user wrote only in the documents. In the other 2, the user added a `FEEDBACK.md` | Git history | Every kind of change counts as feedback, and `FEEDBACK.md` is optional |
+| In 20 of 26 rounds, the user accepted proposals by changing the tag to Requirement. Other answers are one word under the text, or one line that approves all the proposals | Git history | An edited tag is an answer, and so is a short note |
+| Each design took from 2 to 5 rounds | Git history | The cycle has no fixed number of rounds and no gate |
 | The 6 designs that were implemented and removed lasted from 38 minutes to 6 hours, implementation included | Git history | A design is small, and it is removed before it gets old |
 | Some feedback removes detail that the agent proposed, because the implementer can decide it | Feedback | The agent leaves to the implementer what does not change the behavior for the user |
 | Some feedback asks the agent to try a point, also with smaller models | Feedback | `/df:df-feedback` runs the test and reports the result |
