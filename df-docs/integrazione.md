@@ -28,7 +28,7 @@
 
 **Perché.** Durante una chat libera l'agente non legge `df-mode`, quindi un link a quel file non basta.
 
-**Proposta.** Ogni testo ripetuto è una sezione con lo stesso titolo e lo stesso contenuto nelle due skill. Le sezioni sono due:
+**Requisito.** Ogni testo ripetuto è una sezione con lo stesso titolo e lo stesso contenuto nelle due skill. Le sezioni sono due:
 
 | Sezione | Dove sta |
 |---|---|
@@ -40,6 +40,8 @@ La tabella dei segnali di `## Content` resta solo in `df-mode`.
 **Perché.** La tabella toglie anche la storia e le fasi future, che in `expand.md` sono parole dell'utente e devono restare.
 
 **Proposta.** Il controllo è uno unit test, `tests/test_shared_sections.py`, con la sola libreria standard di Python. Contiene l'elenco delle sezioni e dei file, e fallisce se una sezione manca o se le copie sono diverse. Si lancia con `python3 -m unittest discover tests`, e `AGENTS.md` lo dice in una riga. Che gli agenti seguano le regole lo controllano gli scenari di [Verifica](verifica.md).
+
+Controlla la forma dei test di good-morning
 
 ## Versione
 
