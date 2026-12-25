@@ -2,17 +2,7 @@
 
 **Requisito.** Una nuova skill, `skills/df-expand/SKILL.md`, serve a iterare su un concetto da espandere prima di finalizzarne il design.
 
-**Requisito.** La skill imita `/df:df-braindump` nella forma: una chat libera, che l'utente guida.
-
-**Proposta.** Dal braindump riprende queste regole:
-
-- Ha un mode suo, attivo finché l'utente non lo chiude. Non legge `df-mode` all'inizio, e una funzione descritta dall'utente non è una richiesta di implementarla.
-- L'utente può ripetere il comando a ogni messaggio: è sempre la stessa espansione.
-- L'agente legge il codice e il design, scrive solo nella [sua directory](file-e-design.md#file) e non fa commit.
-- Al primo messaggio apre il worktree senza aspettare, negli stessi casi, e lo dice in una riga. Se il messaggio non contiene un concetto, chiede prima quale espandere.
-- L'agente non pressa l'utente, non ricorda i punti ignorati e lo segue se cambia argomento. Non usa strumenti che bloccano la chat in attesa di una scelta.
-
-Domanda: ci sono cose che si possono mettere a fattor comune? Come df-dialogue-mode?
+**Requisito.** La skill imita `/df:df-braindump` nella forma: una chat libera, che l'utente guida. Le [regole comuni](regole-comuni.md) valgono per entrambe.
 
 ## Suggerimenti
 
@@ -33,7 +23,9 @@ Domanda: ci sono cose che si possono mettere a fattor comune? Come df-dialogue-m
 
 **Requisito.** L'agente può fare una domanda aperta al posto di un suggerimento solo quando la risposta la conosce soltanto l'utente, per esempio chi userà il prodotto. Conta nei tre.
 
-**Requisito.** L'agente non ripete un suggerimento ignorato o rifiutato, a meno che l'utente torni su quel punto. Se non ha niente di utile da suggerire, lo dice in una frase e non riempie la risposta.
+**Requisito.** L'agente non ripete un suggerimento ignorato o rifiutato, a meno che l'utente torni su quel punto. Per i rifiuti si basa solo sulla chat, perché [non restano sul disco](file-e-design.md#rifiuti).
+
+**Requisito.** Se l'agente non ha niente di utile da suggerire, lo dice in una frase e non riempie la risposta. Non propone di passare al design: decide l'utente.
 
 **Requisito.** Se l'utente chiede a che punto è il concetto, l'agente lo riassume in chat: che cosa è deciso e che cosa è lasciato all'agente.
 

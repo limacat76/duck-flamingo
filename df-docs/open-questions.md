@@ -1,7 +1,7 @@
 # Domande aperte
 
-## L'agente può proporre di passare al design?
+## Che cosa fa `/df:df-design` in una chat nuova, se nel checkout c'è un'espansione non chiusa?
 
-Il braindump non propone mai di chiudere. L'espansione invece ha un traguardo, cioè un concetto pronto per il design.
+Nella chat dell'espansione è `df-expand` a chiudere e a passare `expand.md` al design. In una chat nuova quelle regole non sono caricate, quindi `df-design` conosce l'espansione solo se la sua skill la nomina.
 
-**Requisito.** No. Quando non ha altri suggerimenti utili lo dice, come in [Suggerimenti](conversazione.md#suggerimenti), e l'utente decide se continuare o passare al design.
+**Proposta.** `df-design` non nomina l'espansione. Per chiuderla da una chat nuova, l'utente scrive `/df:df-expand scrivi il design`, che mostra il riepilogo, cancella `suggestions.md` e passa al design. `docs/usage.md` lo spiega. Il rischio è che chi lancia direttamente `/df:df-design` ottenga un design senza le idee dell'espansione. L'alternativa è una sola frase in `df-design`, che dice di leggere `df-expand/expand.md` se esiste.

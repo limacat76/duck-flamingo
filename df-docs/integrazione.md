@@ -2,22 +2,15 @@
 
 ## Altre skill
 
-**Proposta.** Le skill esistenti cambiano solo in questi punti:
+**Requisito.** `skills/df-design/SKILL.md` perde la frase del riepilogo che avvisa del braindump, come dice [Passaggio al design](file-e-design.md#passaggio-al-design).
+
+**Proposta.** Le altre skill cambiano solo in questi punti:
 
 | File | Modifica |
 |---|---|
-| `skills/df-mode/SKILL.md` | Nella descrizione, `/df:df-expand` è un'altra eccezione alla lettura iniziale di `df-mode`. Nel ciclo, può venire prima del passo 1, da solo o dopo un braindump |
-| `skills/df-design/SKILL.md` | Legge `expand.md` come dice [Passaggio al design](file-e-design.md#passaggio-al-design). La descrizione nomina l'espansione tra gli input |
-
-Come detto in f-e-d, non mi piace.
-
-| `skills/df-braindump/SKILL.md` | Si chiude anche con `/df:df-expand`. Non apre un worktree se nel checkout c'è `df-expand/` |
-
-**Proposta.** `skills/df-expand/SKILL.md` contiene tutte le sue regole e non rimanda a `df-braindump`. Rimanda a `worktree.md`, `df-mode` e `df-design`.
-
-**Perché.** Le regole del braindump per la voce e per le tre domande contraddicono quelle dell'espansione, e un agente che legge entrambe le può mescolare.
-
-Sensibile. A meno che non ci siano delle cose a fattor comune.
+| `skills/df-mode/dialogue.md` | File nuovo con le [regole comuni](regole-comuni.md) |
+| `skills/df-mode/SKILL.md` | Nella descrizione, `/df:df-expand` è un'altra eccezione alla lettura iniziale di `df-mode`. Il ciclo dice che l'espansione è un passaggio opzionale tra l'input e il design |
+| `skills/df-braindump/SKILL.md` | Le regole comuni passano in `dialogue.md`. Si aggiungono i due casi con `df-expand` descritti in [Punto di partenza](file-e-design.md#punto-di-partenza). Il resto del comportamento non cambia |
 
 ## Documentazione
 
