@@ -4,6 +4,40 @@ The examples come from real test sessions. The project is `todo.py`, a small com
 
 Type the full command name, such as `/df:df-design`. Your agent can have its own `/design`, `/feedback`, or `/review`, and the `df-` in each name keeps the commands apart.
 
+## `/df:df-braindump`: collect your ideas
+
+Use the braindump when you do not know yet what you want. Type or dictate your ideas, in any order.
+
+```text
+/df:df-braindump I want todo.py to remind me of things. A due date on every task, and the late ones in red.
+```
+
+The agent opens a [worktree](#the-worktree), saves your words, reacts, and asks three questions:
+
+```text
+Should todo.py reach out to you on its own, or is it enough to see the late tasks when you run it?
+
+When you add a task and give no date, what should happen?
+
+What should happen to the tasks you already saved, which have no date?
+```
+
+You can ignore the questions, answer one of them, or change the subject. Here the user continues with `The date is only a day, no time. I look at the list in the morning.`
+
+You can repeat the command in every message, or leave it out. You can also pass the path of a file with a transcript.
+
+The files are in `df-braindump/`, at the root of the worktree:
+
+| File | Content |
+|---|---|
+| `braindump.md` | Your words, exactly as you wrote them |
+| `open-questions.md` | The questions that you did not answer, each with its reason |
+| `.gitignore` | Keeps the directory out of git |
+
+To close the braindump, write `Write the design.` or run `/df:df-design`. The agent turns `braindump.md` into a design. The questions you ignored do not go into it.
+
+The braindump exists only in that worktree. If you remove the worktree, git deletes the braindump without a warning.
+
 ## `/df:df-design`: write the design 🦆
 
 Pass a description, a transcript, or the path of a file with your notes.
@@ -12,7 +46,7 @@ Pass a description, a transcript, or the path of a file with your notes.
 /df:df-design todo.py needs an export to CSV, so I can open my tasks in a spreadsheet. The columns are text and done. Tasks also need a due date.
 ```
 
-The first time, the agent asks which directory to use and proposes `df-docs/`. After you answer, it writes and commits these files:
+The first time, the agent asks which directory to use and proposes `df-docs/`. In the same message, it suggests a [worktree](#the-worktree). After you answer, it writes and commits these files:
 
 ```text
 df-docs/README.md
@@ -40,6 +74,22 @@ For example, `df-docs/csv-export.md` contains:
 ```
 
 The documents use the language of your request.
+
+### The worktree
+
+A worktree is a second checkout of your repository, with its own branch. The design and its implementation stay there, and your main checkout does not change.
+
+For each new design, the agent suggests one and waits for your answer:
+
+```text
+Worktree: I suggest a new branch, `design/csv-export`, in a worktree at `.claude/worktrees/csv-export`.
+```
+
+If you refuse, the agent writes the design in the current checkout. To skip the question, say what you want in the command, such as `create the worktree and the branch` or `no worktree`. The agent does not suggest a worktree when you are already in one, unless you open a dive.
+
+The name of the branch, the commit messages, and pushes follow the conventions of your project, for example the ones in `CLAUDE.md`. If your project has none, the agent uses `design/<name>` for the branch, starts its messages with `design:`, and does not push.
+
+Open the chat for the implementation in the worktree. The summary of the agent gives you the path.
 
 ## `/df:df-feedback`: update the design 🦩
 
@@ -113,6 +163,53 @@ A handoff file says what you want and why, if you gave a reason. It describes ho
 
 Before the pull request, move the files to where your team tracks future work. There is no fixed rule: you can also leave the directory in the repository.
 
+## `/df:df-dive`: specify one part better
+
+Use a dive when the agent implemented a part of the design and got it wrong. A dive is a small design inside the design, on its own branch.
+
+In the example, `todo.py` already has due dates, on the branch `feat/due-dates`:
+
+```text
+/df:df-dive when-a-task-is-late The list is wrong. A task that is due today is already red, and the tasks I finished stay red forever.
+```
+
+The agent proposes the branch `design/when-a-task-is-late` and a worktree. After you answer, it writes and commits the dive in `df-docs/when-a-task-is-late/`. The dive says what is correct, which mistake to avoid, and how to check it:
+
+| Correct behavior | Mistake to avoid | How to check it |
+|---|---|---|
+| A task due today is not red | Comparing with "today or earlier" | Check script, line `today` |
+| A task that is done is never red | Looking only at the date | Check script, line `finished` |
+| A task that is not done and was due yesterday is red | Removing the red from every task | Check script, line `yesterday` |
+
+The agent also ran the check on the current code. The lines `today` and `finished` printed `WRONG`, which are the two mistakes that the user described.
+
+While you are on the branch of the dive, `/df:df-feedback`, `/df:df-review`, and `/df:df-handoff` work on the dive. To implement it, open a new chat in its worktree. A dive can contain other dives.
+
+## `/df:df-float`: merge the dive back
+
+When you are satisfied with the dive, run this command in its worktree:
+
+```text
+/df:df-float
+```
+
+The agent merges the branch of the dive into the branch it came from, with the implementation if there is one:
+
+```text
+*   ab90df3 design: lesson learned from when-a-task-is-late
+|\  
+| * fa587a5 feat: a task is late from the day after its due date
+| * d316f8d design: when a task is late
+|/  
+* 2e169b8 feat: due dates
+```
+
+The files of the dive stay in `df-docs/when-a-task-is-late/`. The agent lists the points that are still open, and gives you the commands to remove the worktree and the branch.
+
+If the merge has a conflict in the code, the agent cancels the merge, names the files, and asks you how to proceed.
+
+After the merge, run `/df:df-review`, and then implement the design in a new chat.
+
 ## Start the implementation
 
 When the design is ready, open a new chat and type:
@@ -138,7 +235,10 @@ A directory under version control keeps the history of the design. It can be in 
 The agent remembers the choice in `~/.duck-flamingo/projects.md`, with one line per project:
 
 ```text
-/Users/me/work/shop: /Users/me/designs/shop
+/Users/me/work/shop: design-notes
+/Users/me/work/blog: /Users/me/designs/blog
 ```
+
+A directory inside the repository is a relative path, so that it is valid in every worktree. A directory outside the repository is an absolute path.
 
 To change the directory, name the new one in a command or edit the line. To go back to `df-docs/`, delete the line.
