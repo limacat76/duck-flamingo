@@ -231,6 +231,8 @@ In the example, `todo.py` already has due dates, on the branch `feat/due-dates`:
 
 `when-a-task-is-late` is the name of the dive. You can leave it out and only describe the part: the agent proposes a name, and you can change it in your answer.
 
+If the work is on another branch, the agent names that branch, proposes to start the dive there, and waits for your answer.
+
 The agent proposes the branch `design/when-a-task-is-late` and a worktree. After you answer, it writes and commits the dive in `df-docs/when-a-task-is-late/`. The dive says what is correct, which mistake to avoid, and how to check it:
 
 | Correct behavior | Mistake to avoid | How to check it |
@@ -277,6 +279,8 @@ Implement the design in `df-docs/`.
 ```
 
 A new chat saves context tokens, and the topics you handed off do not distract the agent.
+
+If you ask for the implementation in the chat of the design, the agent suggests a new chat and waits. To stay, say `implement it here`.
 
 Before you open the pull request, remove `df-docs/`. It is better not to keep old design documents: they describe what you wanted before the code existed.
 
