@@ -26,7 +26,7 @@ python3 evals/run.py --harness <name>    use the row of this harness, `claude-co
 
 **Why.** Running the same text again adds cost and no new information.
 
-**Proposal.** The version of a case covers its messages and its starting project, not its checks. When only the checks change, the saved runs stay valid and are [scored again](rounds.md#when-a-round-passes).
+**Requirement.** The version of a case covers its messages and its starting project, not its checks. When only the checks change, the saved runs stay valid and are [scored again](rounds.md#when-a-round-passes).
 
 **Why.** Otherwise each fix to a check makes the saved runs useless, and the same sessions are paid for again.
 
@@ -51,13 +51,15 @@ python3 evals/run.py --harness <name>    use the row of this harness, `claude-co
 
 **Proposal.** In Grok Build, the agent writes the case, changes the skill, and runs the unit tests. It does not use the row of another harness. It reports that the evals have not run, and gives the command to run in Claude Code.
 
+Acceptable risk to leave this uncovered right now and test this stream only on claude code for this PR (requirement).
+
 **Why.** [The steps](rounds.md#the-steps) need sessions, and the runner cannot start them for Grok Build.
 
 ## Sessions
 
 **Requirement.** Each run is a new `claude -p` session, in a new temporary repository outside this project. It loads the frozen copy with `--plugin-dir`, and no user settings, other plugins, or MCP servers. The later messages of a case resume the same session.
 
-**Proposal.** Before the sessions start, the runner copies `.claude-plugin/` and `skills/` from the frozen copy to a temporary directory with a neutral name. The sessions load the plugin from there. The copy in `build/eval/<round>/` is the record of the round.
+**Requirement.** Before the sessions start, the runner copies `.claude-plugin/` and `skills/` from the frozen copy to a temporary directory with a neutral name. The sessions load the plugin from there. The copy in `build/eval/<round>/` is the record of the round.
 
 **Why.** Claude Code shows each session the path of the skill, and [that path must not contain words such as `eval`](cases.md#how-a-case-is-written).
 

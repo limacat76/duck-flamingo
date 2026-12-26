@@ -12,6 +12,8 @@ A case is a starting project, one or more user messages, and the checks on the r
 
 **Proposal.** A skill always has three cases. A change of behavior changes one of them or replaces the one that matters least, and the report says which. A new skill starts with three.
 
+We start with three and I think three should be sufficient, but document that designs can propose new tests if it's needed for a more complex skill.
+
 **Why.** The cost of a round stays the same over time.
 
 ## The three cases of each skill
@@ -80,6 +82,8 @@ A case is a starting project, one or more user messages, and the checks on the r
 **Why.** The rules of the skills are mostly visible in files and git, and a check in code gives the same answer each time at no cost.
 
 **Proposal.** The expectation of a case is a sentence next to the case in `evals/cases/<skill>.py`, as in the table of the cases. A check has an error when it does not measure that sentence, and the agent fixes it without asking. If the sentence itself has to change after a failed run, the agent [asks first](rounds.md#when-the-agent-stops-and-asks).
+
+Left to implementer. Only the implementer can see the shape.
 
 **Why.** Without a written expectation, any failure can be called an error in the check.
 
