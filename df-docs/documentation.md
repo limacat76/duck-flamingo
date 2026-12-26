@@ -10,11 +10,11 @@
 
 **Why.** Opus is expected to perform better, at a higher cost.
 
-**Proposal.** `docs/EVALS.md` also holds the commands of the [runner](runner.md), how to add a case, and all the rules in [Rounds](rounds.md). It has these sections: when to run the evals, the steps, when a round passes, budget and when to ask, how to write a case.
+**Requirement.** `docs/EVALS.md` also holds the commands of the [runner](runner.md), how to add a case, and all the rules in [Rounds](rounds.md). It has these sections: when to run the evals, the steps, when a round passes, budget and when to ask, how to write a case.
 
 ## Three rules from the pstack `Eval` playbook
 
-**Proposal.** `docs/EVALS.md` adopts these three rules, in the form that [Rounds](rounds.md) gives them:
+**Requirement.** `docs/EVALS.md` adopts these three rules, in the form that [Rounds](rounds.md) gives them:
 
 | Rule | Why it is good here |
 |---|---|
@@ -22,13 +22,13 @@
 | Skip full evals for mechanical fixes | It limits the cost to edits that can change behavior |
 | Call small gaps inconclusive | With three runs for each case, one run of difference is usually chance |
 
-**Proposal.** The rules are in `docs/EVALS.md`, and `AGENTS.md` only points to it.
+**Requirement.** The rules are in `docs/EVALS.md`, and `AGENTS.md` only points to it.
 
 **Why.** Every agent session loads `AGENTS.md`, and only the sessions that change a skill need the rules. The pointer is needed, because an agent does not look for the file on its own.
 
 ## `AGENTS.md`
 
-**Proposal.** The section "After you change a skill" becomes:
+**Requirement.** The section "After you change a skill" becomes:
 
 ```markdown
 # After you change a skill
@@ -37,7 +37,7 @@
 2. If the behavior of the skill changes, read [docs/EVALS.md](docs/EVALS.md) before you edit the skill or start a session. It says which evals to run, how much they can cost, and when to stop and ask the user. These rules apply even when a design or a mode tells you not to ask.
 ```
 
-**Proposal.** The section "When you refine the design in df-mode" gets this paragraph:
+**Requirement.** The section "When you refine the design in df-mode" gets this paragraph:
 
 ```markdown
 When a design changes the behavior of a skill, add this sentence to the implementer section of `df-docs/README.md`: "Eval sessions are the exception: follow `docs/EVALS.md`, which says when to stop and ask."
