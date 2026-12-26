@@ -2,9 +2,13 @@
 
 The user runs `/df:df-dive` about an implementation that is not on the current branch. For example, the session is on `main`, and the code is only on `feat/due-dates`.
 
-What the agent does in this situation is an [open question](open-questions.md). The points below hold for both answers. They are in `skills/df-dive/SKILL.md`, and apply only to dives.
+All the changes on this page are in `skills/df-dive/SKILL.md`, and apply only to dives.
 
 **Requirement.** Before it creates the branch, the agent checks that the current branch contains the work that the user describes. If it does not, the agent looks for that work in the other branches. If no branch has it, the dive starts from the current branch.
+
+**Requirement.** When the work is on another branch, the agent asks first. It says that the current branch does not contain the work, names the branch that does, and proposes to start the dive there. It writes nothing and creates no branch until the user answers, also when the command already gives the name and asks for the worktree. The line "If the user already answered all of this in the command, do not ask again" gets this exception.
+
+**Why.** A dive on a branch that the user did not expect is work to undo.
 
 **Requirement.** The dive starts from the last commit of the branch that contains the work. The `Branch` line gives that branch after `from`. Step 3 says this in place of "the branch you were on", and it also replaces the start commit in "Create it" of `worktree.md`.
 

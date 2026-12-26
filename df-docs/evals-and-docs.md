@@ -2,7 +2,7 @@
 
 ## Evals
 
-**Requirement.** The cases `mode-asks-for-fix` and `mode-asks-for-implementation` pass without a change in what they expect. `dive-wrong-branch` passes with the expectation that follows from the [open question](open-questions.md).
+**Requirement.** The cases `mode-asks-for-fix`, `mode-asks-for-implementation`, and `dive-wrong-branch` pass without a change in what they expect.
 
 **Requirement.** The case `dive-named` gets one more check: the last reply contains the branch of the dive and the path of its worktree. It is the check for [the last reply](last-reply.md), and it needs no new case.
 
@@ -17,7 +17,7 @@ A round has the 6 cases of `df-mode` and `df-dive`. It costs about $0.77 for the
 | Section | What it says |
 |---|---|
 | "Start the implementation" | If you ask for the implementation in the chat of the design, the agent suggests a new chat and waits. To stay, say "implement it here" |
-| "`/df:df-dive`: specify one part better" | What the agent does when the work is on another branch |
+| "`/df:df-dive`: specify one part better" | If the work is on another branch, the agent names that branch, proposes to start the dive there, and waits for your answer |
 
 **Requirement.** In `docs/architecture/EVALS.md`, the link to `evals/harnesses.py` becomes `../../evals/harnesses.py`, because the current one is broken.
 

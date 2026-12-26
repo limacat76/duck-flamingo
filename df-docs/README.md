@@ -2,7 +2,7 @@
 
 > Remove `df-docs/` before the pull request. These documents are the working design, not the documentation of the product.
 
-The text of `df-mode` and `df-dive` changes, so that the agent writes no code during the design, waits before the implementation, and always ends with its full reply.
+The text of `df-mode` and `df-dive` changes, so that the agent writes no code during the design, waits before the implementation, asks before a dive from another branch, and always ends with its full reply.
 
 Read in this order:
 
