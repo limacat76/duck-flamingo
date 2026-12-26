@@ -17,25 +17,32 @@ python3 evals/run.py --rescore <round>   run the checks again on saved runs, wit
 
 **Requirement.** A skill changed when a file in its directory differs from the point where the branch left `main`, uncommitted changes included. `worktree.md` belongs to `df-mode`.
 
-**Proposal.** The sessions run only on Sonnet. [Documentation](documentation.md#docsevalsmd) gives the reason.
-
-I think there should be a map, mapping model versus harness.
-Each harness run its own tests.
-
-|Harness|Model|Effort|Notes|
-|--|--|--|--|
-|Claude Code|Sonnet|Medium|I usually use high, give me $$ difference for both models|
-|Grok Build|Grok 4.7|250K Slow|I don't know if it's how it calls the model|
-
-For now we just use a map or a table for delegation, so that this feature can be completed and test later.
-
-**Requirement.** The runner has no option for the model. It saves the exact model ID with each run.
+**Requirement.** When `df-mode` or `df-dialogue-mode` changes, only the three cases of that mode run. The commands that read it do not count as changed.
 
 **Requirement.** Each round runs on a frozen copy of the skills.
 
 **Requirement.** The runner copies the plugin into the directory of the round and identifies the copy by a hash of `skills/`. If a case already has all its runs for the same hash and the same version of the case, the runner says so and starts nothing.
 
 **Why.** Running the same text again adds cost and no new information.
+
+## Harnesses
+
+**Requirement.** Each harness runs its own evals, on the model that this table gives it:
+
+| Harness | Model | Effort |
+|---|---|---|
+| Claude Code | `sonnet` | `medium`, [to confirm](open-questions.md) |
+| Grok Build | `grok-4.7[fast=false,context=256k]` | `medium`, [to confirm](open-questions.md) |
+
+**Requirement.** The runner reads the model from this table and has no option for it. It saves the exact model ID with each run.
+
+**Proposal.** The table is a dictionary in `evals/harnesses.py`. The runner has no option for the effort either, and saves the harness and the effort with each run. A run made with another model or effort does not count as already done.
+
+**Requirement.** The runner starts sessions only for Claude Code. Grok Build has only its row in the table.
+
+**Proposal.** `--harness <name>` chooses the row, and the default is `claude-code`. With `grok-build`, the runner prints the model of the row, says that it cannot start sessions for that harness, and exits with an error.
+
+**Why.** An agent in Grok Build then knows that no evals ran, and does not report the results of another harness as its own.
 
 ## Sessions
 
@@ -59,9 +66,13 @@ For now we just use a map or a table for delegation, so that this feature can be
 
 ## Output
 
-**Proposal.** The results go in `evals/results/<round>/`, which git ignores: the frozen copy, one JSON file for each run, and `summary.json`. A run holds the messages, the replies, the tools used, and the files and git state after each message.
+**Requirement.** The temporary files of the evals go in `build/eval/`, one directory for each round: `build/eval/<round>/`. `.gitignore` contains `build/`.
 
-Can we introduce a `build/eval` for temporary files and put `build` in .gitignore instead?
+**Proposal.** The directory of a round holds the frozen copy, one JSON file for each run, and `summary.json`. A run holds the messages, the replies, the tools used, and the files and git state after each message.
+
+**Proposal.** The agent does not delete `build/eval/` while it works on the branch.
+
+**Why.** The runner reads from there what the branch has spent and which runs are already complete.
 
 **Requirement.** In the chat, the runner prints one line for each case, the failed checks, the cost, and the paths of the failed runs. It does not print whole replies.
 

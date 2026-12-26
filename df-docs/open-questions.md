@@ -1,19 +1,17 @@
 # Open questions
 
-1. Which saved runs can the cases come from? Most are test sessions on `todo.py`. The sessions of real work are few, and they contain private text from other projects.
+1. Which effort do the evals use on Claude Code? On Sonnet, `high` costs about 15% more than `medium`:
 
-   **Proposal.** Take the messages from the test sessions. From the sessions of real work, take only the situation, and write it again for `todo.py`.
+   | | `medium` | `high` |
+   |---|---|---|
+   | One run | $0.15 | $0.17 |
+   | A round of nine runs | $1.30 | $1.50 |
+   | The 30 cases, once each | $4.40 | $5.10 |
 
-Yes.
+   The 15% comes from 12 sessions with one message each, on `df-design`, `df-feedback`, and `df-review`: $0.084 a session on `medium` and $0.097 on `high`. The difference was 4% for a review and 24% for a new design. The table applies the 15% to the estimates for `medium`.
 
-2. When `df-mode` or `df-dialogue-mode` changes, do the commands that read it count as changed? Six commands read `df-mode` directly, so counting them would mean 21 cases and about $9.20 for a full round.
+   **Proposal.** `medium`. A skill that works on `medium` is expected to work on `high` too, and the estimates in these documents come from runs on `medium`.
 
-   **Proposal.** No. Only the three cases of the mode run.
+2. Which effort does Grok Build use? The model name sets the context and the speed, and the effort is a separate option.
 
-Yes.
-
-3. This work changes no skill, so no case would run. Do the new cases run once, to show that they work?
-
-   **Proposal.** Yes. Each of the 30 cases runs once on the current skills, for about $4.40. The budget of this branch is $8, to leave room for errors in the cases. A failure that comes from a skill is reported and not fixed.
-
-Yes. It's a price that we pay once.
+   **Proposal.** `medium`, as on Claude Code.

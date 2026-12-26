@@ -4,6 +4,10 @@ A case is a starting project, one or more user messages, and the checks on the r
 
 **Requirement.** Each skill has three cases, taken from saved runs of Duck Flamingo.
 
+**Requirement.** The messages come from the test sessions on `todo.py`. From a session of real work, a case takes only the situation, written again for `todo.py`.
+
+**Why.** The sessions of real work contain private text from other projects.
+
 **Requirement.** A new skill or a request to change behavior starts from the evals, as in TDD: add or change the cases first, then change the skill. [Rounds](rounds.md#the-steps) gives the steps.
 
 ## The three cases of each skill
