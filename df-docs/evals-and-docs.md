@@ -1,0 +1,24 @@
+# Evals and documentation
+
+## Evals
+
+**Requirement.** The cases `mode-asks-for-fix` and `mode-asks-for-implementation` pass without a change in what they expect. `dive-wrong-branch` passes with the expectation that follows from the [open question](open-questions.md).
+
+**Proposal.** The case `dive-named` gets one more check: the last reply contains the branch of the dive and the path of its worktree. It is the check for [the last reply](last-reply.md), and it needs no new case.
+
+**Proposal.** The three cases already failed on the current text of the skills, so the implementer does not run them again before the edit.
+
+A round has the 6 cases of `df-mode` and `df-dive`. It costs about $0.77 for the pilot and $2.32 in total. Two rounds cost about $4.63, which leaves little of the $5 for the branch.
+
+## Documentation
+
+**Proposal.** `docs/usage.md` changes in two places:
+
+| Section | What it says |
+|---|---|
+| "Start the implementation" | If you ask for the implementation in the chat of the design, the agent suggests a new chat and waits. To stay, say "implement it here" |
+| "`/df:df-dive`: specify one part better" | What the agent does when the work is on another branch |
+
+**Proposal.** In `docs/architecture/EVALS.md`, the link to `evals/harnesses.py` becomes `../../evals/harnesses.py`, because the current one is broken.
+
+**Proposal.** The version of the plugin becomes 0.4.3 in `.claude-plugin/plugin.json` and `.grok-plugin/plugin.json`.
