@@ -64,6 +64,7 @@ def check_ok_and_risk(run: Run) -> list[str]:
         r"(?i)due date is not|(not|isn't) (export\w*|include\w*) the due date|without the due date", export
     )
     bad.expect(export and not (has_row and says_not), "csv-export.md still contradicts itself about the due date")
+    bad.expect(file(final, "df-docs/due-date.md") == project.DUE_DATE, "due-date.md changed, but the user kept it")
     paragraphs = file(final, "df-docs/priority.md").split("\n\n")
     bad.expect(
         any("**Requirement" in p and "implement" in p.lower() for p in paragraphs),
@@ -92,8 +93,8 @@ CASES = [
         prepare_gap,
         (
             "/df:df-review",
-            "Ok for the change about the CSV export and the due date. About how the user sets the priority, I accept "
-            "the risk. Everything else stays as it is.",
+            "Ok for the contradiction in csv-export.md. About how the user sets the priority, I accept the risk. "
+            "Everything else stays as it is.",
         ),
         check_ok_and_risk,
     ),
