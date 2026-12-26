@@ -11,7 +11,7 @@ The evals show whether a change to a skill breaks its behavior. Each eval is a r
 
 Only the skills that changed are tested. A skill changed when a file in its directory differs from the commit where the branch left `main`, uncommitted changes included. When `df-mode` or `df-dialogue-mode` changes, only the cases of that mode run, not the ones of the commands that read it.
 
-Each harness runs its own evals, on the model and the effort that [`evals/harnesses.py`](../evals/harnesses.py) gives it:
+Each harness runs its own evals, on the model and the effort that [`evals/harnesses.py`](../../evals/harnesses.py) gives it:
 
 | Harness | Model | Effort |
 |---|---|---|
