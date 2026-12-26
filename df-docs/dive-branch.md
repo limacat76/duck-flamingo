@@ -14,10 +14,10 @@ All the changes on this page are in `skills/df-dive/SKILL.md`, and apply only to
 
 **Why.** A dive on a branch that the user did not expect is work to undo.
 
-**Requirement.** The question goes in the same message that asks about the name, the worktree, and the uncommitted changes. If the user chooses another branch, the dive starts from the last commit of that branch, and the `Branch` line gives it.
+**Requirement.** The question goes in the same message that asks about the name, the worktree, and the uncommitted changes.
 
-**Why.** The user answers once, and the choice of the branch stays with the user.
+**Why.** The user answers once.
 
-**Requirement.** The dive starts from the last commit of the branch that contains the work. The `Branch` line gives that branch after `from`. Step 3 says this in place of "the branch you were on", and it also replaces the start commit in "Create it" of `worktree.md`.
+**Requirement.** The dive starts from the last commit of the branch that contains the work, or of another branch if the user chooses one in the answer. The `Branch` line gives that branch after `from`. Step 3 says this in place of "the branch you were on", and it also replaces the start commit in "Create it" of `worktree.md`.
 
 **Why.** `/df:df-float` merges the dive into the branch on that line, so a wrong branch there sends the dive to the wrong place.
