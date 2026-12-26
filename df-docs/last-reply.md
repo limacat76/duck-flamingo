@@ -1,0 +1,12 @@
+# The last reply
+
+**Requirement.** The user finds the whole summary or the whole question in the last message of the turn.
+
+**Proposal.** `skills/df-mode/SKILL.md` gets a short section, "Replies", with two rules:
+
+- The user sees only your last message. Write the whole summary or question there, after the last tool call.
+- If you have to say in the middle of the work what you are doing, say it and continue. A message that announces the summary does not end the turn.
+
+**Why.** All the commands that read `df-mode` get the rules from one place. Claude Code can ask the agent for a status during long work, and the agent can take its answer for the final one.
+
+`df-dialogue-mode` keeps its own rule, because the replies of the free chats have other parts.
