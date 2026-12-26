@@ -1,6 +1,6 @@
 {
   "name": "df",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Design and feedback cycle: the agent writes the design, you review it, and the agent updates it until it is ready to implement.",
   "license": "MIT",
   "skills": [
