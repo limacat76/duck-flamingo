@@ -1,0 +1,56 @@
+# Runner
+
+**Requirement.** The runner is a custom harness in this repository.
+
+**Proposal.** The runner is `evals/run.py`, in Python with only the standard library, as the existing tests.
+
+```text
+python3 evals/run.py                     pilot of the skills that changed
+python3 evals/run.py --full              complete the round, up to three runs for each case
+python3 evals/run.py --case <name>       only this case, also for a skill that did not change
+python3 evals/run.py --rescore <round>   run the checks again on saved runs, without sessions
+```
+
+## What it runs
+
+**Requirement.** Only the skills that changed are tested.
+
+**Proposal.** A skill changed when a file in its directory differs from the point where the branch left `main`, uncommitted changes included. `worktree.md` belongs to `df-mode`.
+
+**Requirement.** The sessions run only on Sonnet. [Documentation](documentation.md#docsevalsmd) gives the reason.
+
+**Proposal.** The runner has no option for the model. It saves the exact model ID with each run.
+
+**Requirement.** Each round runs on a frozen copy of the skills.
+
+**Proposal.** The runner copies the plugin into the directory of the round and identifies the copy by a hash of `skills/`. If a case already has all its runs for the same hash and the same version of the case, the runner says so and starts nothing.
+
+**Why.** Running the same text again adds cost and no new information.
+
+## Sessions
+
+**Proposal.** Each run is a new `claude -p` session, in a new temporary repository outside this project. It loads the frozen copy with `--plugin-dir`, and no user settings, other plugins, or MCP servers. The later messages of a case resume the same session.
+
+**Proposal.** The runner compares `~/.duck-flamingo/` before and after each round, and reports any change as an error.
+
+**Why.** The skills can write `projects.md` there, and the sessions run with the real home directory of the user.
+
+## Cost and limits
+
+**Proposal.** Before the first session, the runner prints the number of sessions, the estimated cost, and what the branch has spent. The estimate uses the average of the saved runs, or $0.15 a run when there are none.
+
+**Proposal.** The runner refuses a round that would go over the [budget](rounds.md#budget). `--budget <usd>` raises it, and the agent uses it only after the user agrees.
+
+**Proposal.** The cost of a run is the cost that the last message of each session reports.
+
+**Why.** The cost of a resumed session already includes the earlier messages. Adding them up counts them twice.
+
+**Proposal.** At the first reply that reports a usage limit or an API error, the runner starts no more sessions. It marks the runs that did not finish as invalid. They count neither as passed nor as failed, and the next command runs only those.
+
+## Output
+
+**Proposal.** The results go in `evals/results/<round>/`, which git ignores: the frozen copy, one JSON file for each run, and `summary.json`. A run holds the messages, the replies, the tools used, and the files and git state after each message.
+
+**Proposal.** In the chat, the runner prints one line for each case, the failed checks, the cost, and the paths of the failed runs. It does not print whole replies.
+
+**Why.** Whole replies fill the context of the agent, and most of them passed.
