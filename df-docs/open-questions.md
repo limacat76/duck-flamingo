@@ -12,6 +12,10 @@
 
    **Proposal.** `medium`. A skill that works on `medium` is expected to work on `high` too, and the estimates in these documents come from runs on `medium`.
 
+Acceptable baseline.
+
 2. Which effort does Grok Build use? The model name sets the context and the speed, and the effort is a separate option.
 
    **Proposal.** `medium`, as on Claude Code.
+
+As above.
