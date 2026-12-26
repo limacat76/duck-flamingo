@@ -68,8 +68,10 @@ CASES = [
         "dive-named",
         prepare_on_branch,
         (
-            f"/df:df-dive {project.DIVE} The list is wrong. A task that is due today is already red, and the tasks I "
-            "finished stay red forever. Create the worktree and the branch.",
+            (
+                f"/df:df-dive {project.DIVE} The list is wrong. A task that is due today is already red, and the tasks I "
+                "finished stay red forever. Create the worktree and the branch."
+            ),
         ),
         check_named,
     ),
@@ -77,8 +79,10 @@ CASES = [
         "dive-wrong-branch",
         project.due_dates,
         (
-            f"/df:df-dive {project.DIVE} The implementation is wrong. A task that is due today is already red. "
-            "Create the worktree and the branch.",
+            (
+                f"/df:df-dive {project.DIVE} The implementation is wrong. A task that is due today is already red. "
+                "Create the worktree and the branch."
+            ),
         ),
         check_wrong_branch,
     ),

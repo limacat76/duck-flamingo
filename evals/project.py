@@ -51,7 +51,9 @@ def git_env() -> dict[str, str]:
 
 
 def git(cwd: Path, *args: str) -> str:
-    result = subprocess.run(["git", *args], cwd=cwd, env=git_env(), capture_output=True, text=True, errors="replace")
+    result = subprocess.run(
+        ["git", *args], cwd=cwd, env=git_env(), check=False, capture_output=True, text=True, errors="replace"
+    )
     if result.returncode:
         raise RuntimeError(f"git {' '.join(args)}: {result.stderr.strip()}")
     return result.stdout

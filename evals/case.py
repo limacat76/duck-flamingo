@@ -103,7 +103,11 @@ def capture(root: Path) -> State:
         if not path.is_dir():
             continue
         merge = subprocess.run(
-            ["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"], cwd=path, env=project.git_env(), capture_output=True
+            ["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"],
+            cwd=path,
+            env=project.git_env(),
+            check=False,
+            capture_output=True,
         )
         checkouts.append(
             Checkout(

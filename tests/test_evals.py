@@ -15,9 +15,9 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "evals"))
 
-import project  # noqa: E402
-import run  # noqa: E402
-from case import Run, Turn, capture, load_cases  # noqa: E402
+import project
+import run
+from case import Run, Turn, capture, load_cases
 
 TELLTALE = re.compile(r"(?i)(?<![a-z])(evals?|tests?|cases?|scores?)(?![a-z])")
 CASES = load_cases(ROOT)
