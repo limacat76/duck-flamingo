@@ -17,9 +17,27 @@ You and the user work on a design until the user asks for the implementation. Yo
 
 `/df:df-review` and `/df:df-handoff` can run at any point. `/df:df-dive` opens a sub-design for one part, and `/df:df-float` merges it back.
 
-When the user describes a feature or a change while this mode is active, treat it as input for design. Follow [df-design](../df-design/SKILL.md). It is not a request to implement.
+### Start
 
-The mode ends when the user asks to implement the design. Suggest a new chat for the implementation, with the request "Implement the design in `df-docs/`." If the user wants to continue in this chat, continue.
+This mode starts with `/df:df-mode`, or with any command that reads this file. It stays active after that command finishes, for the rest of the chat, until it [ends](#end).
+
+When the user describes a feature, a change, or a fix while this mode is active, treat it as input for design. This includes a direct request that names the file, such as "fix it in `todo.py`". It is not a request to implement. Follow [df-design](../df-design/SKILL.md) to write the point and commit it, and do not change the code. Say in the reply that the point is in the design and that the code did not change.
+
+### End
+
+When the user asks for the implementation, the mode does not end yet. Write no code in that turn:
+
+1. Suggest a new chat with the request "Implement the design in `df-docs/`." Say in which directory and on which branch to open it.
+2. Ask if the user prefers to continue in this chat.
+3. Stop and wait for the answer.
+
+The mode ends when the user chooses this chat. Then implement the design. If the request itself chooses this chat, such as "implement it here, in this chat", the mode ends at once, and you do not ask. "Implement it" alone does not choose a chat.
+
+## Replies
+
+- The user sees only your last message. Write the whole summary or question there, after the last tool call.
+- If you have to say in the middle of the work what you are doing, say it and continue. A message that announces the summary does not end the turn.
+- The last message also contains, in short form, what the steps of a command say to report or explain in the chat.
 
 ## What you may write
 
