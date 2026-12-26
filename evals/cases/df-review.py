@@ -93,8 +93,10 @@ CASES = [
         prepare_gap,
         (
             "/df:df-review",
-            "Ok for the contradiction in csv-export.md. About how the user sets the priority, I accept the risk. "
-            "Everything else stays as it is.",
+            (
+                "Ok for the contradiction in csv-export.md. About how the user sets the priority, I accept the risk. "
+                "Everything else stays as it is."
+            ),
         ),
         check_ok_and_risk,
     ),

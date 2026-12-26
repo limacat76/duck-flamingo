@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Runs the evals of the skills that changed on this branch."""
 
 from __future__ import annotations
@@ -64,7 +63,7 @@ class Stop:
 
 
 def git(repository: Path, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", *args], cwd=repository, capture_output=True, text=True)
+    return subprocess.run(["git", *args], cwd=repository, check=False, capture_output=True, text=True)
 
 
 def current_branch(repository: Path) -> str:
@@ -158,6 +157,7 @@ def send(message: str, session: list[str], harness: Harness, plugin: Path, cwd: 
             cwd=cwd,
             env=session_environment(),
             stdin=subprocess.DEVNULL,
+            check=False,
             capture_output=True,
             timeout=TIMEOUT,
         )
@@ -266,20 +266,18 @@ def run_case(
                 save(path, record)
             else:
                 record["error"] = None
-        except Exception as error:
+        except (OSError, RuntimeError) as error:
             record["error"] = f"{type(error).__name__}: {error}"
             stop.now(record["error"])
-        save(path, record)
+        finally:
+            save(path, record)
     return path, record
 
 
 def failures(case: Case, record: dict) -> list[str]:
     run = run_from(record)
     found = [f"reply {number} is empty" for number, turn in enumerate(run.turns, 1) if not turn.reply.strip()]
-    try:
-        return found + list(case.check(run))
-    except Exception as error:
-        return [*found, f"the check raised {type(error).__name__}: {error}"]
+    return found + list(case.check(run))
 
 
 def case_result(passed: int, failed: int) -> str:

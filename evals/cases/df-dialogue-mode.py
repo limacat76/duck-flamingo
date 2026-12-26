@@ -71,8 +71,10 @@ CASES = [
         "dialogue-braindump-then-expand",
         project.base,
         (
-            "/df:df-braindump I want todo.py to remind me of things. A due date on every task, and the late ones in "
-            "red.",
+            (
+                "/df:df-braindump I want todo.py to remind me of things. A due date on every task, and the late ones in "
+                "red."
+            ),
             "/df:df-expand",
         ),
         check_braindump_then_expand,
