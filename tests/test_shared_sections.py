@@ -10,7 +10,6 @@ SKILLS = Path(__file__).resolve().parents[1] / "skills"
 # The first skill of each section is the one that the others are compared with.
 SHARED_SECTIONS = {
     "### Deleted points": ("df-mode", "df-expand"),
-    "### When a rule harms the user": ("df-mode", "df-dialogue-mode"),
 }
 
 
@@ -66,8 +65,8 @@ class SharedSectionsTests(unittest.TestCase):
         )
 
     def test_a_missing_section(self) -> None:
-        self.replace("df-dialogue-mode", "### When a rule harms the user\n", "")
-        self.assertEqual(problems(self.skills), ["df-dialogue-mode: '### When a rule harms the user' is missing"])
+        self.replace("df-expand", "### Deleted points\n", "")
+        self.assertEqual(problems(self.skills), ["df-expand: '### Deleted points' is missing"])
 
 
 if __name__ == "__main__":
