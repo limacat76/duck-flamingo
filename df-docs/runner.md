@@ -9,6 +9,7 @@ python3 evals/run.py                     pilot of the skills that changed
 python3 evals/run.py --full              complete the round, up to three runs for each case
 python3 evals/run.py --case <name>       only this case, also for a skill that did not change
 python3 evals/run.py --rescore <round>   run the checks again on saved runs, without sessions
+python3 evals/run.py --harness <name>    use the row of this harness, `claude-code` by default
 ```
 
 ## What it runs
@@ -21,22 +22,22 @@ python3 evals/run.py --rescore <round>   run the checks again on saved runs, wit
 
 **Requirement.** Each round runs on a frozen copy of the skills.
 
-**Requirement.** The runner copies the plugin into the directory of the round and identifies the copy by a hash of `skills/`. If a case already has all its runs for the same hash and the same version of the case, the runner says so and starts nothing.
+**Requirement.** The runner copies the plugin into the directory of the round and identifies the copy by a hash of `skills/`. If a case already has all its runs for the same hash, the same version of the case, and the same model and effort, the runner says so and starts nothing.
 
 **Why.** Running the same text again adds cost and no new information.
 
 ## Harnesses
 
-**Requirement.** Each harness runs its own evals, on the model that this table gives it:
+**Requirement.** Each harness runs its own evals, on the model and the effort that this table gives it:
 
 | Harness | Model | Effort |
 |---|---|---|
-| Claude Code | `sonnet` | `medium`, [to confirm](open-questions.md) |
-| Grok Build | `grok-4.7[fast=false,context=256k]` | `medium`, [to confirm](open-questions.md) |
+| Claude Code | `sonnet` | `medium` |
+| Grok Build | `grok-4.7[fast=false,context=256k]` | `medium` |
 
-**Requirement.** The runner reads the model from this table and has no option for it. It saves the exact model ID with each run.
+**Why.** A skill that works on `medium` is expected to work on `high` too, and on Sonnet `high` costs about 15% more.
 
-**Requirement.** The table is a dictionary in `evals/harnesses.py`. The runner has no option for the effort either, and saves the harness and the effort with each run. A run made with another model or effort does not count as already done.
+**Requirement.** The table is a dictionary in `evals/harnesses.py`. The runner has no option for the model or the effort. It saves the harness, the exact model ID, and the effort with each run.
 
 **Requirement.** The runner starts sessions only for Claude Code. Grok Build has only its row in the table.
 
