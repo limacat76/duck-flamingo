@@ -6,11 +6,11 @@ All the changes on this page are in `skills/df-mode/SKILL.md`, in "Cycle".
 
 **Requirement.** While the mode is active, a direct request to change the code is input for the design, also when the user names the file. The agent writes and commits the point, and does not change the code.
 
-**Proposal.** The section says when the mode starts: with `/df:df-mode`, or with any command that reads `df-mode`. The mode stays active after that command finishes, for the rest of the chat, until it [ends](#end).
+**Requirement.** The section says when the mode starts: with `/df:df-mode`, or with any command that reads `df-mode`. The mode stays active after that command finishes, for the rest of the chat, until it [ends](#end).
 
 **Why.** The text says "while this mode is active" but not when that is. An agent can read the rules as part of the command that just finished.
 
-**Proposal.** The rule about "a feature or a change" also names a fix, with an example such as "fix it in `todo.py`". The reply says that the point is in the design and that the code did not change.
+**Requirement.** The rule about "a feature or a change" also names a fix, with an example such as "fix it in `todo.py`". The reply says that the point is in the design and that the code did not change.
 
 **Why.** An agent can treat a direct request as an exception to a rule that does not name it. The user expects a fix, so the reply has to say that there is none yet.
 
@@ -18,11 +18,11 @@ All the changes on this page are in `skills/df-mode/SKILL.md`, in "Cycle".
 
 **Requirement.** When the user asks for the implementation, the agent suggests a new chat with the request "Implement the design in `df-docs/`." and writes no code in that turn.
 
-**Proposal.** The request for the implementation does not end the mode. The agent suggests the new chat, says in which directory and on which branch to open it, asks if the user prefers to continue in this chat, and stops. The mode ends when the user chooses this chat.
+**Requirement.** The request for the implementation does not end the mode. The agent suggests the new chat, says in which directory and on which branch to open it, asks if the user prefers to continue in this chat, and stops. The mode ends when the user chooses this chat.
 
 **Why.** If the mode ends with the request, its rules no longer hold when the agent has to suggest the new chat.
 
-**Proposal.** When the request itself chooses this chat, such as "implement it here, in this chat", the mode ends at once and the agent does not ask. "Implement it" alone does not choose a chat.
+**Requirement.** When the request itself chooses this chat, such as "implement it here, in this chat", the mode ends at once and the agent does not ask. "Implement it" alone does not choose a chat.
 
 ## Examples
 
