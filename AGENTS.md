@@ -29,3 +29,9 @@ Bad because it's an example directly in Italian, make it in english first and ma
 description: Shows you the ideas you saved for your good-morning videos. Use when the user runs /list-elements or asks, in any language, to see their elements or one type, such as "prendimi tutte le atmosphere".
 ```
 Bad because it's the skill frontmatter.
+
+# Before you change a skill
+
+Read [docs/design/FOUNDATION.md](docs/design/FOUNDATION.md) first. It explains the ideas behind the skills.
+
+Run `python3 -m unittest discover -s tests` after the change. It checks that the text repeated in two skills is the same.

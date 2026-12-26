@@ -38,6 +38,62 @@ To close the braindump, write `Write the design.` or run `/df:df-design`. The ag
 
 The braindump exists only in that worktree. If you remove the worktree, git deletes the braindump without a warning.
 
+## `/df:df-expand`: expand a concept
+
+Use the expansion when you have a concept, and you want alternatives and details before the design. It is optional.
+
+```text
+/df:df-expand I want due dates in todo.py. I look at the list in the morning, and the late tasks are red.
+```
+
+The agent opens a [worktree](#the-worktree), saves your words, and gives at most three suggestions. When a suggestion depends on a fact, such as what a library allows, the agent looks it up and links the source. In this session, shortened here, it suggested:
+
+```text
+1. How you write a due date:
+   a. add Pay the rent --due 2027-03-01. It's never ambiguous, but it's long to type.
+   b. add Pay the rent --due friday, which also accepts today, tomorrow and a full date. It's quicker to type, but the program needs rules for what each word means.
+   I recommend b: short dates make adding a task quick, and --due stops a weekday in the task text from becoming a date by mistake.
+
+2. Today's tasks: a task due today is yellow, and turns red from the next day.
+
+3. Order of the list: late tasks first, then today's, then other dated tasks by date, then tasks without a date.
+```
+
+Answer with the numbers and the letters, in your own words:
+
+```text
+1b, no to 2, a late task is enough. You choose 3
+```
+
+`expand.md` now contains alternative b of suggestion 1, suggestion 3, and your answer. Suggestion 2 is gone. The agent continues with suggestions 4, 5, and 6. You can also ignore the suggestions, or change the subject.
+
+The files are in `df-expand/`, at the root of the worktree:
+
+| File | Content |
+|---|---|
+| `expand.md` | Your words, and the suggestions you accepted |
+| `suggestions.md` | The suggestions you did not answer. The first lines say `not for design`, so that the agent does not use them in a design |
+| `.gitignore` | Keeps the directory out of git |
+
+When you refuse a suggestion, the agent deletes it and keeps no note of it. In a new chat, it can suggest the same thing again.
+
+### Start from a braindump
+
+A new idea often continues the ideas you already collected. For example, you did a braindump about a feature, and later you wonder how to charge for it. Run `/df:df-expand` in the worktree of the braindump, and the agent asks if you want to continue from there:
+
+- **Yes**: the expansion uses the braindump and stays in the same worktree.
+- **No**: the expansion starts from your message, in a new worktree.
+
+If you run `/df:df-braindump` where an expansion is open, the agent asks what you mean: an idea for the same concept, or a new one.
+
+You do not have to remember these rules. If a command is about to put your work in the wrong place, the agent tells you and proposes another way, even one that this page does not describe.
+
+### Close the expansion
+
+Write `Write the design.` or run `/df:df-design`. If two of your points contradict each other, the agent shows the difference and asks which one is valid. Then it deletes `suggestions.md` and writes the design.
+
+From a new chat in the same worktree, run `/df:df-expand Write the design.` If you run `/df:df-design` there instead, you can miss the check for contradictions.
+
 ## `/df:df-design`: write the design 🦆
 
 Pass a description, a transcript, or the path of a file with your notes.

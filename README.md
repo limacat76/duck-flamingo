@@ -60,6 +60,7 @@ Without `--trust`, Grok shows the source and stops. After the install, start a n
 | Command | What it does |
 |---|---|
 | `/df:df-braindump` | Collects your ideas in a free chat, and asks questions that you can ignore |
+| `/df:df-expand` | Suggests alternatives and details for a concept, and keeps only the ones you accept |
 | `/df:df-design` | Turns your notes into requirements, proposals, and open questions |
 | `/df:df-feedback` | Reads your comments and updates the design |
 | `/df:df-review` | Finds what the design leaves unspecified, or where it contradicts itself |
@@ -68,7 +69,13 @@ Without `--trust`, Grok shows the source and stops. After the install, start a n
 | `/df:df-float` | Merges a finished dive back into the branch it came from |
 | `/df:df-mode` | Keeps the agent in the cycle for the whole chat |
 
-Start with `/df:df-design` and a description of what you want, or with `/df:df-braindump` if you are not sure yet. [docs/usage.md](docs/usage.md) shows each command with an example.
+Where you start depends on what you know:
+
+- If you do not know yet what you want, start with `/df:df-braindump`.
+- If you have a concept and want alternatives and details, start with `/df:df-expand`.
+- If you know what you want, start with `/df:df-design` and a description of it.
+
+[docs/usage.md](docs/usage.md) shows each command with an example.
 
 ## License
 
