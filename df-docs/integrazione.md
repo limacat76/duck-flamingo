@@ -14,7 +14,7 @@
 |---|---|
 | `skills/df-dialogue-mode/SKILL.md` | È nuova e contiene le [regole comuni](regole-comuni.md) |
 | `skills/df-mode/SKILL.md` | Nella descrizione, `/df:df-expand` è un'altra eccezione alla lettura iniziale di `df-mode`. Il ciclo dice che l'espansione è un passaggio opzionale tra l'input e il design. `## Content` contiene il criterio per le cancellazioni, come dice [Testo ripetuto](#testo-ripetuto) |
-| `skills/df-braindump/SKILL.md` | Le regole comuni passano in `df-dialogue-mode`. Si aggiungono i due casi con `df-expand` descritti in [Punto di partenza](file-e-design.md#punto-di-partenza). Il resto del comportamento non cambia |
+| `skills/df-braindump/SKILL.md` | Le regole comuni passano in `df-dialogue-mode`. Si aggiungono i due casi con `df-expand` descritti in [Punto di partenza](file-e-design.md#punto-di-partenza). Si toglie la regola che vieta di dire che cosa è stato salvato. Il resto del comportamento non cambia |
 
 ## Fuori dalle regole
 
