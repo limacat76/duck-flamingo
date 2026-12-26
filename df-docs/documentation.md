@@ -6,7 +6,8 @@
 
 - each skill has three cases, from saved runs of Duck Flamingo
 - a new skill or a change of behavior adds or changes cases first, as in TDD
-- the evals run only on Sonnet
+- each harness runs its own evals, on the model in the [table of the harnesses](runner.md#harnesses)
+- on Claude Code the evals run only on Sonnet
 
 **Why.** Opus is expected to perform better, at a higher cost.
 

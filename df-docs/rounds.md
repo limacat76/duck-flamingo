@@ -33,7 +33,11 @@ A round is the runs of the three cases of a skill on one frozen text.
 
 ## Budget
 
-**Requirement.** The budget is $5 for each branch, in the list prices that Claude Code reports. A run costs about $0.15 on Sonnet, so a round of nine runs costs about $1.30, and the budget covers about three rounds.
+**Requirement.** The budget is $5 for each branch, in the list prices that Claude Code reports. A run costs about $0.15 on Sonnet at `medium` effort, so a round of nine runs costs about $1.30, and the budget covers about three rounds.
+
+**Requirement.** On the branch that adds the evals, each of the 30 cases runs once on the current skills, to show that the cases work. This costs about $4.40, and the budget of that branch is $8. A failure that comes from a skill is reported and not fixed.
+
+**Why.** No skill changes on that branch, so no case would run. The cost is paid once.
 
 **Requirement.** The three cases of a skill get at most two full rounds without a go-ahead from the user.
 
