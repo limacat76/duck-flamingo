@@ -12,7 +12,7 @@
 
 **Why.** `docs/architecture/EVALS.md` asks for a run that fails before the edit, but an incomplete last reply does not have to appear in every run. A pass does not show that the check is wrong.
 
-A round has the 6 cases of `df-mode` and `df-dive`. It costs about $0.77 for the pilot and $2.32 in total. Two rounds cost about $4.63, which leaves little of the $5 for the branch.
+A round has the 6 cases of `df-mode` and `df-dive`. It costs about $0.77 for the pilot and $2.32 in total. Two rounds and the run of `dive-named` before the edit cost about $4.78, which leaves little of the $5 for the branch.
 
 ## Documentation
 
