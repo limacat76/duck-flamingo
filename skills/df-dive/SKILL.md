@@ -11,19 +11,27 @@ A dive specifies one part of the design in more detail, usually because an imple
 
 ## Steps
 
-1. Find the main design. If there is none, suggest `/df:df-design` and stop.
-2. Agree on the name, the worktree, and the branch in one message, as the next section says.
-3. Create the branch and check that it starts from the last commit of the branch you were on.
+1. Find the [starting branch](#starting-branch), and then the main design on that branch. If that branch has no design, say so, suggest `/df:df-design` on that branch, and stop.
+2. Agree on the starting branch, the name, the worktree, and the branch of the dive in one message, as the next two sections say.
+3. Create the branch and check that it starts from the last commit of the starting branch. Use that commit also in "Create it" of [worktree.md](../df-mode/worktree.md#create-it), in place of the last commit of the current branch.
 4. Read the points of the design and the code that concern this part.
 5. Say in the chat what the code does now, and how you understand the behavior that the user wants. If the user did not say what is wrong, ask.
 6. Write the sub-design. Follow [df-design](../df-design/SKILL.md) from step 3.
 
+## Starting branch
+
+The dive starts from the branch that contains the work that the user describes. If the project is not under git, skip this section.
+
+1. Check that the current branch contains that work. A design that describes the work is not enough when the user talks about an implementation.
+2. If the current branch does not contain it, look for it in the other branches. If no branch has it, the dive starts from the current branch.
+3. If another branch has it, ask first, even when the command already gives the name and asks for the worktree. Say that the current branch does not contain the work, name the branch that does, and propose to start the dive there. Write nothing and create no branch until the user answers. If the user chooses another branch in the answer, the dive starts from that one.
+
 ## Name, worktree, and branch
 
 - The name is the one that the user gives in the command. If it is missing, ask for it and propose one from the conversation, such as `how-the-skate-rolls`.
-- Suggest the worktree as [worktree.md](../df-mode/worktree.md) says, even when the session is already in a worktree. If the user refuses it, or that file says not to suggest it, create only the branch in the current checkout: `git switch -c <branch>`.
+- Suggest the worktree as [worktree.md](../df-mode/worktree.md) says, even when the session is already in a worktree. If the user refuses it, or that file says not to suggest it, create only the branch in the current checkout: `git switch -c <branch> <starting branch>`.
 - If there are uncommitted changes, list them in the same message and ask what to do with them. Do not commit code on your own. Another worktree inside the checkout is not a change.
-- If the user already answered all of this in the command, do not ask again.
+- If the user already answered all of this in the command, do not ask again, except when the work is on [another branch](#starting-branch).
 - If the project is not under git, there is no branch. Agree only on the name.
 
 ## Directory
@@ -32,7 +40,7 @@ The dive is a subdirectory with its name: `df-docs/how-the-skate-rolls/`. It goe
 
 It has the same files as the main design: `README.md`, thematic files, and `open-questions.md`. The reminder about the pull request and the section for the implementer stay only in the main `README.md`. Link the dive from the `README.md` of the level above.
 
-The `README.md` of the dive has a line with the branch of the dive and the branch it comes from. Keep the word `Branch` in every language:
+The `README.md` of the dive has a line with the branch of the dive and, after `from`, the starting branch. Keep the word `Branch` in every language:
 
 ```text
 Branch: `design/how-the-skate-rolls`, from `feat/skate-park`
