@@ -9,7 +9,7 @@
 
 **Why.** All the commands that read `df-mode` get the rules from one place. Claude Code can ask the agent for a status during long work, and the agent can take its answer for the final one.
 
-**Proposal.** The section has a third rule: the last message also contains, in short form, what the steps of a command say to report or explain in the chat.
+**Requirement.** The section has a third rule: the last message also contains, in short form, what the steps of a command say to report or explain in the chat.
 
 **Why.** `/df:df-feedback` reports each point before it writes, and `/df:df-dive` explains what the code does now. The user does not see those messages if they come before the last one.
 

@@ -6,7 +6,7 @@ All the changes on this page are in `skills/df-dive/SKILL.md`, and apply only to
 
 **Requirement.** Before it creates the branch, the agent checks that the current branch contains the work that the user describes. If it does not, the agent looks for that work in the other branches. If no branch has it, the dive starts from the current branch.
 
-**Proposal.** The agent makes this check before it decides that there is no design. The dive uses the main design on the branch where it starts. If that branch has no design, the agent says so, suggests `/df:df-design` on that branch, and stops.
+**Requirement.** The agent makes this check before it decides that there is no design. The dive uses the main design on the branch where it starts. If that branch has no design, the agent says so, suggests `/df:df-design` on that branch, and stops.
 
 **Why.** A design is usually on a branch of its own, so the current branch can lack both the work and the design. Step 1 of the skill would then stop before the agent looks at the other branches.
 
@@ -14,7 +14,7 @@ All the changes on this page are in `skills/df-dive/SKILL.md`, and apply only to
 
 **Why.** A dive on a branch that the user did not expect is work to undo.
 
-**Proposal.** The question goes in the same message that asks about the name, the worktree, and the uncommitted changes. If the user chooses another branch, the dive starts from the last commit of that branch, and the `Branch` line gives it.
+**Requirement.** The question goes in the same message that asks about the name, the worktree, and the uncommitted changes. If the user chooses another branch, the dive starts from the last commit of that branch, and the `Branch` line gives it.
 
 **Why.** The user answers once, and the choice of the branch stays with the user.
 

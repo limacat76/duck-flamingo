@@ -8,7 +8,7 @@
 
 **Requirement.** The three cases already failed on the current text of the skills, so the implementer does not run them again before the edit.
 
-**Proposal.** The implementer runs `dive-named` once with the new check before the edit. If it passes, the check stays as it is. The run costs about $0.15.
+**Requirement.** The implementer runs `dive-named` once with the new check before the edit. If it passes, the check stays as it is. The run costs about $0.15.
 
 **Why.** `docs/architecture/EVALS.md` asks for a run that fails before the edit, but an incomplete last reply does not have to appear in every run. A pass does not show that the check is wrong.
 
