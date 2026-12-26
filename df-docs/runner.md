@@ -18,7 +18,7 @@ python3 evals/run.py --harness <name>    use the row of this harness, `claude-co
 
 **Requirement.** A skill changed when a file in its directory differs from the point where the branch left `main`, uncommitted changes included. `worktree.md` belongs to `df-mode`.
 
-**Requirement.** When `df-mode` or `df-dialogue-mode` changes, only the three cases of that mode run. The commands that read it do not count as changed.
+**Requirement.** When `df-mode` or `df-dialogue-mode` changes, only the cases of that mode run. The commands that read it do not count as changed.
 
 **Requirement.** Each round runs on a frozen copy of the skills.
 
@@ -49,11 +49,7 @@ python3 evals/run.py --harness <name>    use the row of this harness, `claude-co
 
 **Why.** An agent in Grok Build then knows that no evals ran, and does not report the results of another harness as its own.
 
-**Proposal.** In Grok Build, the agent writes the case, changes the skill, and runs the unit tests. It does not use the row of another harness. It reports that the evals have not run, and gives the command to run in Claude Code.
-
-Acceptable risk to leave this uncovered right now and test this stream only on claude code for this PR (requirement).
-
-**Why.** [The steps](rounds.md#the-steps) need sessions, and the runner cannot start them for Grok Build.
+**Requirement.** The evals are tested only on Claude Code. The implementer chooses what `docs/EVALS.md` tells an agent that changes a skill in Grok Build.
 
 ## Sessions
 

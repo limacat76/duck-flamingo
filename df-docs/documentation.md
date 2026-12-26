@@ -4,7 +4,8 @@
 
 **Requirement.** `docs/EVALS.md` documents these points:
 
-- each skill has three cases, from saved runs of Duck Flamingo
+- each skill starts with three cases, from saved runs of Duck Flamingo
+- three cases should be enough, and the design of a more complex skill can propose another one
 - a new skill or a change of behavior adds or changes cases first, as in TDD
 - each harness runs its own evals, on the model and the effort in the [table of the harnesses](runner.md#harnesses)
 - on Claude Code the evals run only on Sonnet
