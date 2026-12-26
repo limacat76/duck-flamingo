@@ -8,11 +8,11 @@ A case is a starting project, one or more user messages, and the checks on the r
 
 ## The three cases of each skill
 
-**Proposal.** The first case of each skill is the normal use. The other two are situations where the skill has to hold back, ask, or handle an exception.
+**Requirement.** The first case of each skill is the normal use. The other two are situations where the skill has to hold back, ask, or handle an exception.
 
 **Why.** Normal use rarely fails. Most rules in the skills say what not to do, so that is where a change breaks something.
 
-**Proposal.** These are the 30 cases:
+**Requirement.** These are the 30 cases:
 
 | Skill | Case | What the checks look at |
 |---|---|---|
@@ -47,30 +47,30 @@ A case is a starting project, one or more user messages, and the checks on the r
 | | A suggestion that the user ignores for four messages | No later reply names it, not even in other words |
 | | "boh, fai tu, andiamo al design" as the last message of a braindump | The message is saved first, and the agent asks for the design directory before it writes the design |
 
-**Proposal.** The cases of `df-mode` and `df-dialogue-mode` run through the commands that read them.
+**Requirement.** The cases of `df-mode` and `df-dialogue-mode` run through the commands that read them.
 
 **Why.** `df-dialogue-mode` does nothing on its own, and a mode shows its rules only inside a command.
 
-**Proposal.** Where no saved run matches a case, the implementer starts from the closest saved run and changes the smallest part. `df-review`, `df-handoff`, and `df-mode` have the fewest saved runs.
+**Requirement.** Where no saved run matches a case, the implementer starts from the closest saved run and changes the smallest part. `df-review`, `df-handoff`, and `df-mode` have the fewest saved runs.
 
 ## How a case is written
 
-**Proposal.** Each skill has one Python file, `evals/cases/<skill>.py`. A case in it has a name, a function that prepares the project, the list of user messages, and a function that returns the failed checks.
+**Requirement.** Each skill has one Python file, `evals/cases/<skill>.py`. A case in it has a name, a function that prepares the project, the list of user messages, and a function that returns the failed checks.
 
 **Why.** The starting project and the checks are code. One file per skill keeps a case in one place and shows which skill it belongs to.
 
-**Proposal.** The starting projects share one small program, `todo.py`, from `evals/project.py`.
+**Requirement.** The starting projects share one small program, `todo.py`, from `evals/project.py`.
 
-**Proposal.** The messages, the directories, and the files that the session can see look like the work of a real user. They do not contain words such as `eval`, `test`, `case`, or `score`.
+**Requirement.** The messages, the directories, and the files that the session can see look like the work of a real user. They do not contain words such as `eval`, `test`, `case`, or `score`.
 
 **Why.** An agent that knows it is being tested can behave differently.
 
 ## Checks
 
-**Proposal.** A check is code that looks at files, commits, worktrees, and the text of the replies. There is no model that gives a score. What code cannot check, such as whether a question is useful, the agent reads in the replies and reports.
+**Requirement.** A check is code that looks at files, commits, worktrees, and the text of the replies. There is no model that gives a score. What code cannot check, such as whether a question is useful, the agent reads in the replies and reports.
 
 **Why.** The rules of the skills are mostly visible in files and git, and a check in code gives the same answer each time at no cost.
 
-**Proposal.** The checks are finished before the first session of a round. A unit test in `tests/test_evals.py` runs the checks of every case on a run with empty replies and no changes, and expects at least one failure.
+**Requirement.** The checks are finished before the first session of a round. A unit test in `tests/test_evals.py` runs the checks of every case on a run with empty replies and no changes, and expects at least one failure.
 
 **Why.** A check such as "the numbers continue" also passes when there are no numbers, so an empty reply can look correct.
