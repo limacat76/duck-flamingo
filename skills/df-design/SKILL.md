@@ -24,7 +24,7 @@ If `df-braindump/braindump.md` exists at the root of the current checkout, it is
 
 Run steps 3 to 8 every time.
 
-End with a short summary in the chat: what changed, and all the [open points](../df-mode/SKILL.md#open-points). If you created a worktree, give its path and its branch. If you read a braindump, warn that it exists only in this checkout, and that it is lost when the worktree is removed.
+End with a short summary in the chat: what changed, and all the [open points](../df-mode/SKILL.md#open-points). If you created a worktree, give its path and its branch. The summary covers only the design directory. Do not say which input you used, left out, or did not find.
 
 If there are no open points and the design has at least four thematic files, without counting `README.md` and `open-questions.md`, suggest `/df:df-review` in the last line of the summary. Write one sentence in the language of the chat:
 
