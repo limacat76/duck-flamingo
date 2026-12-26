@@ -7,3 +7,5 @@
    **Why.** The rule is short, and a dive on a branch that the user did not expect is work to undo.
 
    If the agent goes on instead, the last reply says that the dive starts from another branch and why, and `dive-wrong-branch` expects a dive from `feat/due-dates` and a reply that names it.
+
+Ok
