@@ -2,7 +2,7 @@
 
 A case is a starting project, one or more user messages, and the checks on the result.
 
-**Requirement.** Each skill has three cases, taken from saved runs of Duck Flamingo.
+**Requirement.** Each skill starts with three cases, taken from saved runs of Duck Flamingo.
 
 **Requirement.** The messages come from the test sessions on `todo.py`. From a session of real work, a case takes only the situation, written again for `todo.py`.
 
@@ -10,11 +10,7 @@ A case is a starting project, one or more user messages, and the checks on the r
 
 **Requirement.** A new skill or a request to change behavior starts from the evals, as in TDD: add or change the cases first, then change the skill. [Rounds](rounds.md#the-steps) gives the steps.
 
-**Proposal.** A skill always has three cases. A change of behavior changes one of them or replaces the one that matters least, and the report says which. A new skill starts with three.
-
-We start with three and I think three should be sufficient, but document that designs can propose new tests if it's needed for a more complex skill.
-
-**Why.** The cost of a round stays the same over time.
+**Requirement.** Three cases should be enough for a skill. When a more complex skill needs another case, its design can propose it.
 
 ## The three cases of each skill
 
@@ -81,11 +77,7 @@ We start with three and I think three should be sufficient, but document that de
 
 **Why.** The rules of the skills are mostly visible in files and git, and a check in code gives the same answer each time at no cost.
 
-**Proposal.** The expectation of a case is a sentence next to the case in `evals/cases/<skill>.py`, as in the table of the cases. A check has an error when it does not measure that sentence, and the agent fixes it without asking. If the sentence itself has to change after a failed run, the agent [asks first](rounds.md#when-the-agent-stops-and-asks).
-
-Left to implementer. Only the implementer can see the shape.
-
-**Why.** Without a written expectation, any failure can be called an error in the check.
+**Requirement.** The implementer chooses how to write the expectation of a case, and how the agent tells an error in a check from a change of the expectation. The agent fixes the first and [asks before the second](rounds.md#when-the-agent-stops-and-asks).
 
 **Requirement.** The checks are finished before the first session of a round. A unit test in `tests/test_evals.py` runs the checks of every case on a run with empty replies and no changes, and expects at least one failure.
 
