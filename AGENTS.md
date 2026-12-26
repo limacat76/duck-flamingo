@@ -34,6 +34,9 @@ Bad because it's the skill frontmatter.
 
 Read [docs/design/FOUNDATION.md](docs/design/FOUNDATION.md) first. It explains the ideas behind the skills.
 
+When a design changes the behavior of a skill, add this sentence to the implementer section of `df-docs/README.md`: "Eval sessions are the exception: follow `docs/EVALS.md`, which says when to stop and ask."
+
 # After you change a skill
 
-Run `python3 -m unittest discover -s tests`. It checks that the text repeated in two skills is the same.
+1. Run `python3 -m unittest discover -s tests`. It checks that the text repeated in two skills is the same, and that the eval checks work.
+2. If the behavior of the skill changes, read [docs/EVALS.md](docs/EVALS.md) before you edit the skill or start a session. It says which evals to run, how much they can cost, and when to stop and ask the user. These rules apply even when a design or a mode tells you not to ask.
