@@ -36,11 +36,11 @@ python3 evals/run.py --rescore <round>   run the checks again on saved runs, wit
 
 **Requirement.** The runner reads the model from this table and has no option for it. It saves the exact model ID with each run.
 
-**Proposal.** The table is a dictionary in `evals/harnesses.py`. The runner has no option for the effort either, and saves the harness and the effort with each run. A run made with another model or effort does not count as already done.
+**Requirement.** The table is a dictionary in `evals/harnesses.py`. The runner has no option for the effort either, and saves the harness and the effort with each run. A run made with another model or effort does not count as already done.
 
 **Requirement.** The runner starts sessions only for Claude Code. Grok Build has only its row in the table.
 
-**Proposal.** `--harness <name>` chooses the row, and the default is `claude-code`. With `grok-build`, the runner prints the model of the row, says that it cannot start sessions for that harness, and exits with an error.
+**Requirement.** `--harness <name>` chooses the row, and the default is `claude-code`. With `grok-build`, the runner prints the model of the row, says that it cannot start sessions for that harness, and exits with an error.
 
 **Why.** An agent in Grok Build then knows that no evals ran, and does not report the results of another harness as its own.
 
@@ -68,9 +68,9 @@ python3 evals/run.py --rescore <round>   run the checks again on saved runs, wit
 
 **Requirement.** The temporary files of the evals go in `build/eval/`, one directory for each round: `build/eval/<round>/`. `.gitignore` contains `build/`.
 
-**Proposal.** The directory of a round holds the frozen copy, one JSON file for each run, and `summary.json`. A run holds the messages, the replies, the tools used, and the files and git state after each message.
+**Requirement.** The directory of a round holds the frozen copy, one JSON file for each run, and `summary.json`. A run holds the messages, the replies, the tools used, and the files and git state after each message.
 
-**Proposal.** The agent does not delete `build/eval/` while it works on the branch.
+**Requirement.** The agent does not delete `build/eval/` while it works on the branch.
 
 **Why.** The runner reads from there what the branch has spent and which runs are already complete.
 
