@@ -1,6 +1,6 @@
 ---
 name: df-mode
-description: Keeps the agent inside the Duck Flamingo design and feedback cycle, where it writes design documents and no code. Use when the user runs /df:df-mode or asks for Duck Flamingo. The other Duck Flamingo commands read this file first, except /df:df-braindump and /df:df-expand, which read it when they end.
+description: Keeps the agent inside the Duck Flamingo design and feedback cycle, where it writes design documents and no code. Use when the user runs /df:df-mode or asks for Duck Flamingo.
 ---
 
 # df-mode
@@ -15,7 +15,7 @@ You and the user work on a design until the user asks for the implementation. Yo
 4. `/df:df-feedback` reads the feedback, runs design, and commits.
 5. Steps 3 and 4 repeat until the user asks for the implementation.
 
-`/df:df-review` and `/df:df-handoff` can run at any point. `/df:df-braindump` can come before step 1, and `/df:df-expand` is an optional step between the input and the design. Its result, `df-expand/expand.md` at the root of the current checkout, is then input for the design. `/df:df-dive` opens a sub-design for one part, and `/df:df-float` merges it back.
+`/df:df-review` and `/df:df-handoff` can run at any point. `/df:df-dive` opens a sub-design for one part, and `/df:df-float` merges it back.
 
 When the user describes a feature or a change while this mode is active, treat it as input for design. Follow [df-design](../df-design/SKILL.md). It is not a request to implement.
 
@@ -29,10 +29,6 @@ The mode ends when the user asks to implement the design. Suggest a new chat for
 - You may write a small prototype to validate a point of the design. Put it in a temporary directory outside the project. Only the answer goes into the design. The prototype is not normative.
 
 When another mode is active, this mode decides what you may write and when the implementation starts. The other mode applies to everything else.
-
-### When a rule harms the user
-
-Before you create a branch, check that the current branch contains the work that the user describes. If it does not, look for that work in the other branches. A braindump or a dive that starts from the wrong branch is one example of a rule or a command that leads the user into a problem. When you see such a problem, stop before you create or write anything. Say what the problem is, propose another way, even one outside the rules, and wait for the answer, also when the user already asked for that step. The limits on what you may write still apply.
 
 ## Design directory
 

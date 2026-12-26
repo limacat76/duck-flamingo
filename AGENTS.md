@@ -30,8 +30,10 @@ description: Shows you the ideas you saved for your good-morning videos. Use whe
 ```
 Bad because it's the skill frontmatter.
 
-# Before you change a skill
+# When you refine the design in df-mode
 
 Read [docs/design/FOUNDATION.md](docs/design/FOUNDATION.md) first. It explains the ideas behind the skills.
 
-Run `python3 -m unittest discover -s tests` after the change. It checks that the text repeated in two skills is the same.
+# After you change a skill
+
+Run `python3 -m unittest discover -s tests`. It checks that the text repeated in two skills is the same.

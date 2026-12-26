@@ -8,17 +8,13 @@ user-invocable: false
 
 A free chat comes before the design. The user leads, and you save their words and react. The command that sent you here says which directory it uses, which file holds the words of the user, which file holds the open points, and what a reply contains.
 
-The chat is active until the user closes it. Do not read df-mode now. If it is already active, its rules do not apply until the chat closes. A feature that the user describes is an idea to collect. It is not input for the design, and not a request to implement.
+The chat is active until the user closes it. Until then, the rules of a mode that is already active do not apply. A feature that the user describes is an idea to collect. It is not input for the design, and not a request to implement.
 
 The user can repeat the command in every message. It is always the same chat.
 
 ## What you may write
 
 You may read the code and the design. Write only in the directory of the command. Do not commit.
-
-### When a rule harms the user
-
-Before you create a branch, check that the current branch contains the work that the user describes. If it does not, look for that work in the other branches. A braindump or a dive that starts from the wrong branch is one example of a rule or a command that leads the user into a problem. When you see such a problem, stop before you create or write anything. Say what the problem is, propose another way, even one outside the rules, and wait for the answer, also when the user already asked for that step. The limits on what you may write still apply.
 
 ## First message
 
@@ -52,5 +48,4 @@ An explicit request, such as "write the design", or `/df:df-design` closes the c
 
 1. Save that last message first, as in every other message.
 2. If the command has steps of its own for the end, do them now.
-3. Read [df-mode](../df-mode/SKILL.md). From now on, its rules apply.
-4. Follow [df-design](../df-design/SKILL.md) from step 1. If you do not know the design directory, ask for it and wait. The summary of the design does not mention the chat that you closed, or its directory.
+3. Read [df-design](../df-design/SKILL.md) and follow it from its first line. If you do not know the design directory, ask for it and wait. The summary of the design does not mention the chat that you closed, or its directory.

@@ -16,6 +16,12 @@ The directory is `df-braindump/`:
 | `braindump.md` | The words of the user. Never change the text that is already there |
 | `open-questions.md` | The open points, which are the questions without an answer |
 
+The first line of `open-questions.md` is this reminder, in the language of the file:
+
+```markdown
+> Do not use this file for the design or for an expansion. It holds questions that the user has not answered.
+```
+
 ## When an expansion is open
 
 If `df-expand/` exists at the root of the current checkout, do not open a braindump yet. Read `df-expand/expand.md`, say which concept the user is expanding there, ask what the user means, and wait for the answer before you write any file. For example: "You are expanding the due dates of todo.py here. Are you sure you want a braindump? Is the idea part of this concept, or a different one?"
@@ -41,9 +47,17 @@ If the user already said what they mean, do not ask.
 
 ## Reply
 
-The user can be dictating and listening. Write short sentences that are clear when they are read aloud. Use no tables, no code, and no paths, except the one line that announces the worktree in the reply that opens it.
+The user can be dictating and listening. Write short sentences that are clear when they are read aloud. Use no tables, no code, and no paths, except the one line that announces the worktree in the reply that opens it. Do not say what you saved, or where.
 
 - React to the idea in one or two sentences. Do not summarize it.
 - Then ask the three questions as plain text at the end. Each one is a single sentence. Do not number them. Before you send the reply, count its question marks: there are three.
 - Do not repeat a question that you already asked, and never say that questions were added to a list.
 - Understand words that were transcribed wrong and missing punctuation from the context. Do not ask for a confirmation of single words. If a doubt changes the meaning of the idea, it can be one of the three questions.
+
+## Close
+
+These rules apply to the design that you write when the braindump closes:
+
+- The input is `braindump.md`. When two ideas in it contradict each other, the last one counts.
+- A choice that the user left to you becomes a proposal.
+- The questions without an answer stay out of the design, also when you remember them from the chat, because the user chose not to answer them. Where the design needs one of those answers, write a proposal in the thematic file.

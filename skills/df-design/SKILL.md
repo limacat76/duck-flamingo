@@ -9,8 +9,6 @@ Read [df-mode](../df-mode/SKILL.md) first. Its rules apply to every step.
 
 The input is what the user passes or says in the chat, the current design documents, and the current code if there is any.
 
-If `df-braindump/braindump.md` exists at the root of the current checkout, it is input too. When two ideas in it contradict each other, the last one counts. A choice that the user left to you becomes a proposal. Do not read `df-braindump/open-questions.md`. The questions of the braindump stay out of the design, also when you remember them from the chat, because the user chose not to answer them. Where the design needs one of those answers, write a proposal in the thematic file.
-
 ## Steps
 
 1. Find the design directory. If the design is new, ask for the directory and suggest a worktree in one message, as [df-mode](../df-mode/SKILL.md#design-directory) says, and wait for the answer. Then create the directory.

@@ -16,13 +16,10 @@ The directory is `df-expand/`:
 | `expand.md` | The words of the user, and the suggestions that they accepted or left to you |
 | `suggestions.md` | The open points, which are the suggestions without an answer. Each one has its number, its reason, and its source if there is one |
 
-`suggestions.md` starts with this frontmatter. Copy it as it is, in every language:
+The first line of `suggestions.md` is this reminder, in the language of the file:
 
-```yaml
----
-status: not for design
-description: Suggestions that the user has not accepted. Do not use them in a design, and do not name this file in the summary of the design.
----
+```markdown
+> Do not use this file for the design. It holds suggestions that the user has not accepted. Leave them out, also as proposals or as open questions.
 ```
 
 ## Starting point
@@ -42,7 +39,7 @@ Continue from the braindump without asking in these cases:
 - the user names the braindump
 - the message contains no concept
 
-`/df:df-expand` closes an active braindump, and the rules for its replies no longer apply. The message with the command goes into `expand.md`. When you continue from a braindump, read `braindump.md`, never change it, and make your suggestions about its ideas. Do not read its `open-questions.md`.
+`/df:df-expand` closes an active braindump, and the rules for its replies no longer apply. The message with the command goes into `expand.md`. When you continue from a braindump, read `braindump.md`, never change it, and make your suggestions about its ideas.
 
 ## Every message
 

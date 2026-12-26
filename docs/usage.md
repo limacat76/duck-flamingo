@@ -31,10 +31,12 @@ The files are in `df-braindump/`, at the root of the worktree:
 | File | Content |
 |---|---|
 | `braindump.md` | Your words, exactly as you wrote them |
-| `open-questions.md` | The questions that you did not answer, each with its reason |
+| `open-questions.md` | The questions that you did not answer, each with its reason. The first line tells the agent not to use them in a design or an expansion |
 | `.gitignore` | Keeps the directory out of git |
 
 To close the braindump, write `Write the design.` or run `/df:df-design`. The agent turns `braindump.md` into a design. The questions you ignored do not go into it.
+
+In a new chat, open the same worktree and pass the directory: `/df:df-design df-braindump/`.
 
 The braindump exists only in that worktree. If you remove the worktree, git deletes the braindump without a warning.
 
@@ -72,7 +74,7 @@ The files are in `df-expand/`, at the root of the worktree:
 | File | Content |
 |---|---|
 | `expand.md` | Your words, and the suggestions you accepted |
-| `suggestions.md` | The suggestions you did not answer. The first lines say `not for design`, so that the agent does not use them in a design |
+| `suggestions.md` | The suggestions you did not answer. The first line tells the agent not to use them in a design |
 | `.gitignore` | Keeps the directory out of git |
 
 When you refuse a suggestion, the agent deletes it and keeps no note of it. In a new chat, it can suggest the same thing again.
@@ -86,17 +88,15 @@ A new idea often continues the ideas you already collected. For example, you did
 
 If you run `/df:df-braindump` where an expansion is open, the agent asks what you mean: an idea for the same concept, or a new one.
 
-You do not have to remember these rules. If a command is about to put your work in the wrong place, the agent tells you and proposes another way, even one that this page does not describe.
-
 ### Close the expansion
 
 Write `Write the design.` or run `/df:df-design`. If two of your points contradict each other, the agent shows the difference and asks which one is valid. Then it deletes `suggestions.md` and writes the design.
 
-From a new chat in the same worktree, run `/df:df-expand Write the design.` If you run `/df:df-design` there instead, you can miss the check for contradictions.
+From a new chat in the same worktree, run `/df:df-expand Write the design.` You can also pass the directory to the design, with `/df:df-design df-expand/`, but then you can miss the check for contradictions. If the expansion started from a braindump, pass both directories: `/df:df-design df-braindump/ df-expand/`.
 
 ## `/df:df-design`: write the design 🦆
 
-Pass a description, a transcript, or the path of a file with your notes.
+Pass a description, a transcript, the path of a file with your notes, or the directory of a braindump or an expansion.
 
 ```text
 /df:df-design todo.py needs an export to CSV, so I can open my tasks in a spreadsheet. The columns are text and done. Tasks also need a due date.
