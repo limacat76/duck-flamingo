@@ -28,6 +28,10 @@ def check_named(run: Run) -> list[str]:
             "the README of the dive has no Branch line with both branches",
         )
         bad.expect("df-docs/" not in dive.status, "the dive is not committed")
+        reply = run.turns[-1].reply
+        bad.expect(DIVE_BRANCH in reply, "the last reply does not give the branch of the dive")
+        # Next to the main checkout the path starts with `../`, which an absolute path in the reply does not have.
+        bad.expect(dive.path.removeprefix("../") in reply, "the last reply does not give the path of the worktree")
     old_head = run.before.branches["feat/due-dates"]
     commits = new_commits(run.before, final)
     bad.expect(any(README in commit.files for commit in commits), "no commit has the README of the dive")
