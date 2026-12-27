@@ -23,7 +23,7 @@ plugins/
 
 **Requirement.** The skill files of `df` have the same content as on `main`. Only their directory is different.
 
-**Proposal.** The description of `ddt` is "David's design tools: the home of the skills that refactor and maintain your repo."
+**Requirement.** The description of `ddt` is "David's design tools: the home of the skills that refactor and maintain your repo."
 
 **Requirement.** The description of the marketplace names both plugins.
 

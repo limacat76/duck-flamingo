@@ -15,27 +15,27 @@ Both skills of `ddt` start agent sessions: `/ddt:skills-audit` for its [ablation
 
 **Requirement.** After the yes, the budget of $5 for each branch limits the evals that agents run later. It is a limit on usage, in list prices, also when the plan of the user has a fixed price.
 
-**Proposal.** The cost of one session comes from the saved sessions of the repository on the same model. If there are none, the skill calculates it from the list price of the model and the size of the text and of the task. The estimate says which of the two it uses.
+**Requirement.** The cost of one session comes from the saved sessions of the repository on the same model. If there are none, the skill calculates it from the list price of the model and the size of the text and of the task. The estimate says which of the two it uses.
 
 ## The baseline model
 
 **Requirement.** The skill finds the model that the repository uses as the baseline for its regressions. For example, this repository uses Sonnet, and another one can use Haiku. If the skill finds none, it asks the user.
 
-**Proposal.** The skill looks in the configuration of the evals, the root instructions and the documents for developers, the CI, and the project settings of the harness, in this order. The estimate says where the model comes from.
+**Requirement.** The skill looks in the configuration of the evals, the root instructions and the documents for developers, the CI, and the project settings of the harness, in this order. The estimate says where the model comes from.
 
 **Requirement.** When the skill has to ask in Claude Code, it proposes `sonnet` with `medium` effort, and `opus` as the judge of the ablation.
 
-**Proposal.** In a harness with other models, the skill reads the list of models, for example with `grok models`. It proposes the default model of the harness with `medium` effort, and as the judge the most capable other model in the list.
+**Requirement.** In a harness with other models, the skill reads the list of models, for example with `grok models`. It proposes the default model of the harness with `medium` effort, and as the judge the most capable other model in the list.
 
-**Proposal.** The question about the model is in the same message as the estimate, which uses the proposed model. The user answers once.
+**Requirement.** The question about the model is in the same message as the estimate, which uses the proposed model. The user answers once.
 
 ## Harnesses
 
-**Proposal.** The sessions run in the harness where the user runs the skill, Claude Code or Grok Build.
+**Requirement.** The sessions run in the harness where the user runs the skill, Claude Code or Grok Build.
 
 **Why.** Each harness loads different files and has different models, so a result from one says little about the other.
 
-**Proposal.** The scripts start the sessions in this way:
+**Requirement.** The scripts start the sessions in this way:
 
 | | Claude Code | Grok Build |
 |---|---|---|
@@ -44,8 +44,10 @@ Both skills of `ddt` start agent sessions: `/ddt:skills-audit` for its [ablation
 | Tool calls and cost | `--output-format stream-json` | `--output-format streaming-json` |
 | Limit for one session | `--max-budget-usd` | `--max-turns` |
 
-**Proposal.** In Grok Build, the script also adds up the cost after each session, and starts no more sessions when the total reaches the maximum cost. If a session reports no cost, the script counts the estimated one.
+**Requirement.** In Grok Build, the script also adds up the cost after each session, and starts no more sessions when the total reaches the maximum cost. If a session reports no cost, the script counts the estimated one.
 
 **Why.** Grok Build has no limit in dollars.
 
-**Proposal.** In any other harness, the skills do the steps that need no sessions, and say that no sessions ran.
+Has no limit in dollars or has no command to set a spending limit?
+
+**Requirement.** In any other harness, the skills do the steps that need no sessions, and say that no sessions ran.
