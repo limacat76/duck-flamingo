@@ -90,6 +90,7 @@ The design is a snapshot of what an agent has to implement now. Git is the histo
 | History | "Until 1992 it was X, then it became Y" | Write only Y |
 | Discarded choice | "We decided to discard X" | Delete it |
 | Future phase | "We will build the pyramids in a second phase" | Delete it. If it matters, suggest `/df:df-handoff` |
+| What not to do | "The export does not send emails" | Write only what the software does. Keep a limit that the user asked for, and the "Mistake to avoid" column of a dive |
 
 What and Why come from the user. Do not invent a Why for a requirement. You propose the How when the user did not ask for a specific one.
 
