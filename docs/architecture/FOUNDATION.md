@@ -20,9 +20,10 @@ The path goes in one direction. When the user seems to go back, the agent asks w
 
 1. **The user leads.** In a free chat, the agent does not press the user, repeat an ignored point, or propose to close.
 2. **What is refused disappears.** The agent deletes a refused idea and does not note the refusal. A note about it returns in the context and pollutes it, even after `/compact`. The cost is that the agent can propose the idea again.
-3. **What is ignored does not become design.** A point without an answer is not a decision.
-4. **Only the user makes a requirement.** A choice left to the agent becomes a proposal, so that the next review can see it.
-5. **One idea, one place.** Each braindump leads to one design, on its own branch. The agent does not search other worktrees or branches for older ideas.
-6. **Working files are temporary.** Git is the history.
-7. **A file says when to ignore it.** When the later phases must not use a file, its first line is a reminder that says so. `suggestions.md` of the expansion and `open-questions.md` of the braindump have one. The skills of the later phases do not repeat it.
-8. **A mode mentions only the skills that call it.** A mode is a skill with rules that other skills share, such as `df-mode` and `df-dialogue-mode`. There is no cross-pollution between modes.
+3. **The design says only what to do.** A line about what not to do puts that idea in front of the implementer, who can then build it.
+4. **What is ignored does not become design.** A point without an answer is not a decision.
+5. **Only the user makes a requirement.** A choice left to the agent becomes a proposal, so that the next review can see it.
+6. **One idea, one place.** Each braindump leads to one design, on its own branch. The agent does not search other worktrees or branches for older ideas.
+7. **Working files are temporary.** Git is the history.
+8. **A file says when to ignore it.** When the later phases must not use a file, its first line is a reminder that says so. `suggestions.md` of the expansion and `open-questions.md` of the braindump have one. The skills of the later phases do not repeat it.
+9. **A mode mentions only the skills that call it.** A mode is a skill with rules that other skills share, such as `df-mode` and `df-dialogue-mode`. There is no cross-pollution between modes.
