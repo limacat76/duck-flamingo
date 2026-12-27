@@ -4,14 +4,15 @@
 
 > Puoi implementarlo in un nuovo worktree locale che parte da `design/implementer-worktree`. Riporta il codice su `design/implementer-worktree` con un merge, e apri la pull request da lì.
 
-Il `README.md` di ogni design dice in una riga che chi implementa può lavorare in un worktree locale, e su quale branch riportare il codice. Una dive ha una riga sua.
+Il `README.md` di ogni design dice in una riga che chi implementa può lavorare in un worktree locale, e su quale branch riportare il codice. Una dive ha una riga sua. Un design contiene solo ciò che si deve fare.
 
 Leggi in quest'ordine:
 
 1. [Il worktree di chi implementa](worktree-di-chi-implementa.md)
 2. [La riga delle dive](dive.md)
-3. [Eval, documentazione e versione](eval-e-documentazione.md)
-4. [Domande aperte](open-questions.md)
+3. [Il contenuto di un design](contenuto-del-design.md)
+4. [Eval, documentazione e versione](eval-e-documentazione.md)
+5. [Domande aperte](open-questions.md)
 
 ## Per chi implementa
 

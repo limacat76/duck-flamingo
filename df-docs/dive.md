@@ -2,7 +2,7 @@
 
 Le regole di questa pagina vanno in `skills/df-dive/SKILL.md`.
 
-**Requisito.** `/df:df-dive` scrive le regole con cui torna il codice di una dive. Queste regole si aggiungono a quelle di `/df:df-design` o le sostituiscono. Il `README.md` principale non parla delle dive.
+**Requisito.** `/df:df-dive` scrive le regole con cui torna il codice di una dive. Queste regole si aggiungono a quelle di `/df:df-design` o le sostituiscono.
 
 **Perché.** Chi implementa può non sapere che cos'è una dive. Le skill di Duck Flamingo lo sanno.
 
@@ -24,4 +24,4 @@ Le regole di questa pagina vanno in `skills/df-dive/SKILL.md`.
 Branch: `design/how-the-skate-rolls`, from `feat/skate-park`. The code stays on this branch, without a pull request: `/df:df-float` merges it.
 ```
 
-**Perché.** `/df:df-float` cancella già la riga `Branch`, quindi non cambia. In tre sessioni di Sonnet su tre questa riga ha prevalso su quella del `README.md` principale: il codice è rimasto sul branch della dive, senza push e senza pull request.
+**Perché.** `/df:df-float` cancella già la riga `Branch`. In tre sessioni di Sonnet su tre questa riga ha prevalso su quella del `README.md` principale: il codice è rimasto sul branch della dive, senza push e senza pull request.
