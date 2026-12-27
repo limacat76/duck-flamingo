@@ -6,7 +6,7 @@ Le regole di questa pagina vanno in `skills/df-dive/SKILL.md`.
 
 **Perché.** Chi implementa può non sapere che cos'è una dive. Le skill di Duck Flamingo lo sanno.
 
-**Proposta.** Il codice di una dive resta sul branch della dive, e la pull request si apre solo dal branch del design:
+**Requisito.** Il codice di una dive resta sul branch della dive, e la pull request si apre solo dal branch del design:
 
 | | Design principale | Dive |
 |---|---|---|
@@ -18,7 +18,7 @@ Le regole di questa pagina vanno in `skills/df-dive/SKILL.md`.
 
 **Perché.** Il `README.md` principale dice di riportare il codice sul branch del design e di aprire la pull request. Senza una regola della dive, chi implementa salterebbe `/df:df-float`.
 
-**Proposta.** La regola sta nella riga `Branch` della dive, dopo i due branch. La parola `Branch` resta in inglese, e il resto è nella lingua dei documenti:
+**Requisito.** La regola sta nella riga `Branch` della dive, dopo i due branch. La parola `Branch` resta in inglese, e il resto è nella lingua dei documenti:
 
 ```text
 Branch: `design/how-the-skate-rolls`, from `feat/skate-park`. The code stays on this branch, without a pull request: `/df:df-float` merges it.
