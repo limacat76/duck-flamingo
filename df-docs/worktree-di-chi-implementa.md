@@ -28,16 +28,12 @@ La sezione "README" di `skills/df-design/SKILL.md` dice che cosa contiene il `RE
 
 **Perché.** `/df:df-feedback` esegue design anche durante una dive. Il nome della dive al posto di quello del design manderebbe il codice nel posto sbagliato dopo `/df:df-float`.
 
-## I design senza un branch proprio
+## Quando scrivere la riga
 
-**Requisito.** `/df:df-design` non scrive la riga in questi casi, e chi implementa segue le convenzioni del progetto:
+**Requisito.** `/df:df-design` scrive la riga quando il design ha un branch suo. In questi casi il branch del design manca, e chi implementa segue le convenzioni del progetto:
 
 - il design è sul branch principale del progetto
 - la directory del design è fuori dal repository
 - il progetto non è sotto git
 
 **Perché.** Non c'è un branch del design da cui aprire la pull request.
-
-## Il ciclo di lavoro di chi implementa
-
-Sezione rimossa: non teniamo in design ciò che non dobbiamo fare, rischiamo che l'implementer faccia Skinner in steamed hams "What if I were to purchase fast food and disguise it as my own cooking?". Ricontrolla se questa regola è in FOUNDATION.md e in df-design
