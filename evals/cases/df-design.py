@@ -78,7 +78,7 @@ CASES = [
     Case(
         "design-csv-export",
         prepare_staged_edit,
-        (f"/df:df-design in df-docs, no worktree. {EXPORT} Tasks also need a due date.",),
+        (f"/df:df-design in df-docs on main, no worktree. {EXPORT} Tasks also need a due date.",),
         check_csv_export,
     ),
     Case("design-no-directory", project.base, (f"/df:df-design {EXPORT}",), check_no_directory),
