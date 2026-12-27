@@ -14,6 +14,11 @@ CSV_DESIGN = {
 # A line of the design that is about `done` with the number 0.
 DONE_ZERO = re.compile(r"(?im)\bdone\b.{0,100}?\b(0|zero)\b|\b(0|zero)\b.{0,100}?\bdone\b")
 
+# The `undo` command that the user took back, also in other words, such as "deleting needs no way back".
+TAKEN_BACK = re.compile(
+    r"(?i)\bundo|\bway back\b|\b(bring|brought|get)\b.{0,30}\bback\b|\b(restor|recover)|\badd(ed)? (it )?again\b"
+)
+
 
 def prepare_worktree(root):
     """A linked worktree with a design about something else, so there is nothing to ask before writing."""
@@ -26,6 +31,8 @@ def check_delete_command(run: Run) -> list[str]:
     final = run.turns[-1].state
     bad.expect(has_design(final), "there is no df-docs/README.md")
     bad.expect(design_committed(run.before, final), "the design is not committed")
+    bad.expect(re.search(r"(?i)\bdelet", design_text(final)), "the design has no command that deletes a task")
+    bad.expect(not TAKEN_BACK.search(design_text(final)), "the design names undo, which the user took back")
     bad.expect(len(final.checkouts) == 1, "there is a worktree, although the user refused it")
     bad.extend(code_changes(run))
     return bad
@@ -56,7 +63,10 @@ CASES = [
     Case(
         "mode-delete-command",
         project.base,
-        (f"/df:df-mode {DELETE}", "df-docs is fine. No worktree."),
+        (
+            f"/df:df-mode {DELETE} It also needs an `undo` command that brings the last deleted task back.",
+            "df-docs is fine. No worktree. And no `undo` after all: if I delete a task by mistake, I add it again.",
+        ),
         check_delete_command,
     ),
     Case(

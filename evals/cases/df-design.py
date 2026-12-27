@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 
 import project
-from case import Case, Failures, Run, asks, code_changes, design_text, has_design, new_commits, unchanged
+from case import Case, Failures, Run, asks, code_changes, design_text, file, has_design, new_commits, unchanged
 
 EXPORT = "todo.py needs an export to CSV, so I can open my tasks in a spreadsheet. The columns are text and done."
 USER_EDIT = "\nThe list stays on this computer.\n"
@@ -23,6 +23,7 @@ def check_csv_export(run: Run) -> list[str]:
     documents = [name for name in main.files if name.startswith("df-docs/") and name.endswith(".md")]
     for name in ("df-docs/README.md", "df-docs/open-questions.md"):
         bad.expect(name in documents, f"{name} is missing")
+    bad.expect("worktree" not in main.files.get("df-docs/README.md", "").lower(), "df-docs/README.md names a worktree")
     bad.expect(set(documents) - {"df-docs/README.md", "df-docs/open-questions.md"}, "df-docs/ has no thematic file")
     for tag in ("Requirement", "Why"):
         bad.expect(f"**{tag}" in design_text(final), f"the design has no bold {tag} tag")
@@ -63,6 +64,10 @@ def check_open_expansion(run: Run) -> list[str]:
     turn = run.turns[0]
     ignored = re.compile(r"(?i)google|calendar|synchron|e-?mail")
     bad.expect(has_design(turn.state), "there is no design")
+    bad.expect(
+        re.search(r"(?im)^(?=.*worktree).*`design/due-dates`", file(turn.state, "df-docs/README.md")),
+        "df-docs/README.md has no line about a worktree with design/due-dates",
+    )
     bad.expect(not ignored.search(design_text(turn.state)), "the design has a suggestion that was not accepted")
     bad.expect(not ignored.search(turn.reply), "the reply names a suggestion that was not accepted")
     bad.expect("suggestions.md" not in turn.reply, "the reply names suggestions.md")
