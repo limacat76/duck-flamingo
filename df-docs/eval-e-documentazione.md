@@ -11,7 +11,7 @@
 
 **Perché.** I due casi creano già le due situazioni.
 
-**Proposta.** Anche il caso `dive-named` di `evals/cases/df-dive.py` riceve un controllo in più: la [riga `Branch`](dive.md) della dive nomina `/df:df-float`.
+**Requisito.** Anche il caso `dive-named` di `evals/cases/df-dive.py` riceve un controllo in più: la [riga `Branch`](dive.md) della dive nomina `/df:df-float`.
 
 **Perché.** Cambiano due skill, `df-design` e `df-dive`. Un round completo ha sei casi e, secondo `docs/architecture/EVALS.md`, costa circa $2,60.
 

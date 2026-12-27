@@ -8,7 +8,7 @@ La sezione "README" di `skills/df-design/SKILL.md` dice che cosa contiene il `RE
 
 **Perché.** Una riga breve basta a chi implementa, come basta quella che dice di rimuovere `df-docs/`. Il worktree serve a non bloccare l'implementazione.
 
-**Proposta.** La riga sta subito sotto il promemoria su `df-docs/`. `/df:df-design` la scrive nella lingua dei documenti, con il nome del branch corrente:
+**Requisito.** La riga sta subito sotto il promemoria su `df-docs/`. `/df:df-design` la scrive nella lingua dei documenti, con il nome del branch corrente:
 
 ```markdown
 > Remove `df-docs/` before the pull request. These documents are the working design, not the product documentation.
@@ -24,7 +24,7 @@ La sezione "README" di `skills/df-design/SKILL.md` dice che cosa contiene il `RE
 
 **Perché.** Il branch del design può essere quello con cui il progetto chiede di consegnare il codice. Inoltre, di default Claude Code [crea i worktree dal branch principale del remoto](https://code.claude.com/docs/en/worktrees), dove `df-docs/` non c'è.
 
-**Proposta.** `/df:df-design` corregge la riga se il branch ha cambiato nome. Quando il branch corrente è quello di una dive, lascia la riga com'è.
+**Requisito.** `/df:df-design` corregge la riga se il branch ha cambiato nome. Quando il branch corrente è quello di una dive, lascia la riga com'è.
 
 **Perché.** `/df:df-feedback` esegue design anche durante una dive. Il nome della dive al posto di quello del design manderebbe il codice nel posto sbagliato dopo `/df:df-float`.
 
@@ -40,15 +40,4 @@ La sezione "README" di `skills/df-design/SKILL.md` dice che cosa contiene il `RE
 
 ## Il ciclo di lavoro di chi implementa
 
-**Requisito.** Il `README.md` di un design non impone a chi implementa il ciclo di lavoro di Duck Flamingo.
-
-**Proposta.** `/df:df-design` non scrive la sezione per chi implementa, cioè il punto della skill con la frase "When these documents do not specify something, do not stop to ask the user. Prove that your choice works, or implement the simplest solution. Report each choice at the end."
-
-**Perché.** Se fermarsi a chiedere e che cosa riportare lo decidono l'utente e le sue skill. In otto sessioni di Sonnet senza questa frase, nessuna si è fermata a chiedere.
-
-**Proposta.** Cambiano anche i due file che usano quella sezione:
-
-| File | Che cosa cambia |
-|---|---|
-| `AGENTS.md` | La frase sugli eval va nel `README.md` del design, e diventa: "For eval sessions, follow `docs/architecture/EVALS.md`, which says when to stop and ask." |
-| `evals/project.py` | I design di partenza non hanno la sezione `IMPLEMENTER` |
+Sezione rimossa: non teniamo in design ciò che non dobbiamo fare, rischiamo che l'implementer faccia Skinner in steamed hams "What if I were to purchase fast food and disguise it as my own cooking?". Ricontrolla se questa regola è in FOUNDATION.md e in df-design
