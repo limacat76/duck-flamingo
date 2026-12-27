@@ -38,12 +38,12 @@ The dive starts from the branch that contains the work that the user describes. 
 
 The dive is a subdirectory with its name: `df-docs/how-the-skate-rolls/`. It goes in the design directory, or in the directory of the active dive if there is one.
 
-It has the same files as the main design: `README.md`, thematic files, and `open-questions.md`. The reminder about the pull request and the section for the implementer stay only in the main `README.md`. Link the dive from the `README.md` of the level above.
+It has the same files as the main design: `README.md`, thematic files, and `open-questions.md`. The reminder about the pull request, the [worktree line](../df-design/SKILL.md#worktree-line), and the section for the implementer stay only in the main `README.md`. Link the dive from the `README.md` of the level above.
 
-The `README.md` of the dive has a line with the branch of the dive and, after `from`, the starting branch. Keep the word `Branch` in every language:
+The `README.md` of the dive has a line with the branch of the dive, then the starting branch, and then where the code goes. For the dive, this line replaces the worktree line of the main `README.md`. Keep the word `Branch` in every language, and write the rest in the language of the documents:
 
 ```text
-Branch: `design/how-the-skate-rolls`, from `feat/skate-park`
+Branch: `design/how-the-skate-rolls`, from `feat/skate-park`. The code stays on this branch, without a pull request: `/df:df-float` merges it.
 ```
 
 ## Content
