@@ -41,9 +41,10 @@
 | `tests/test_evals.py` | The template, in the test directory of the project |
 | `docs/EVALS.md` | The template, with the commands and the paths of the project. It goes where the project keeps its documents for developers |
 | `AGENTS.md` or `CLAUDE.md` | One section, "After you change a skill", which points to `EVALS.md` |
-| `.gitignore` | `build/` |
 
 **Why.** The files that are the same everywhere stay the same, so a correction to the template can be copied without a merge.
+
+**Requirement.** The runner saves its runs in [`ddt-evals/`](evals.md#one-runner-for-two-plugins), so the `.gitignore` of the repository does not change.
 
 **Requirement.** When a skill is not in a plugin, the runner puts its frozen copy in a temporary plugin with a minimal manifest.
 
@@ -53,7 +54,9 @@
 
 **Requirement.** The skill ends with the result of each case, the failed checks, the cost, the branch, and the command to use after the next change to a skill.
 
-**Proposal.** The runner of the template starts sessions in Claude Code and in Grok Build, as [Harnesses](sessions.md#harnesses) says, so all four steps work in both. In Grok Build, the frozen plugin goes in the `plugins/` directory of the temporary `GROK_HOME`.
+**Requirement.** The runner of the template starts sessions in Claude Code and in Grok Build, as [Harnesses](sessions.md#harnesses) says, so all four steps work in both.
+
+**Proposal.** In Grok Build, the frozen plugin goes in the `plugins/` directory of the temporary `GROK_HOME`, and the `config.toml` there enables it.
 
 ## What the template contains
 

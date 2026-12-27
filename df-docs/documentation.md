@@ -21,7 +21,7 @@
 
 **Requirement.** `FOUNDATION.md` moves to `docs/architecture/df/FOUNDATION.md`, because it is only about `df`.
 
-**Requirement.** A document in `docs/architecture/` records the pattern of the working directories, which `df-braindump/`, `df-expand/`, and [`ddt-skills-audit/`](skills-audit.md#the-record) share: a directory at the root of the checkout, with the name of the command, and with a `.gitignore` that contains only the line `*`. The document gives the reason: the files of a skill stay out of the way of the user.
+**Requirement.** A document in `docs/architecture/` records the pattern of the working directories, which `df-braindump/`, `df-expand/`, [`ddt-skills-audit/`](skills-audit.md#the-record), and [`ddt-evals/`](evals.md#one-runner-for-two-plugins) share: a directory at the root of the checkout, with a name that says which plugin and which work it belongs to, and with a `.gitignore` that contains only the line `*`. The document gives the reason: the files of a skill stay out of the way of the user.
 
 **Requirement.** The document is `docs/architecture/WORKING-DIRECTORIES.md`, and `AGENTS.md` links to it.
 

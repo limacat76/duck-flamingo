@@ -23,9 +23,13 @@ tests/
 
 **Requirement.** `test_ablation.py` runs the script of the [ablation](ablation.md) with stub commands in place of `claude` and `grok`, as `test_evals.py` does for the runner.
 
-**Requirement.** The runner finds the skills in `plugins/*/skills/`. A round belongs to one plugin, and its directory is `build/eval/<plugin>-<hash>/`. When the cases of both plugins run, there is one round for each. The budget stays one for each branch.
+**Requirement.** The runner finds the skills in `plugins/*/skills/`. A round belongs to one plugin, and its directory is `ddt-evals/<plugin>-<hash>/`. When the cases of both plugins run, there is one round for each. The budget stays one for each branch.
 
 **Why.** With one hash for both plugins, a change to `ddt` makes the saved runs of `df` useless.
+
+**Requirement.** The runner creates `ddt-evals/` at the root of the checkout, with the [pattern of the working directories](documentation.md). The template does the same.
+
+**Why.** In a project that already uses `build/`, a clean build can delete the runs, and with them the record of what the branch has spent.
 
 **Requirement.** The runner also starts sessions in Grok Build, as [Harnesses](sessions.md#harnesses) says. `harnesses.py` holds the command of each harness, and `config.py` holds the model and the effort: `sonnet` for Claude Code and `grok-4.7[fast=false,context=256k]` for Grok Build, both with `medium` effort.
 
