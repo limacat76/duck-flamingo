@@ -2,6 +2,17 @@
 
 La sezione "README" di `skills/df-design/SKILL.md` dice che cosa contiene il `README.md` di un design. Le regole di questa pagina vanno lì.
 
+## La forma del README
+
+**Requisito.** Il `README.md` di un design ha queste parti, in quest'ordine, come il [`README.md` di questo design](README.md):
+
+1. il promemoria su `df-docs/`
+2. [la riga sul worktree](#la-riga)
+3. una o due frasi su che cos'è il prodotto o la modifica
+4. i link agli altri file, in ordine di lettura
+5. la sezione per chi implementa: "When these documents do not specify something, do not stop to ask the user. Prove that your choice works, or implement the simplest solution. Report each choice at the end."
+6. il link alla directory degli handoff, se c'è
+
 ## La riga
 
 **Requisito.** Il `README.md` di un design dice in una sola riga che chi implementa può lavorare in un nuovo worktree locale, da quale branch parte, dove torna il codice e da quale branch si apre la pull request.
