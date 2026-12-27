@@ -14,7 +14,7 @@
 
 **Requirement.** On the first run in a repository, the skill shows a disclaimer and stops. It changes nothing until the user agrees. The [documentation](documentation.md) contains the same disclaimer.
 
-**Proposal.** A run is the first one when the repository has no `.skills-audit/`. The disclaimer says three things:
+**Requirement.** A run is the first one when the repository has no `.skills-audit/`. The disclaimer says three things:
 
 - The skill deletes text from the instructions, the skills, and the documents, on a new branch.
 - The skill adds the directory `.skills-audit/` to the repository, under git.
@@ -24,7 +24,7 @@
 
 **Requirement.** The skill lists every document, rule, and skill file with its size in bytes: `AGENTS.md`, skills, Cursor rules, and Markdown documents about architecture or specifications.
 
-**Proposal.** The list also includes `CLAUDE.md` and `.claude/rules/`. It leaves out the files that git ignores, `README.md` and other pages for users, and working design directories such as `df-docs/`.
+**Requirement.** The list also includes `CLAUDE.md` and `.claude/rules/`. It leaves out the files that git ignores, `README.md` and other pages for users, and working design directories such as `df-docs/`.
 
 **Requirement.** For the skills that the repository ships, such as the ones in `plugins/` here, the audit does only steps 1 and 2. The evals of `/ddt:implement-skills-eval` say if a shipped skill still works after that.
 
@@ -58,7 +58,7 @@
 
 **Requirement.** Before the skill keeps any remaining instruction or skill, it runs a [blinded ablation](ablation.md). The shipped skills and the rules about security, data loss, or money are the only exceptions.
 
-**Proposal.** If no text is left after step 2, the skill goes directly to the report.
+**Requirement.** If no text is left after step 2, the skill goes directly to the report.
 
 ## 4. Report
 
@@ -81,7 +81,7 @@
 
 **Requirement.** The skill keeps its record in `.skills-audit/`, at the root of the repository and under git. The record is as small as possible: it holds only what the next audit reads.
 
-**Proposal.** These are the files:
+**Requirement.** These are the files:
 
 | File | Content |
 |---|---|

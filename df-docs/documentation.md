@@ -17,14 +17,14 @@
 
 **Requirement.** `docs/usage.md` shows each `ddt` command with an example, as it does for `df`.
 
-**Proposal.** `docs/architecture/EVALS.md` uses the new paths, says that a round belongs to one plugin, says which files are identical to the template, and explains how the evals run in Grok Build.
+**Requirement.** `docs/architecture/EVALS.md` uses the new paths, says that a round belongs to one plugin, says which files are identical to the template, and explains how the evals run in Grok Build.
 
 **Requirement.** `FOUNDATION.md` moves to `docs/architecture/df/FOUNDATION.md`, because it is only about `df`.
 
 **Requirement.** A document in `docs/architecture/` records the pattern of the working directories, which `df-braindump/`, `df-expand/`, and [`ddt-skills-audit/`](skills-audit.md#the-record) share: a directory at the root of the checkout, with the name of the command, and with a `.gitignore` that contains only the line `*`. The document gives the reason: the files of a skill stay out of the way of the user.
 
-**Proposal.** The document is `docs/architecture/WORKING-DIRECTORIES.md`, and `AGENTS.md` links to it.
+**Requirement.** The document is `docs/architecture/WORKING-DIRECTORIES.md`, and `AGENTS.md` links to it.
 
 **Requirement.** `AGENTS.md` says in one line which plugin is in which directory. Its rules apply to both plugins, unless a rule names one.
 
-**Proposal.** The rule to read `FOUNDATION.md` first names `df`.
+**Requirement.** The rule to read `FOUNDATION.md` first names `df`.

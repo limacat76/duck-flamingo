@@ -19,15 +19,15 @@ tests/
     test_ablation.py
 ```
 
-**Proposal.** `tests/df/` and `tests/ddt/` each contain an empty `__init__.py`, so that `python3 -m unittest discover -s tests` still runs all the tests.
+**Requirement.** `tests/df/` and `tests/ddt/` each contain an empty `__init__.py`, so that `python3 -m unittest discover -s tests` still runs all the tests.
 
-**Proposal.** `test_ablation.py` runs the script of the [ablation](ablation.md) with stub commands in place of `claude` and `grok`, as `test_evals.py` does for the runner.
+**Requirement.** `test_ablation.py` runs the script of the [ablation](ablation.md) with stub commands in place of `claude` and `grok`, as `test_evals.py` does for the runner.
 
-**Proposal.** The runner finds the skills in `plugins/*/skills/`. A round belongs to one plugin, and its directory is `build/eval/<plugin>-<hash>/`. When the cases of both plugins run, there is one round for each. The budget stays one for each branch.
+**Requirement.** The runner finds the skills in `plugins/*/skills/`. A round belongs to one plugin, and its directory is `build/eval/<plugin>-<hash>/`. When the cases of both plugins run, there is one round for each. The budget stays one for each branch.
 
 **Why.** With one hash for both plugins, a change to `ddt` makes the saved runs of `df` useless.
 
-**Proposal.** The runner also starts sessions in Grok Build, as [Harnesses](sessions.md#harnesses) says. `harnesses.py` holds the command of each harness, and `config.py` holds the model and the effort: `sonnet` for Claude Code and `grok-4.7[fast=false,context=256k]` for Grok Build, both with `medium` effort.
+**Requirement.** The runner also starts sessions in Grok Build, as [Harnesses](sessions.md#harnesses) says. `harnesses.py` holds the command of each harness, and `config.py` holds the model and the effort: `sonnet` for Claude Code and `grok-4.7[fast=false,context=256k]` for Grok Build, both with `medium` effort.
 
 ## The template
 
@@ -66,4 +66,4 @@ tests/
 
 **Why.** The runner compares paths, so it counts all the skills of `df` as changed, but no instruction in them is different.
 
-**Proposal.** The six cases run in Claude Code. In Grok Build, one case runs once, to show that the runner can start a session there, load the plugin, and read the cost. It counts in the same budget.
+**Requirement.** The six cases run in Claude Code. In Grok Build, one case runs once, to show that the runner can start a session there, load the plugin, and read the cost. It counts in the same budget.
