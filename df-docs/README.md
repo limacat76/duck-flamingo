@@ -9,12 +9,13 @@ The requirement is to make this repository hold two plugins: `df` (Duck Flamingo
 Read in this order:
 
 1. [Plugins](plugins.md)
-2. [skills-audit](skills-audit.md)
-3. [The ablation of skills-audit](ablation.md)
-4. [implement-skills-eval](implement-skills-eval.md)
-5. [Evals of this repository](evals.md)
-6. [Documentation](documentation.md)
-7. [Open questions](open-questions.md)
+2. [Sessions that cost money](sessions.md)
+3. [skills-audit](skills-audit.md)
+4. [The ablation of skills-audit](ablation.md)
+5. [implement-skills-eval](implement-skills-eval.md)
+6. [Evals of this repository](evals.md)
+7. [Documentation](documentation.md)
+8. [Open questions](open-questions.md)
 
 ## For the implementer
 

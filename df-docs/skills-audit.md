@@ -10,11 +10,25 @@
 
 **Why.** The skill deletes text. On a branch, the user reviews each deletion in the diff.
 
+## The first run
+
+**Requirement.** On the first run in a repository, the skill shows a disclaimer and stops. It changes nothing until the user agrees. The [documentation](documentation.md) contains the same disclaimer.
+
+**Proposal.** A run is the first one when the repository has no `.skills-audit/`. The disclaimer says three things:
+
+- The skill deletes text from the instructions, the skills, and the documents, on a new branch.
+- The skill adds the directory `.skills-audit/` to the repository, under git.
+- The ablation starts sessions that cost money, after a [second yes](sessions.md#the-user-says-yes-first).
+
 ## 1. Inventory
 
 **Requirement.** The skill lists every document, rule, and skill file with its size in bytes: `AGENTS.md`, skills, Cursor rules, and Markdown documents about architecture or specifications.
 
 **Proposal.** The list also includes `CLAUDE.md` and `.claude/rules/`. It leaves out the files that git ignores, `README.md` and other pages for users, and working design directories such as `df-docs/`.
+
+**Requirement.** For the skills that the repository ships, such as the ones in `plugins/` here, the audit does only steps 1 and 2. The evals of `/ddt:implement-skills-eval` say if a shipped skill still works after that.
+
+**Why.** An agent that works on the repository does not use the shipped skills, so an ablation finds them unopened and useless.
 
 **Requirement.** The skill classifies each claim, not each file:
 
@@ -36,9 +50,13 @@
 
 **Requirement.** The root instructions keep only what automated checks cannot catch.
 
+**Requirement.** A rule about security, data loss, or money becomes a check where possible. Otherwise the skill makes it shorter and keeps it, whatever the result of the ablation.
+
+**Why.** One or two tasks rarely meet the rare case that such a rule prevents, for example "ask before you go over the budget".
+
 ## 3. Ablation
 
-**Requirement.** Before the skill keeps any remaining instruction or skill, it runs a [blinded ablation](ablation.md).
+**Requirement.** Before the skill keeps any remaining instruction or skill, it runs a [blinded ablation](ablation.md). The shipped skills and the rules about security, data loss, or money are the only exceptions.
 
 **Proposal.** If no text is left after step 2, the skill goes directly to the report.
 
@@ -49,8 +67,9 @@
 - the scorecard
 - the documents and skills that no session opened
 - where extra text helped, and where it hurt
+- the rules about security, data loss, or money that stayed as text, so that the user decides about them
 
-**Requirement.** The skill deletes everything that fails the prune rule. It turns each failure that repeats into a test or a lint, not into new text.
+**Requirement.** The skill deletes everything that fails the [prune rule](ablation.md#the-prune-rule). It turns each failure that repeats into a test or a lint, not into new text.
 
 **Requirement.** The report is the last message in the chat. It also gives the bytes before and after, the cost, and the branch.
 
@@ -60,17 +79,17 @@
 
 ## The record
 
-**Requirement.** The skill keeps its record in `.skills-audit/`, at the root of the repository and under git:
+**Requirement.** The skill keeps its record in `.skills-audit/`, at the root of the repository and under git. The record is as small as possible: it holds only what the next audit reads.
 
-Ok, two things:
-- There should be a disclaimer on first run and to in the documentation and the skill should not proceed.
-- The record should be as minimal as it's possible
+**Proposal.** These are the files:
 
 | File | Content |
 |---|---|
 | `tasks/<name>/` | The task, its rubric, and its probe tests |
 | `rule.json` | The prune rule, the models, and the effort |
-| `record.json` | For each audited file: its hash, its size, and the result. For each ablation: the scores, the cost, and the date |
+| `record.json` | The hash of each audited file. For the last ablation: the hash of the tasks and the rule, the median of each condition, and the average cost of a session |
+
+**Why.** Git already has the sizes, the dates, and the deleted text.
 
 **Requirement.** The next audit reads the record first:
 
@@ -81,9 +100,9 @@ Ok, two things:
 
 **Why.** Sessions on the same text cost money and give no new information.
 
-**Proposal.** The saved sessions and the diffs go in `build/skills-audit/`, which git ignores.
+**Requirement.** The saved sessions and the diffs go in `ddt-skills-audit/`, at the root of the checkout. The skill creates it with a `.gitignore` that contains only the line `*`.
 
-No, let's use the pattern of `ddt-skills-audit/` with a .gitignore '*'. Since this is the third use in this repo record this in docs/architecture as well. The reason is: we need to stay out of the way of the user's.
+**Why.** The files of the skill stay out of the way of the user, and the `.gitignore` of the project does not change.
 
 ## Files of the skill
 
@@ -91,7 +110,7 @@ No, let's use the pattern of `ddt-skills-audit/` with a .gitignore '*'. Since th
 
 | File | Content |
 |---|---|
-| `SKILL.md` | The four steps, the record, and when to stop and ask |
+| `SKILL.md` | The disclaimer, the four steps, the record, and when to stop and ask |
 | `classify.md` | The three classes, with examples and the kinds of check |
 | `ablation.md` | How to write the tasks and the rubric, the conditions, and how to read the scorecard |
 | `scripts/ablation.py` | The ablation, in Python with only the standard library |
