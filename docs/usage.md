@@ -133,7 +133,7 @@ The documents use the language of your request.
 
 ### The worktree
 
-A worktree is a second checkout of your repository, with its own branch. The design and its implementation stay there, and your main checkout does not change.
+A worktree is a second checkout of your repository, with its own branch. The design and its pull request stay on that branch, and your main checkout does not change. The agent that implements the design can work in another local worktree.
 
 For each new design, the agent suggests one and waits for your answer:
 
@@ -281,6 +281,8 @@ Implement the design in `df-docs/`.
 A new chat saves context tokens, and the topics you handed off do not distract the agent.
 
 If you ask for the implementation in the chat of the design, the agent suggests a new chat and waits. To stay, say `implement it here`.
+
+The agent can create another worktree, with a local branch, for the implementation. It merges the code back into the branch of the design. The pull request starts from the branch of the design, after `df-docs/` is removed.
 
 Before you open the pull request, remove `df-docs/`. It is better not to keep old design documents: they describe what you wanted before the code existed.
 
