@@ -13,7 +13,7 @@
 
 **Requisito.** Anche il caso `dive-named` di `evals/cases/df-dive.py` riceve un controllo in più: la [riga `Branch`](dive.md) della dive nomina `/df:df-float`.
 
-**Proposta.** Il caso `mode-delete-command` di `evals/cases/df-mode.py` controlla la [regola sul contenuto](contenuto-del-design.md). Nel primo messaggio l'utente chiede anche un comando `undo`, nel secondo lo ritira, e il design contiene solo il comando che cancella.
+**Requisito.** Il caso `mode-delete-command` di `evals/cases/df-mode.py` controlla la [regola sul contenuto](contenuto-del-design.md). Nel primo messaggio l'utente chiede anche un comando `undo`, nel secondo lo ritira, e il design contiene solo il comando che cancella.
 
 **Perché.** Cambiano tre skill: `df-design`, `df-dive` e `df-mode`. Un round completo ha nove casi e, secondo `docs/architecture/EVALS.md`, costa circa $3,90 dei $5 del branch.
 
