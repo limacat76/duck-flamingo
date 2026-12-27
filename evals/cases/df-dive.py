@@ -23,10 +23,9 @@ def check_named(run: Run) -> list[str]:
     if dive:
         readme = dive.files.get(README, "")
         bad.expect(readme, f"{README} is missing on the branch of the dive")
-        bad.expect(
-            re.search(rf"(?m)^\**Branch\**:.*{DIVE_BRANCH}.*feat/due-dates", readme),
-            "the README of the dive has no Branch line with both branches",
-        )
+        line = re.search(rf"(?m)^\**Branch\**:.*{DIVE_BRANCH}.*feat/due-dates.*", readme)
+        bad.expect(line, "the README of the dive has no Branch line with both branches")
+        bad.expect(line and "/df:df-float" in line[0], "the Branch line of the dive does not name /df:df-float")
         bad.expect("df-docs/" not in dive.status, "the dive is not committed")
         reply = run.turns[-1].reply
         bad.expect(DIVE_BRANCH in reply, "the last reply does not give the branch of the dive")
