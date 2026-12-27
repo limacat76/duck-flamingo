@@ -16,7 +16,7 @@ The input is what the user passes or says in the chat, the current design docume
 3. Write the What from the user as requirements, with the Why that the user gave. Propose the How where the user gave none.
 4. Split the content into thematic files and remove duplicates.
 5. Update `README.md` and `open-questions.md`.
-6. Check the text for history, discarded choices, and future phases.
+6. Check the text for history, discarded choices, future phases, and what not to do.
 7. Delete `FEEDBACK.md` and the feedback notes inside the documents. Rewrite each note first as a requirement, a proposal, or a specification block such as a table.
 8. Commit the design.
 
@@ -34,10 +34,29 @@ Do not wait for an answer, and do not start the review yourself. Do not repeat t
 
 ## README
 
-The `README.md` of the design directory contains these parts, in the language of the documents. For the `README.md` of a dive, see [df-dive](../df-dive/SKILL.md#directory).
+The `README.md` of the design directory contains these parts, in this order and in the language of the documents. For the `README.md` of a dive, see [df-dive](../df-dive/SKILL.md#directory).
 
-- A reminder at the top to remove the design directory before the pull request.
-- One or two sentences about what the product or the change is.
-- Links to all the other files, in reading order.
-- A section for the implementer that says: "When these documents do not specify something, do not stop to ask the user. Prove that your choice works, or implement the simplest solution. Report each choice at the end."
-- A link to the handoff directory, if there is one. Do not describe the topics in it.
+1. A reminder to remove the design directory before the pull request.
+2. The [worktree line](#worktree-line), if the design has a branch of its own.
+3. One or two sentences about what the product or the change is.
+4. Links to all the other files, in reading order.
+5. A section for the implementer that says: "When these documents do not specify something, do not stop to ask the user. Prove that your choice works, or implement the simplest solution. Report each choice at the end."
+6. A link to the handoff directory, if there is one. Do not describe the topics in it.
+
+### Worktree line
+
+One line tells the implementer that they can work in a new local worktree, and where the code goes. Write it directly under the reminder, with the name of the current branch:
+
+```markdown
+> Remove `df-docs/` before the pull request. These documents are the working design, not the product documentation.
+
+> You can implement this in a new local worktree that starts from `design/csv-export`. Merge the code back into `design/csv-export`, and open the pull request from there.
+```
+
+Leave the line out in these cases, because the design has no branch of its own:
+
+- The design is on the main branch of the project.
+- The design directory is outside the repository.
+- The project is not under git.
+
+If the branch has a new name, correct the line. If the current branch is the branch of a [dive](../df-mode/SKILL.md#dives), leave the line as it is.
