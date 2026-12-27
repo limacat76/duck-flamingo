@@ -2,7 +2,7 @@
 
 ## Eval
 
-**Proposta.** Due casi di `evals/cases/df-design.py` ricevono un controllo in più, senza casi nuovi:
+**Requisito.** Due casi di `evals/cases/df-design.py` ricevono un controllo in più, senza casi nuovi:
 
 | Caso | Situazione | Che cosa controlla |
 |---|---|---|
@@ -15,7 +15,7 @@ Questi controlli guardano il testo del `README.md`, non un'implementazione che l
 
 ## Documentazione
 
-**Proposta.** `docs/usage.md` cambia in due sezioni:
+**Requisito.** `docs/usage.md` cambia in due sezioni:
 
 | Sezione | Che cosa dice |
 |---|---|
@@ -26,4 +26,4 @@ Questi controlli guardano il testo del `README.md`, non un'implementazione che l
 
 ## Versione
 
-**Proposta.** La versione del plugin diventa 0.4.4 in `.claude-plugin/plugin.json` e `.grok-plugin/plugin.json`.
+**Requisito.** La versione del plugin diventa 0.4.4 in `.claude-plugin/plugin.json` e `.grok-plugin/plugin.json`.
