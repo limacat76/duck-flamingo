@@ -6,7 +6,7 @@
 
 ## 1. Check
 
-**Proposal.** The skill finds the skills and the evals of the repository, and then does one of these things:
+**Requirement.** The skill finds the skills and the evals of the repository, and then does one of these things:
 
 | What it finds | What it does |
 |---|---|
@@ -16,21 +16,21 @@
 | This process, but some skills have no cases | Names these skills, and continues with step 2 only for them |
 | Evals of another kind, such as the cases of `claude plugin eval` | Says what they cover, and changes nothing |
 
-**Proposal.** The skill supports these layouts: one `SKILL.md` at the root, `skills/` in a plugin, several plugins in one marketplace, and `.claude/skills/`.
+**Requirement.** The skill supports these layouts: one `SKILL.md` at the root, `skills/` in a plugin, several plugins in one marketplace, and `.claude/skills/`.
 
 ## 2. Propose the cases
 
 **Requirement.** Each skill starts with three cases. The first is the normal use. In the other two, the skill has to hold back, ask, or handle an exception.
 
-**Proposal.** The skill reads each skill in the repository and takes the cases from its rules. If the user names saved sessions, the skill takes the situations from there and writes them again without private text.
+**Requirement.** The skill reads each skill in the repository and takes the cases from its rules. If the user names saved sessions, the skill takes the situations from there and writes them again without private text.
 
-**Proposal.** The skill shows one table with the skill, the case, and what the checks look at. Under it, the skill gives the cost of one run for each case, at about $0.15 a run. Then it waits for the answer of the user, and writes no file before it.
+**Requirement.** The skill shows one table with the skill, the case, and what the checks look at. Under it, the skill gives the cost of one run for each case, at about $0.15 a run. Then it waits for the answer of the user, and writes no file before it.
 
 **Why.** The cases say what each skill is expected to do, and the owner of the skills knows that best. One answer covers the cases and the cost.
 
 ## 3. Implement
 
-**Proposal.** The skill works on a new branch that follows the convention of the project. It copies the template and writes the parts that depend on the repository:
+**Requirement.** The skill works on a new branch that follows the convention of the project. It copies the template and writes the parts that depend on the repository:
 
 | File in the repository | Where it comes from |
 |---|---|
@@ -45,15 +45,17 @@
 
 **Why.** The files that are the same everywhere stay the same, so a correction to the template can be copied without a merge.
 
-**Proposal.** When a skill is not in a plugin, the runner puts its frozen copy in a temporary plugin with a minimal manifest.
+**Requirement.** When a skill is not in a plugin, the runner puts its frozen copy in a temporary plugin with a minimal manifest.
 
 ## 4. Show that the cases work
 
 **Requirement.** Each case runs once on the current skills. A failure that comes from a skill is reported and not fixed.
 
-**Proposal.** The skill ends with the result of each case, the failed checks, the cost, the branch, and the command to use after the next change to a skill.
+**Requirement.** The skill ends with the result of each case, the failed checks, the cost, the branch, and the command to use after the next change to a skill.
 
 **Proposal.** In Grok Build, the skill does steps 1 to 3, runs the unit tests, and says that no evals ran.
+
+Why?
 
 ## What the template contains
 
@@ -72,7 +74,7 @@
 
 **Requirement.** The skill uses progressive disclosure: the agent loads each part when it needs it.
 
-**Proposal.** These are the files:
+**Requirement.** These are the files:
 
 | File | Content | When the agent reads it |
 |---|---|---|
