@@ -4,7 +4,7 @@
 
 **Perché.** Chi implementa può prendere come idea da realizzare una cosa che il design nomina solo per escluderla.
 
-**Proposta.** La regola entra in tre punti:
+**Requisito.** La regola entra in tre punti:
 
 | File | Testo |
 |---|---|
