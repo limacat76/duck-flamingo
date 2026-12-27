@@ -23,9 +23,7 @@ plugins/
 
 **Requirement.** The skill files of `df` have the same content as on `main`. Only their directory is different.
 
-**Proposal.** The description of `ddt` is "David's design tools: skills that measure and prune the text that agents read." 
-
-Can you make it simpler and more impactful? Something along the line "The house of the skills to refactor and mantain your repo."
+**Proposal.** The description of `ddt` is "David's design tools: the home of the skills that refactor and maintain your repo."
 
 **Requirement.** The description of the marketplace names both plugins.
 
@@ -35,9 +33,7 @@ Can you make it simpler and more impactful? Something along the line "The house 
 
 **Why.** With this file, `grok plugin install limacat76/duck-flamingo --trust` installs `df`, and `grok plugin update df` keeps the skills of an existing installation. Without it, the installation finds no plugin, and the update leaves an installation without skills.
 
-**Requirement.** Grok Build installs `ddt` with `grok plugin install limacat76/duck-flamingo#plugins/ddt --trust`. It reads `plugins/ddt/.claude-plugin/plugin.json`.
-
-Add this command in the documentation.
+**Requirement.** Grok Build installs `ddt` with `grok plugin install limacat76/duck-flamingo#plugins/ddt --trust`. It reads `plugins/ddt/.claude-plugin/plugin.json`. The [documentation](documentation.md) gives this command.
 
 ## Checks
 

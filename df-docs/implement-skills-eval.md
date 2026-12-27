@@ -24,7 +24,7 @@
 
 **Requirement.** The skill reads each skill in the repository and takes the cases from its rules. If the user names saved sessions, the skill takes the situations from there and writes them again without private text.
 
-**Requirement.** The skill shows one table with the skill, the case, and what the checks look at. Under it, the skill gives the cost of one run for each case, at about $0.15 a run. Then it waits for the answer of the user, and writes no file before it.
+**Requirement.** The skill shows one table with the skill, the case, and what the checks look at. Under it, the skill gives the [baseline model](sessions.md#the-baseline-model) and the [estimated cost](sessions.md#the-user-says-yes-first) of one run for each case. On `sonnet`, a run costs about $0.15. Then it waits for the answer of the user, and writes no file before it.
 
 **Why.** The cases say what each skill is expected to do, and the owner of the skills knows that best. One answer covers the cases and the cost.
 
@@ -35,9 +35,9 @@
 | File in the repository | Where it comes from |
 |---|---|
 | `evals/run.py`, `evals/case.py`, `evals/harnesses.py` | The template, without changes |
-| `evals/config.py` | Written for the repository: where the skills are, the budget, and the directories in the home of the user that the sessions must leave unchanged |
+| `evals/config.py` | Written for the repository: where the skills and their cases are, the baseline model and its effort for each harness, the budget, and the directories in the home of the user that the sessions must leave unchanged |
 | `evals/project.py` | Written for the repository: a small starting project that suits its skills, and the helpers for its checks |
-| `evals/cases/<skill>.py` | Written for the repository |
+| `evals/cases/<skill>.py`, or `evals/<plugin>/<skill>.py` when there are several plugins | Written for the repository |
 | `tests/test_evals.py` | The template, in the test directory of the project |
 | `docs/EVALS.md` | The template, with the commands and the paths of the project. It goes where the project keeps its documents for developers |
 | `AGENTS.md` or `CLAUDE.md` | One section, "After you change a skill", which points to `EVALS.md` |
@@ -53,9 +53,7 @@
 
 **Requirement.** The skill ends with the result of each case, the failed checks, the cost, the branch, and the command to use after the next change to a skill.
 
-**Proposal.** In Grok Build, the skill does steps 1 to 3, runs the unit tests, and says that no evals ran.
-
-Why?
+**Proposal.** The runner of the template starts sessions in Claude Code and in Grok Build, as [Harnesses](sessions.md#harnesses) says, so all four steps work in both. In Grok Build, the frozen plugin goes in the `plugins/` directory of the temporary `GROK_HOME`.
 
 ## What the template contains
 
@@ -68,7 +66,7 @@ Why?
 - the pilot, the full round of three runs, and the threshold of two runs out of three
 - the budget of $5 for each branch, at most two full rounds for each skill, and the cases where the agent stops and asks
 - evals only for the skills that changed, and only unit tests for an edit that changes no instruction
-- the table of the harnesses, with `sonnet` and `medium` effort for Claude Code
+- the table of the harnesses, with `sonnet` and `medium` effort for Claude Code when the repository has no other baseline
 
 ## Files of the skill
 

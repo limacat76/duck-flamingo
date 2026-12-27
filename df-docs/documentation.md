@@ -9,14 +9,22 @@
 | Claude Code | `/plugin install ddt@duck-flamingo` |
 | Grok Build | `grok plugin install limacat76/duck-flamingo#plugins/ddt --trust` |
 
-**Proposal.** The README says that the two plugins work without each other, and that `/ddt:skills-audit` and `/ddt:implement-skills-eval` start paid sessions only after the user agrees.
+**Requirement.** The README says that the two plugins work without each other.
 
-Detail this requirement better: the $5 USD requirement was about keeping a limit on paid plans (such as claude code pro) to avoid eating up endless evals. The pattern should be: skills do research, skills do calculation, skills give an estimate, users says yes.
+**Requirement.** The README explains how `/ddt:skills-audit` and `/ddt:implement-skills-eval` use [sessions that cost money](sessions.md#the-user-says-yes-first): the skill does the research and the calculation, gives an estimate, and starts only after the user says yes. It also says that the budget of $5 for each branch keeps the evals from using up a paid plan, such as Claude Pro.
+
+**Requirement.** The part about `/ddt:skills-audit` in `README.md` and in `docs/usage.md` contains the [disclaimer of the first run](skills-audit.md#the-first-run).
 
 **Requirement.** `docs/usage.md` shows each `ddt` command with an example, as it does for `df`.
 
-**Proposal.** `docs/architecture/EVALS.md` uses the new paths, says that a round belongs to one plugin, and says which files are identical to the template. `docs/architecture/FOUNDATION.md` says in its first paragraph that it is about `df`.
+**Proposal.** `docs/architecture/EVALS.md` uses the new paths, says that a round belongs to one plugin, says which files are identical to the template, and explains how the evals run in Grok Build.
 
-Maybe `docs/architecture/df/FOUNDATION.md` is a better place since it's only for df?
+**Requirement.** `FOUNDATION.md` moves to `docs/architecture/df/FOUNDATION.md`, because it is only about `df`.
 
-**Requirement.** `AGENTS.md` says in one line which plugin is in which directory. Its rules apply to both plugins unless where specified.
+**Requirement.** A document in `docs/architecture/` records the pattern of the working directories, which `df-braindump/`, `df-expand/`, and [`ddt-skills-audit/`](skills-audit.md#the-record) share: a directory at the root of the checkout, with the name of the command, and with a `.gitignore` that contains only the line `*`. The document gives the reason: the files of a skill stay out of the way of the user.
+
+**Proposal.** The document is `docs/architecture/WORKING-DIRECTORIES.md`, and `AGENTS.md` links to it.
+
+**Requirement.** `AGENTS.md` says in one line which plugin is in which directory. Its rules apply to both plugins, unless a rule names one.
+
+**Proposal.** The rule to read `FOUNDATION.md` first names `df`.
