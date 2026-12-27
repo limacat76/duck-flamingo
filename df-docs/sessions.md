@@ -46,8 +46,6 @@ Both skills of `ddt` start agent sessions: `/ddt:skills-audit` for its [ablation
 
 **Requirement.** In Grok Build, the script also adds up the cost after each session, and starts no more sessions when the total reaches the maximum cost. If a session reports no cost, the script counts the estimated one.
 
-**Why.** Grok Build has no limit in dollars.
-
-Has no limit in dollars or has no command to set a spending limit?
+**Why.** Grok Build reports the cost of a session in dollars, but it has no option that stops a session at an amount. The usage limit of the plan still applies.
 
 **Requirement.** In any other harness, the skills do the steps that need no sessions, and say that no sessions ran.
