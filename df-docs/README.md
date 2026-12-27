@@ -4,7 +4,7 @@
 
 > You can implement this in a new local worktree that starts from `design/ddt-plugin`. Merge the code back into `design/ddt-plugin`, and open the pull request from there.
 
-This repository holds two plugins: `df` (Duck Flamingo) 0.5.0 and `ddt` (David's design tools) 0.1.0. `ddt` starts with two skills: `/ddt:skills-audit` and `/ddt:implement-skills-eval`.
+The requirement is to make this repository hold two plugins: `df` (Duck Flamingo) 0.5.0 and `ddt` (David's design tools) 0.1.0. `ddt` starts with two skills: `/ddt:skills-audit` and `/ddt:implement-skills-eval`.
 
 Read in this order:
 
