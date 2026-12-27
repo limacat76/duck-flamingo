@@ -18,6 +18,8 @@ La sezione "README" di `skills/df-design/SKILL.md` dice che cosa contiene il `RE
 
 **Perché.** Il branch locale è solo uno strumento di lavoro. Se il branch del design è rimasto fermo, i commit arrivano così come sono.
 
+Inoltre per richieste di progetto il branch di design potrebbe essere quello con cui consegnare il codice.
+
 **Requisito.** L'agente non cancella il worktree e il branch locale. Nel riepilogo finale dà il percorso e i comandi per rimuoverli.
 
 **Perché.** Fino al merge della pull request possono servire per le correzioni.
@@ -38,7 +40,10 @@ La sezione "README" di `skills/df-design/SKILL.md` dice che cosa contiene il `RE
 
 ## Le dive
 
-**Requisito.** Quando l'agente implementa una dive, porta il codice sul branch che è nella riga `Branch` della dive, e non apre la pull request.
+**Proposta.** Quando l'agente implementa una dive, porta il codice sul branch che è nella riga `Branch` della dive, e non apre la pull request.
+
+Rispiegamela.
+Magari fai una tabella.
 
 **Perché.** La sezione per chi implementa sta solo nel `README.md` principale. Senza questa regola il codice andrebbe direttamente sul branch del design principale, saltando `/df:df-float`.
 
@@ -73,3 +78,29 @@ Do not delete the local worktree and its branch. In the final report, give the p
 
 If you implement a dive, the branch in the `Branch` line of its `README.md` takes the place of the design branch. Merge the code there, run the tests, and stop: keep the design directory, do not push, and do not open the pull request.
 ```
+
+Tutto questo va nel readme?
+Non è un po' troppo? Io pensavo a una riga. 
+
+Ti spiego: poteto-mode capisce benissimo "> Rimuovi `df-docs/` prima di aprire la pull request. Questi documenti sono il design di lavoro, non la documentazione del prodotto."
+Inoltre chi implementa può non capire una "dive", ma le skill di df: sì, quindi il comportamento "you can" nel file README diventa nella skill di df: si scrive così.
+
+Tanto per dire:
+Sto lavorando alla discesa dei cavoli in salita, ma mi accorgo che ancora non ho trovato come modificare la gravità o il tempo, quindi faccio "/df-dive dobbiamo cambiare la fisica del mondo ma non ho capito se cambiare la freccia del tempo oppure cambiare la gravità e allora ci servono due prototipi per contrastare i risultati". Sarà df-dive che scriverà le sue regole aggiuntive per il merge back o sostituirà le regole di df-design.
+
+Poi:
+"When these documents do not specify something, do not stop to ask the user. Prove that your choice works, or implement the simplest solution. Report each choice at the end."
+
+Rischiamo di imporre agli utenti il nostro ciclo di lavoro.
+
+"You can create a new worktree with its own local branch, and it is a good idea whenever the current checkout would block you. Start it from the last commit of the design branch, and do not push the local branch. At the end, merge the code into the design branch, run the tests there, remove the design directory, push the design branch, and open the pull request from it."
+Un po' lungo.
+
+"Do not delete the local worktree and its branch. In the final report, give the path and the commands to remove them: `git worktree remove <path>` and `git branch -d <branch>`."
+
+Non capisco la necessità, se il codice parte da questo worktree e branch.
+Prova con sonnet che non lo faccia.
+
+"If you implement a dive, the branch in the `Branch` line of its `README.md` takes the place of the design branch. Merge the code there, run the tests, and stop: keep the design directory, do not push, and do not open the pull request."
+
+Questo dovrebbe essere in df-dive.
