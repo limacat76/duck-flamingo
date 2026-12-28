@@ -51,6 +51,9 @@ class Answer:
 
 
 TOOLS = "Bash,Read,Write,Edit,Glob,Grep,Skill,EnterWorktree,ExitWorktree,WebSearch,WebFetch"
+# Grok Build has no option for "no tools", so a session without them loses the ones that read files.
+GROK_WITHOUT_TOOLS = ["--disallowed-tools", "read_file,run_terminal_command,grep,list_dir"]
+GROK_WITHOUT_TOOLS += ["--deny", "Read(*)", "--deny", "Bash(*)"]
 KEPT_VARIABLES = {"CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR"}
 HARNESS_VARIABLES = ("CLAUDE", "GROK_", "ANTHROPIC_MODEL", "GIT_", "XDG_")
 LIMIT_REPLY = re.compile(r"\s*(You['’]ve hit your .{0,40}limit|API Error)")
@@ -156,7 +159,7 @@ class GrokBuild:
     def send(self, message: str) -> Answer:
         command = ["grok", "-p", message, "--model", self.model.name, "--effort", self.model.effort]
         command += ["--output-format", "streaming-json", "--max-turns", str(self.limits.turns)]
-        command += ["--always-approve"] if self.tools else []
+        command += ["--always-approve"] if self.tools else GROK_WITHOUT_TOOLS
         command += ["--resume" if self.started else "--session-id", self.session_id]
         self.started = True
         events, errors, timed_out = _run(command, self.cwd, self.env, self.limits.seconds)

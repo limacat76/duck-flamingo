@@ -10,7 +10,7 @@ MODELS = {
     "claude-code": Model("sonnet", "medium"),
     "grok-build": Model("grok-4.7[fast=false,context=256k]", "medium"),
 }
-LIMITS = Limits(usd=1.0, turns=60)  # one session
+LIMITS = Limits(usd=2.0, turns=60)  # one session
 BUDGET = 5.0  # one branch, in USD
 RUN_COST = 0.15  # used when there is no saved run on the same model
 HOME_DIRECTORIES = (".duck-flamingo",)  # in the home of the user: sessions must leave them unchanged
