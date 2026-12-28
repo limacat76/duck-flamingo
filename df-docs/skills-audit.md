@@ -120,7 +120,7 @@
 
 **Why.** Sessions on the same text cost money and give no new information.
 
-**Proposal.** If a task did not [count](ablation.md#the-prune-rule) in the last ablation, the next audit replaces it with a harder one and offers the ablation again, also when nothing changed.
+**Requirement.** If a task did not [count](ablation.md#the-prune-rule) in the last ablation, the next audit replaces it with a harder one and offers the ablation again, also when nothing changed.
 
 **Why.** With the same task, the next ablation is inconclusive again.
 
