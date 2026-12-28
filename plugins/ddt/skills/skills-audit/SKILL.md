@@ -25,7 +25,7 @@ Work on a new branch that follows the convention of the project. Make one commit
 
 ## 1. Inventory
 
-Run `ablation.py status`. It lists the Markdown files and the Cursor rules, with their size in bytes. Add the other files that agents read, and leave out these:
+Run `ablation.py status`. It lists the Markdown files, the `.mdc` rules, and the files of the last audit, with their size in bytes. Add the other files that agents read, such as `.cursorrules`, and leave out these:
 
 - the pages for users, such as `README.md`
 - working design directories, such as `df-docs/`
@@ -109,7 +109,7 @@ Write `record.json` only with the script. Name every file of the inventory that 
 
 The next audit starts with `ablation.py status`:
 
-- If nothing changed, say so and stop. Change no file, create no branch, and show no disclaimer.
+- If no file changed, and the tasks and the rule are the same, say so and stop. Change no file, create no branch, and show no disclaimer.
 - If files changed or are new, classify only those.
 - Use the same tasks and the same rule, so that the scores can be compared. Run the ablation only if the remaining text, the tasks, the rule, or the model changed.
 - If the user said no to the last ablation, offer it again, also when nothing changed.

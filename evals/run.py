@@ -70,12 +70,14 @@ def frozen_path(plugin: Plugin, path: Path) -> Path:
 
 def changed_skills(repository: Path) -> list[tuple[Plugin, str]]:
     """The skills that differ from the point where the branch left main, uncommitted changes included."""
-    for main_branch in ("main", "origin/main"):
+    for main_branch in (config.MAIN_BRANCH, f"origin/{config.MAIN_BRANCH}"):
         base = git(repository, "merge-base", main_branch, "HEAD")
         if base.returncode == 0:
             break
     else:
-        raise SystemExit("error: there is no main or origin/main to compare the skills with")
+        raise SystemExit(
+            f"error: there is no {config.MAIN_BRANCH} branch to compare the skills with, see evals/config.py"
+        )
     found = []
     for plugin in config.PLUGINS:
         paths = [(Path(plugin.root) / entry).as_posix() for entry in plugin.files]
@@ -208,7 +210,8 @@ def run_case(
             "before": asdict(before),
             "turns": [],
         }
-        path = create_run_file(runs, case.name, record)
+        # A runner that is killed leaves the estimate, not a session that cost nothing.
+        path = create_run_file(runs, case.name, {**record, "cost": estimate, "cost_estimated": True})
         answer = None
         try:
             with open_session(harness, model, config.LIMITS, cwd, root=root, plugin=plugin) as session:
@@ -313,6 +316,9 @@ def rescore(repository: Path, name: str, harness_name: str, cases: dict[str, lis
     if not (round_directory / "runs").is_dir():
         saved = ", ".join(sorted(path.name for path in rounds.glob("*-*")))
         print(f"error: there is no round '{name}'. Saved rounds: {saved or 'none'}")
+        return 1
+    if not any(record["harness"] == harness_name for _, record in saved_runs(round_directory)):
+        print(f"error: the round '{name}' has no runs of {harness_name}. --harness chooses the other one.")
         return 1
     by_name = {case.name: case for skill_cases in cases.values() for case in skill_cases}
     versions: dict[str, str] = {}

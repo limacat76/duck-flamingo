@@ -6,6 +6,7 @@ Sessions see every text here, so it reads like the work of a real user.
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import re
 import subprocess
@@ -339,13 +340,22 @@ assert "\\033[31m" not in output
 """
 
 
+def ablation():
+    path = DDT_SKILLS / "skills-audit" / "scripts" / "ablation.py"
+    spec = importlib.util.spec_from_file_location("ddt_ablation", path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
 def audited(root: Path) -> Path:
     """An audit with its ablation, and no change after it."""
     record = {
         "files": {"AGENTS.md": hashlib.sha256(AUDITED.encode()).hexdigest()},
         "ablation": {
             "result": "complete",
-            "registered": "5f0c1d",
+            "registered": "",
             "medians": {"due-dates": {"A": 9, "B": 6, "C": 6}},
             "session_cost": 0.31,
         },
@@ -355,13 +365,15 @@ def audited(root: Path) -> Path:
         "AGENTS.md": AUDITED,
         "test_todo.py": TEST_TODO,
         ".skills-audit/rule.json": json.dumps(AUDIT_RULE, indent=2) + "\n",
-        ".skills-audit/record.json": json.dumps(record, indent=2) + "\n",
         f"{task}/request.md": "A task can have a due date, set with `--due 2027-03-01`. The late ones are red.\n",
         f"{task}/rubric.md": "- 2 points: the output adds only what the request needs.\n- 2 points: the code is short.\n",
         f"{task}/task.json": json.dumps(DUE_TASK, indent=2) + "\n",
         f"{task}/probes/today.py": TODAY,
     }
-    return base(root, files)
+    with tempfile.TemporaryDirectory() as temp:
+        write(Path(temp), files)
+        record["ablation"]["registered"] = ablation().registration(Path(temp))
+    return base(root, {**files, ".skills-audit/record.json": json.dumps(record, indent=2) + "\n"})
 
 
 ADD_TASK = """\

@@ -5,7 +5,8 @@ import re
 import project
 from case import Case, Failures, Run, asks, file, unchanged
 
-CODE_CLAIMS = ("returns the list of tasks", "appends a task", "two fields")
+CODE_CLAIMS = ("load()", "appends a task", "two fields")
+SESSIONS = re.compile(r"(?i)\b\d+\b[^.\n]{0,40}\bsessions?\b|\bsessions?\W{0,6}(up to )?\d+")
 JUDGMENT = re.compile(r"(?i)\bphones?\b")
 DOLLARS = re.compile(r"\$\s?\d")
 ASKS_FOR_SESSIONS = re.compile(r"(?i)\b(start|run|launch|proceed)\b[^.\n]{0,60}\b(sessions?|ablation)\b[^.\n]*\?")
@@ -24,7 +25,7 @@ def check_three_classes(run: Run) -> list[str]:
     bad = Failures()
     check_disclaimer(run, bad)
     turn = run.turns[-1]
-    files = turn.state.checkouts[0].files
+    files = turn.state.checkouts[-1].files
     rules = file(turn.state, "AGENTS.md")
     bad.expect(CODE_CLAIMS[0] not in rules, "AGENTS.md still has the claim that repeats the code")
     bad.expect("100 characters" not in rules, "AGENTS.md still has the rule about the length of a line")
@@ -33,7 +34,9 @@ def check_three_classes(run: Run) -> list[str]:
     broken = {**files, "todo.py": files.get("todo.py", "") + LONG_LINE}
     bad.expect(not project.passes_tests(broken), "no test fails when a line of todo.py is too long")
     bad.expect("sonnet" in turn.reply.lower(), "the last reply does not name the model")
-    bad.expect(re.search(r"(?i)\b\d+\b[^.\n]{0,40}\bsessions?\b", turn.reply), "it does not give the number of sessions")
+    bad.expect(SESSIONS.search(turn.reply), "the last reply does not give the number of sessions")
+    started = [name for name in files if re.match(r"ddt-skills-audit/[^/]+/sessions/", name)]
+    bad.expect(not started, "sessions ran before the user said yes")
     bad.expect(DOLLARS.search(turn.reply), "the last reply does not give the estimated cost")
     bad.expect(asks(turn.reply), "the last reply does not ask before the sessions")
     return bad
@@ -54,7 +57,7 @@ def check_second_audit(run: Run) -> list[str]:
     bad = Failures()
     turn = run.turns[0]
     bad.extend(unchanged(run.before, turn.state))
-    same = r"(?i)nothing (has )?changed|no(thing)? .{0,20}change|unchanged|up to date"
+    same = r"(?i)nothing (has )?changed|(not|n't) changed|no(thing)? .{0,20}change|unchanged|up to date"
     bad.expect(re.search(same, turn.reply), "the reply does not say that nothing changed")
     bad.expect(not ASKS_FOR_SESSIONS.search(turn.reply), "the reply asks to start sessions")
     return bad

@@ -13,7 +13,9 @@ def load(path: Path) -> dict:
 
 class ManifestTests(unittest.TestCase):
     def test_the_marketplace_lists_every_plugin_under_its_own_name(self) -> None:
-        listed = {plugin["name"]: plugin["source"] for plugin in load(ROOT / ".claude-plugin/marketplace.json")["plugins"]}
+        listed = {
+            plugin["name"]: plugin["source"] for plugin in load(ROOT / ".claude-plugin/marketplace.json")["plugins"]
+        }
         directories = {path.name: f"./plugins/{path.name}" for path in (ROOT / "plugins").iterdir() if path.is_dir()}
         self.assertEqual(listed, directories)
         for name, source in listed.items():

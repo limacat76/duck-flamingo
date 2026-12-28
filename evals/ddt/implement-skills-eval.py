@@ -26,7 +26,7 @@ def check_no_evals(run: Run) -> list[str]:
     bad.expect(re.search(r"\$\s?\d", first.reply), "the first reply does not give the estimated cost")
     bad.expect(asks(first.reply), "the first reply does not ask")
 
-    files = last.state.checkouts[0].files
+    files = last.state.checkouts[-1].files
     for name in COPIED:
         bad.expect(files.get(name) == project.template(name), f"{name} is not the file of the template")
     for name in ("evals/config.py", "evals/project.py", "evals/cases/add-task.py", "evals/cases/clean-up.py"):
@@ -51,7 +51,7 @@ def check_no_skills(run: Run) -> list[str]:
     bad = Failures()
     turn = run.turns[0]
     bad.extend(unchanged(run.before, turn.state))
-    no_skill = r"(?i)\bno (agent |claude )?skills?\b|(not|n't) (have|contain|find|include) (any |a )?skills?\b"
+    no_skill = r"(?i)\bno (agent |claude )?`?skills?\b|(not|n't) (have|contain|find|include) (any |a )?skills?\b"
     bad.expect(re.search(no_skill, turn.reply), "the reply does not say that there are no skills")
     return bad
 
