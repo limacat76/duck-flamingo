@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-SKILLS = Path(__file__).resolve().parents[1] / "skills"
+SKILLS = Path(__file__).resolve().parents[2] / "plugins" / "df" / "skills"
 
 # The first skill of each section is the one that the others are compared with.
 SHARED_SECTIONS = {
