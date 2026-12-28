@@ -56,6 +56,10 @@
 
 **Why.** One or two tasks rarely meet the rare case that such a rule prevents, for example "ask before you go over the budget".
 
+**Proposal.** When a check covers only a part of such a rule, the text keeps the whole rule, and the check is an addition. The skill can use fewer words, but the rule covers the same cases.
+
+**Why.** If the text keeps only the part that the check does not cover, the cases that the check misses have no rule. For example, a test of one command does not stop another command from printing a token.
+
 **Requirement.** In a shipped skill, the audit deletes a claim only if something in the same plugin replaces it, such as a script that the skill runs or another text that the skill reads.
 
 **Why.** A shipped skill runs in other repositories, where the checks of this repository do not exist.
