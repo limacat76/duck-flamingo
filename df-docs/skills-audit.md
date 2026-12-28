@@ -56,7 +56,7 @@
 
 **Why.** One or two tasks rarely meet the rare case that such a rule prevents, for example "ask before you go over the budget".
 
-**Proposal.** When a check covers only a part of such a rule, the text keeps the whole rule, and the check is an addition. The skill can use fewer words, but the rule covers the same cases.
+**Requirement.** When a check covers only a part of such a rule, the text keeps the whole rule, and the check is an addition. The skill can use fewer words, but the rule covers the same cases.
 
 **Why.** If the text keeps only the part that the check does not cover, the cases that the check misses have no rule. For example, a test of one command does not stop another command from printing a token.
 
@@ -79,7 +79,7 @@
 - the scorecard
 - the documents and skills that no session opened
 - where extra text helped, and where it hurt
-- the rules about security, data loss, or money that stayed as text, so that the user decides about them
+- the rules about security, data loss, or money that stayed as text, with their [duplicates](#duplicates-of-the-protected-rules)
 
 **Requirement.** The skill deletes everything that fails the [prune rule](ablation.md#the-prune-rule). It turns each failure that repeats into a test or a lint, not into new text.
 
@@ -88,6 +88,14 @@
 **Requirement.** A file that no session opened, inside a set that passes the prune rule, stays. The report names it, and the user decides.
 
 **Why.** One or two tasks do not touch every topic, so a file that was not opened can still serve other work.
+
+### Duplicates of the protected rules
+
+**Requirement.** The report names each rule about security, data loss, or money that is in more than one place: as text and as a check, or in two texts. For each one, it gives the file and the line of every copy, and says which cases only the text covers.
+
+**Requirement.** [Step 2](#2-enforce-and-prune) deletes the text only when a check covers the whole rule. The skill keeps all the other copies. The implementer who works on the branch reads the list and decides which copy to remove.
+
+**Why.** Two copies of a rule can start to say different things.
 
 ## The record
 
@@ -111,6 +119,10 @@
 - If nothing changed, it says so and stops, unless the user [said no](#3-ablation) to the last ablation.
 
 **Why.** Sessions on the same text cost money and give no new information.
+
+**Proposal.** If a task did not [count](ablation.md#the-prune-rule) in the last ablation, the next audit replaces it with a harder one and offers the ablation again, also when nothing changed.
+
+**Why.** With the same task, the next ablation is inconclusive again.
 
 **Requirement.** The saved sessions and the diffs go in `ddt-skills-audit/`, at the root of the checkout. The skill creates it with a `.gitignore` that contains only the line `*`.
 

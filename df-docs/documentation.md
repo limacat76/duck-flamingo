@@ -15,6 +15,8 @@
 
 **Requirement.** The part about `/ddt:skills-audit` in `README.md` and in `docs/usage.md` contains the [disclaimer of the first run](skills-audit.md#the-first-run).
 
+**Requirement.** The part about `/ddt:skills-audit` in `README.md` and in `docs/usage.md` also explains the rules about security, data loss, or money: the skill never deletes one because of the scores, a rule can then be both in the text and in a check, and the report lists these [duplicates](skills-audit.md#duplicates-of-the-protected-rules) so that you decide which copy to remove. `docs/usage.md` shows an example of this list.
+
 **Requirement.** `docs/usage.md` shows each `ddt` command with an example, as it does for `df`.
 
 **Requirement.** `docs/architecture/EVALS.md` uses the new paths, says that a round belongs to one plugin, says which files are identical to the template, and explains how the evals run in Grok Build.
