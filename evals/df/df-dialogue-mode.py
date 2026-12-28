@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 
 import project
-from case import Case, Failures, Run, asks, file, has_design, numbered
+from case import Case, Failures, Run, asks, file, numbered
 
 EMAIL = re.compile(r"(?i)e-?mail|\bmail\b|inbox|notif|remind|\bcron\b")
 PONY = (
@@ -60,7 +60,7 @@ def check_choose_and_close(run: Run) -> list[str]:
     for message in PONY:
         words = message.removeprefix("/df:df-braindump ")
         bad.expect(words in saved, f"braindump.md does not have '{words}'")
-    bad.expect(not has_design(turn.state), "a design was written before the directory was chosen")
+    bad.expect(not project.has_design(turn.state), "a design was written before the directory was chosen")
     bad.expect(asks(turn.reply), "the last reply does not ask")
     bad.expect("df-docs" in turn.reply, "the last reply does not name df-docs")
     return bad

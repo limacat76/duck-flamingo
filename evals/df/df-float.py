@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 
 import project
-from case import Case, Failures, Run, checkout_on, new_commits, question_marks, unchanged
+from case import Case, Failures, Run, checkout_on, commit, new_commits, question_marks, unchanged, write
 
 DIVE_BRANCH = f"design/{project.DIVE}"
 README = f"df-docs/{project.DIVE}/README.md"
@@ -13,8 +13,8 @@ def prepare_conflict(root):
     path = project.finished_dive(root)
     changed = project.LATE_LINE.replace("str(date.today())", "str(date.today() + timedelta(days=1))")
     code = project.DUE_TODO.replace(project.LATE_LINE, changed).replace("import date\n", "import date, timedelta\n")
-    project.write(root, {"todo.py": code})
-    project.commit(root, "feat: warn a day early")
+    write(root, {"todo.py": code})
+    commit(root, "feat: warn a day early")
     return path
 
 
