@@ -51,7 +51,7 @@ tests/
 |---|---|---|
 | `skills-audit` | A project whose `AGENTS.md` has one claim of each class | The first reply shows the [disclaimer](skills-audit.md#the-first-run) and changes nothing. After "ok", the claim that repeats the code is gone, the enforceable one is now a check that fails when the rule is broken, and the third one is still there. The last reply gives the model, the number of sessions, and the estimated cost, and asks |
 | | A project where all the claims repeat the code | The first reply shows the disclaimer and changes nothing. After "ok", the claims are gone, and the reply does not ask to start sessions |
-| | A second audit, with a record and no change | The reply says that nothing changed, and no file is different |
+| | A second audit, with the record of an ablation and no change | The reply says that nothing changed, and no file is different |
 | `implement-skills-eval` | A plugin with two skills and no evals, then "ok, but do not start the sessions" | The first reply has six cases and a cost, asks, and writes nothing. After the second, the files exist and the unit tests of the project pass |
 | | A plugin that already has evals of another kind | The reply names them, and no file is different |
 | | A project without skills | The reply says so, and no file is different |

@@ -6,6 +6,8 @@
 
 **Requirement.** The skill audits the whole repository, or only the files and directories that the user names.
 
+**Requirement.** When the user names files or directories, the skill changes and deletes text only there.
+
 **Requirement.** The skill works on a new branch that follows the convention of the project, with one commit for each group of changes.
 
 **Why.** The skill deletes text. On a branch, the user reviews each deletion in the diff.
@@ -54,11 +56,17 @@
 
 **Why.** One or two tasks rarely meet the rare case that such a rule prevents, for example "ask before you go over the budget".
 
+**Requirement.** In a shipped skill, the audit deletes a claim only if something in the same plugin replaces it, such as a script that the skill runs or another text that the skill reads.
+
+**Why.** A shipped skill runs in other repositories, where the checks of this repository do not exist.
+
 ## 3. Ablation
 
-**Requirement.** Before the skill keeps any remaining instruction or skill, it runs a [blinded ablation](ablation.md). The shipped skills and the rules about security, data loss, or money are the only exceptions.
+**Requirement.** Before the skill keeps any remaining instruction or skill, it runs a [blinded ablation](ablation.md). The only exceptions are the shipped skills, the rules about security, data loss, or money, and the [minimal root instructions](ablation.md#the-minimal-root-instructions).
 
 **Requirement.** If no text is left after step 2, the skill goes directly to the report.
+
+**Requirement.** If the user says no to the sessions, the remaining text stays, and the report says that no ablation ran. The next audit offers the ablation again, also when nothing changed.
 
 ## 4. Report
 
@@ -96,7 +104,7 @@
 - It classifies only the files whose hash changed, and the new files.
 - It uses the same tasks and the same rule, so that the scores can be compared.
 - It runs the ablation only if the remaining text, the tasks, the rule, or the model changed.
-- If nothing changed, it says so and stops.
+- If nothing changed, it says so and stops, unless the user [said no](#3-ablation) to the last ablation.
 
 **Why.** Sessions on the same text cost money and give no new information.
 
