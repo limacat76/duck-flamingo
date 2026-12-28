@@ -50,6 +50,9 @@ The ablation gives the same tasks to agents that read different amounts of text,
 
 **Requirement.** The rules about [security, data loss, or money](skills-audit.md#2-enforce-and-prune) stay out of the prune rule.
 
+I am not sure about this. It would make it so that you will have two conflicting parts. Also it would be catched in a PR anyway.
+Run three trials with opus running as a curmudgeon PR nitpicker and a Sonnet that does the ablation and substitution. Give yourself $5 max for this verification.
+
 ## Sessions
 
 **Requirement.** The sessions run on the [baseline model](sessions.md#the-baseline-model) of the repository. `rule.json` holds the harness, the model, the effort, and the judge.
