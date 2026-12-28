@@ -16,8 +16,6 @@ sys.path.insert(0, str(SCRIPTS))
 
 import ablation
 
-# Stands in for `claude` and `grok`. It does what AGENTS.md of its start says: "<task> probe=<0|1> judge=<n>".
-# The judge gives the points that it finds in the change. It reads its orders from orders.json next to it.
 STUB = """\
 #!{python} -S
 import json, os, re, signal, subprocess, sys, time
@@ -557,7 +555,7 @@ class LeakTests(AblationCase):
         self.orders(
             tools=[
                 ["Read", {"file_path": "{cwd}/AGENTS.md"}],
-                ["Bash", {"command": f"cat docs/domain.md /usr/bin/env /no/such/file 2>/dev/null; ls /tmp / .."}],
+                ["Bash", {"command": "cat docs/domain.md /usr/bin/env /no/such/file 2>/dev/null; ls /tmp / .."}],
                 ["Bash", {"command": f"echo a > {written} && cat {written}"}],
                 ["Write", {"file_path": str(self.outside)}],
                 ["Read", {"file_path": str(self.outside)}],
@@ -621,7 +619,7 @@ class LeakTests(AblationCase):
         self.assertEqual((code, self.counts()), (1, (2, 0)), errors)
         self.assertIn("task late, condition C, run 1: two sessions read outside", errors)
         expected = list(ways)
-        expected.insert(1, str(self.top))  # a `cd` to a directory outside is a read of it
+        expected.insert(1, str(self.top))
         self.assertEqual([record["leaks"] for record in self.saved("sessions")], [expected] * 2)
         code, _, errors = self.run_it()
         self.assertEqual((code, self.counts()), (1, (2, 0)), errors)

@@ -91,7 +91,7 @@ class Case:
     prepare: Callable[[Path], Path]
     messages: tuple[str, ...]
     check: Callable[[Run], list[str]]
-    words: tuple[str, ...] = ()  # telltale words that this case may use, because its skill is about them
+    words: tuple[str, ...] = ()
 
     def version(self) -> str:
         with tempfile.TemporaryDirectory() as temp:

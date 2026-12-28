@@ -39,7 +39,7 @@ harnesses = _load_harnesses()
 
 RECORD_DIR = ".skills-audit"
 STORE = "ddt-skills-audit"
-OWNERS = "CBA"  # the first condition in this order runs for all the conditions with the same text
+OWNER_PRECEDENCE = "CBA"
 NOISE = ("__pycache__", ".DS_Store")
 PARALLEL = 3
 PROBE_SECONDS = 120
@@ -75,9 +75,6 @@ Answer with only this JSON: {{"points": n, "reason": "..."}}
 
 class Stop(Exception):
     """One line that says why the command cannot go on."""
-
-
-# Files and git
 
 
 def read_json(path: Path) -> dict:
@@ -139,9 +136,6 @@ def ensure_store(root: Path) -> None:
         write_text(root / STORE / ".gitignore", "*\n")
 
 
-# The task, the rule, and the conditions
-
-
 @dataclass(frozen=True)
 class Task:
     name: str
@@ -158,10 +152,10 @@ class Setup:
     root: Path
     rule: dict
     tasks: list
-    text: dict  # condition -> path -> ["file", content as latin-1] or ["link", target]
+    text: dict
     registered: str
     id: str
-    start: str  # the commit that every session starts from, also when the repository has newer ones
+    start_commit: str
 
     @property
     def under_test(self) -> list[str]:
@@ -172,7 +166,7 @@ class Setup:
         return self.root / STORE / self.id
 
     def owner(self, condition: str) -> str:
-        return next(other for other in OWNERS if self.text[other] == self.text[condition])
+        return next(other for other in OWNER_PRECEDENCE if self.text[other] == self.text[condition])
 
     def size(self, condition: str) -> int:
         return sum(len(content) for kind, content in self.text[condition].values() if kind == "file")
@@ -301,9 +295,6 @@ def check_committed(root: Path) -> None:
         raise Stop(f"{loose[0]} is not committed. Commit the tasks and rule.json before the first session")
 
 
-# The start of a session and what it did
-
-
 def inside(repo: Path, name: str) -> Path:
     """A tracked link to a directory must not take the removal or the writing of a file out of the copy."""
     path = repo / name
@@ -312,25 +303,27 @@ def inside(repo: Path, name: str) -> Path:
     return path
 
 
+def remove_with_empty_parents(path: Path, repo: Path) -> None:
+    path.unlink()
+    for parent in path.parents:
+        if parent == repo or parent.is_symlink() or any(parent.iterdir()):
+            break
+        parent.rmdir()
+
+
 def build_start(setup: Setup, task: Task, condition: str, repo: Path) -> None:
     repo.mkdir()
     repo = repo.resolve()
     index = repo.parent / "index"
-    git(setup.root, "read-tree", setup.start, index=index)
+    git(setup.root, "read-tree", setup.start_commit, index=index)
     git(setup.root, "checkout-index", "-a", "-q", f"--prefix={repo}/", index=index)
     index.unlink()
-    # The second one has the conditions, when somebody committed it before its .gitignore existed.
     for folder in (RECORD_DIR, STORE):
         shutil.rmtree(repo / folder, ignore_errors=True)
     for name in setup.under_test:
         path = inside(repo, name)
         if path.is_symlink() or path.is_file():
-            path.unlink()
-            # An empty directory would tell that a file was there.
-            for parent in path.parents:
-                if parent == repo or parent.is_symlink() or any(parent.iterdir()):
-                    break
-                parent.rmdir()
+            remove_with_empty_parents(path, repo)
     for name, (kind, content) in setup.text[condition].items():
         path = inside(repo, name)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -398,6 +391,10 @@ def within(path: str, folder: str) -> bool:
     return path == folder or path.startswith(folder.rstrip("/") + "/")
 
 
+def shared_temporary() -> set[str]:
+    return {os.path.realpath(folder) for folder in (tempfile.gettempdir(), "/tmp")}
+
+
 @dataclass
 class Reads:
     """The tool calls of one session: the files outside its repository that it read, and the files under test."""
@@ -406,9 +403,9 @@ class Reads:
     repo: Path
     home: str
     session_id: str
-    present: dict  # the files under test that its condition has
+    condition_files: dict
     started: float
-    others: set  # the other directories that this command made, which can hold the text of another condition
+    other_workspaces: set
 
     def __post_init__(self) -> None:
         self.written, self.leaks, self.opened = set(), [], {}
@@ -427,10 +424,10 @@ class Reads:
 
     def outside(self, path: str) -> bool:
         """Whether reading this path breaks the isolation of the session."""
-        temporary = {os.path.realpath(folder) for folder in (tempfile.gettempdir(), "/tmp")}
+        temporary = shared_temporary()
         if within(path, str(self.repo.parent)):
             return False
-        if any(within(path, other) for other in self.others):  # also when its session ended and it is gone
+        if any(within(path, other) for other in self.other_workspaces):
             return True
         if not os.path.exists(path):
             return False
@@ -438,7 +435,7 @@ class Reads:
             return True
         if path in self.written or self.session_id in path or path == "/" or path in temporary:
             return False
-        if self.home != str(Path.home()) and within(path, os.path.realpath(self.home)):  # Grok: a new home
+        if self.home != str(Path.home()) and within(path, os.path.realpath(self.home)):
             return False
         if any(within(path, folder) for folder in SYSTEM):
             return False
@@ -450,8 +447,7 @@ class Reads:
         if path is None:
             return
         if any(c in word for c in "*?["):
-            temporary = {os.path.realpath(folder) for folder in (tempfile.gettempdir(), "/tmp")}
-            if path in temporary and path not in self.leaks:  # the other sessions work there
+            if path in shared_temporary() and path not in self.leaks:
                 self.leaks.append(path)
             pattern = os.path.join(glob.escape(base), word)
             for name in glob.glob(pattern, recursive=True) if opens and within(path, str(self.repo)) else []:
@@ -460,7 +456,7 @@ class Reads:
                 return
         if within(path, str(self.repo)):
             name = WORKTREE.sub("", os.path.relpath(path, self.repo))
-            if opens and name in self.present and os.path.isfile(path):
+            if opens and name in self.condition_files and os.path.isfile(path):
                 self.open(name, tool)
         elif self.outside(path) and path not in self.leaks:
             self.leaks.append(path)
@@ -471,7 +467,7 @@ class Reads:
             self.opened[name].append(tool)
 
     def skill(self, wanted: str) -> None:
-        for name, (_, content) in sorted(self.present.items()):
+        for name, (_, content) in sorted(self.condition_files.items()):
             parts = name.split("/")
             named = re.search(rf"(?m)^name:\s*[\"']?{re.escape(wanted)}[\"']?\s*$", content.split("\n---", 1)[0])
             if parts[-1] == "SKILL.md" and (parts[-2:-1] == [wanted] or named) and (self.repo / name).is_file():
@@ -536,20 +532,18 @@ def run_session(setup: Setup, task: Task, path: Path, estimate: float, workspace
         with harnesses.open_session(rule["harness"], model, limits, repo, root=repo) as live:
             answer = live.send(task.request)
             own = {str(top)}
-            home = getattr(live, "env", {}).get("HOME")  # Grok Build: a new one, with what the session says
-            if home:
-                own.add(os.path.realpath(home))
-                workspaces.add(os.path.realpath(home))
-            home = home or str(Path.home())
-            present, others = setup.text[record["condition"]], workspaces - own
-            reads = Reads(setup, repo, home, live.session_id, present, started, others)
+            if live.home != Path.home():
+                own.add(str(live.home))
+                workspaces.add(str(live.home))
+            condition_files = setup.text[record["condition"]]
+            reads = Reads(setup, repo, str(live.home), live.session_id, condition_files, started, workspaces - own)
             for tool, arguments in answer.tools:
                 reads.call(tool, arguments)
         final = final_checkout(repo)
         record.update(
             state="stopped" if answer.stops_everything else "done",
-            cost=estimate if answer.cost is None else answer.cost,
-            estimated=answer.cost is None,
+            cost=estimate if answer.session_cost is None else answer.session_cost,
+            estimated=answer.session_cost is None,
             error=answer.error,
             model_id=answer.model_id,
             tools=answer.tools,
@@ -626,9 +620,6 @@ def measure(setup: Setup, task: Task, path: Path, workspaces: set) -> None:
     record.update(probes=results, artifacts=artifacts)
     write_json(path, record)
     shutil.rmtree(tree, ignore_errors=True)
-
-
-# What is saved, and the money
 
 
 def unfinished(root: Path) -> list[str]:
@@ -736,9 +727,6 @@ def check_binary(harness: str) -> None:
         raise Stop(f"{BINARIES[harness]} is not on PATH")
 
 
-# The run
-
-
 def leak_stop(setup: Setup, slot: tuple) -> str | None:
     leaked = [(p, r) for p, r in sessions_of(setup, slot[0].name, slot[1], slot[2]) if r["state"] == "done"]
     leaked = [(p, r) for p, r in leaked if r["leaks"]]
@@ -785,7 +773,7 @@ def run_sessions(setup: Setup, money: Money, slots: list, workspaces: set) -> No
                 label = f"task {slot[0].name}, condition {slot[1]}, run {slot[2]}"
                 try:
                     record = future.result()
-                except Exception as error:  # the other sessions still have to be saved
+                except Exception as error:
                     money.spent += amount
                     reason = reason or f"{label}: {error}"
                     continue
@@ -851,8 +839,8 @@ def ask_judge(setup: Setup, task: Task, record: dict, path: Path, estimate: floa
         shutil.rmtree(folder, ignore_errors=True)
     entry.update(
         state="done",
-        cost=estimate if answer.cost is None else answer.cost,
-        estimated=answer.cost is None,
+        cost=estimate if answer.session_cost is None else answer.session_cost,
+        estimated=answer.session_cost is None,
         reply=answer.reply,
         error=answer.error,
     )
@@ -923,9 +911,6 @@ def run_ablation(setup: Setup, money: Money) -> None:
     slots = [(task, condition, run) for run in runs for task in counted_tasks(setup) for condition in others]
     run_sessions(setup, money, slots, workspaces)
     grade(setup, money, slots, workspaces)
-
-
-# The verdict
 
 
 def winner(medians: dict, larger: str, smaller: str, margin: float) -> str:
@@ -1034,9 +1019,6 @@ def show(card: dict) -> None:
     print(f"no session opened with a tool: {', '.join(card['unopened']) or 'none'}")
     guessed = f", with {card['estimated']} estimated and not reported" if card["estimated"] else ""
     print(f"cost: ${card['cost']:.2f}{guessed}")
-
-
-# The commands
 
 
 def text_files(root: Path) -> list[str]:
@@ -1163,7 +1145,7 @@ def run(root: Path, args: argparse.Namespace) -> None:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
             raise Stop("another run of this ablation is going on") from None
-        write_text(setup.store / "start", setup.start + "\n")
+        write_text(setup.store / "start", setup.start_commit + "\n")
         names = unfinished(root)
         write_text(root / STORE / "unfinished", "\n".join(dict.fromkeys([*names, setup.id])) + "\n")
         try:

@@ -21,7 +21,7 @@ from case import Case, capture, load_cases, run_from, version_of
 from harnesses import HARNESSES, Plugin, open_session
 
 REPOSITORY = Path(__file__).resolve().parents[1]
-ROUNDS = "ddt-evals"  # at the root of the checkout
+ROUNDS = "ddt-evals"
 PILOT_RUNS, FULL_RUNS = 1, 3
 RUNS_TO_DECIDE = 2
 PARALLEL = 4
@@ -210,7 +210,6 @@ def run_case(
             "before": asdict(before),
             "turns": [],
         }
-        # A runner that is killed leaves the estimate, not a session that cost nothing.
         path = create_run_file(runs, case.name, {**record, "cost": estimate, "cost_estimated": True})
         answer = None
         try:
@@ -221,8 +220,7 @@ def run_case(
                         record["error"] = f"stopped, because another run failed: {stop.reason}"
                         break
                     answer = session.send(message)
-                    # The cost of an answer is the total of the session so far.
-                    record["cost"] = record["cost"] if answer.cost is None else answer.cost
+                    record["cost"] = record["cost"] if answer.session_cost is None else answer.session_cost
                     record["model_id"] = answer.model_id or record["model_id"]
                     tools = [[name, json.dumps(value, ensure_ascii=False)[:400]] for name, value in answer.tools]
                     record["turns"].append(
@@ -230,7 +228,7 @@ def run_case(
                             "message": message,
                             "reply": answer.reply,
                             "tools": tools,
-                            "cost": answer.cost,
+                            "cost": answer.session_cost,
                             "state": asdict(capture(root)),
                         }
                     )
@@ -246,7 +244,7 @@ def run_case(
             record["error"] = f"{type(error).__name__}: {error}"
             stop.now(record["error"])
         finally:
-            if answer and answer.cost is None:
+            if answer and answer.session_cost is None:
                 record["cost"] = max(record["cost"], estimate)
                 record["cost_estimated"] = True
             save(path, record)
