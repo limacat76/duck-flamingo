@@ -18,11 +18,13 @@ The ablation gives the same tasks to agents that read different amounts of text,
 |---|---|
 | A | All the current instructions and skills |
 | B | Only the instructions about the domain |
-| C | Only the minimal root instructions, with no skills and no other documents |
+| C | Only the [minimal root instructions](#the-minimal-root-instructions), with no skills and no other documents |
 
 **Requirement.** The ablation judges only the text that agents read when they work on the repository, without the [skills that the repository ships](skills-audit.md#1-inventory).
 
-**Requirement.** "Current" is the text that is left after step 2 of the [audit](skills-audit.md#2-enforce-and-prune). An instruction is about the domain when it explains the product, its terms, or its data. An instruction about how to work is in A only. C is part of B, and B is part of A.
+**Requirement.** "Current" is the text that is left after step 2 of the [audit](skills-audit.md#2-enforce-and-prune). An instruction is about the domain when it explains the product, its terms, or its data. An instruction about how to work is in A only, except the commands in C. C is part of B, and B is part of A.
+
+**Requirement.** When the user [names files or directories](skills-audit.md), the text outside them is the same in all three conditions.
 
 **Requirement.** When two conditions have the same text, the skill runs only one of them.
 
@@ -31,6 +33,10 @@ The ablation gives the same tasks to agents that read different amounts of text,
 **Requirement.** Each session works in a new temporary repository with one commit, outside the project. The path and the commit message do not name the condition. The copy does not contain `.skills-audit/`.
 
 **Why.** In a worktree of the project, a session can read the deleted text in the git history or on another branch.
+
+### The minimal root instructions
+
+**Requirement.** C contains one line that says what the repository is, the commands that build and test it, and the rules about [security, data loss, or money](skills-audit.md#2-enforce-and-prune). These lines are in all three conditions, and they always stay. All the other text of the root instructions is in A, and also in B if it is about the domain.
 
 ## The prune rule
 
@@ -42,7 +48,7 @@ The ablation gives the same tasks to agents that read different amounts of text,
 
 **Why.** Many instructions serve only one kind of work, and a median over both tasks hides them.
 
-**Requirement.** The rules about [security, data loss, or money](skills-audit.md#2-enforce-and-prune) stay out of the prune rule. All three conditions contain them.
+**Requirement.** The rules about [security, data loss, or money](skills-audit.md#2-enforce-and-prune) stay out of the prune rule.
 
 ## Sessions
 
