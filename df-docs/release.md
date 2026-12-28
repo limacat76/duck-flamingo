@@ -1,4 +1,4 @@
-# Test, documentation, and versions
+# Test, evals, documentation, and versions
 
 ## Test
 
@@ -17,6 +17,12 @@
 **Why.** The test finds a flag that someone removes by mistake, and makes the author of a new skill choose who starts it.
 
 **Requirement.** A comment above the table gives the criterion: only the user starts a skill that changes branches, deletes text, or costs money. A skill stays open to the agent when users ask for it in plain words, or when other skills load it.
+
+## Evals
+
+**Requirement.** The implementer runs only the unit tests, with no eval sessions, and says so in the report.
+
+**Why.** Every eval case starts with a typed command, which works in the same way with the flag. The change touches the files of eight skills, so a pilot would be 24 sessions, about $3.60, and a full round would go over the budget of $5.
 
 ## Documentation
 
