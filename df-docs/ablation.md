@@ -48,9 +48,9 @@ The ablation gives the same tasks to agents that read different amounts of text,
 
 **Why.** Many instructions serve only one kind of work, and a median over both tasks hides them.
 
-**Proposal.** The rules about [security, data loss, or money](skills-audit.md#2-enforce-and-prune) stay out of the prune rule. This depends on the first [open question](open-questions.md).
+**Requirement.** The rules about [security, data loss, or money](skills-audit.md#2-enforce-and-prune) stay out of the prune rule.
 
-**Proposal.** The sessions of C run first. A task counts only if the median of C is at most 8 points. If no task counts, the ablation is inconclusive: the skill starts no more sessions, the remaining text stays, and the report says so.
+**Requirement.** The sessions of C run first. A task counts only if the median of C is at most 8 points. If no task counts, the ablation is inconclusive: the skill starts no more sessions, the remaining text stays, and the report says so.
 
 **Why.** The rubric has 10 points. When C has more than 8, the larger set cannot win by 2 points, so the rule always deletes it.
 
