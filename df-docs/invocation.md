@@ -27,11 +27,7 @@ With the flag, the harness behaves like this. A prototype confirmed each row in 
 
 ## The descriptions
 
-**Requirement.** The description of each of the seven skills names only the command as the way to start it. The part "or asks Duck Flamingo to ..." or "or asks David's design tools to ..." is gone.
-
-**Why.** A request in plain words does not start these skills.
-
-**Requirement.** The last part of each description becomes the text below. The sentences before it stay the same.
+**Requirement.** The description of each of the seven skills names only the command as the way to start it. The last part of each description becomes the text below. The sentences before it stay the same.
 
 | Skill | End of the description |
 |---|---|
@@ -42,6 +38,8 @@ With the flag, the harness behaves like this. A prototype confirmed each row in 
 | `df-review` | `Use when the user runs /df:df-review. Not for code review.` |
 | `skills-audit` | `Use when the user runs /ddt:skills-audit.` |
 | `implement-skills-eval` | `Use when the user runs /ddt:implement-skills-eval.` |
+
+**Why.** A request in plain words does not start these skills.
 
 ## The suggestion of the review
 

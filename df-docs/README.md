@@ -9,7 +9,7 @@ Seven skills of `df` and `ddt` start only when the user types their command. The
 Read in this order:
 
 1. [Invocation](invocation.md)
-2. [Test, documentation, and versions](release.md)
+2. [Test, evals, documentation, and versions](release.md)
 3. [Open questions](open-questions.md)
 
 ## For the implementer
