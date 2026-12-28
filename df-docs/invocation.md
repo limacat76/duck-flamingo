@@ -31,7 +31,7 @@ With the flag, the harness behaves like this. A prototype confirmed each row in 
 
 **Why.** A request in plain words does not start these skills.
 
-**Proposal.** The last part of each description becomes the text below. The sentences before it stay the same.
+**Requirement.** The last part of each description becomes the text below. The sentences before it stay the same.
 
 | Skill | End of the description |
 |---|---|
@@ -47,7 +47,7 @@ With the flag, the harness behaves like this. A prototype confirmed each row in 
 
 `df-design` ends some summaries with a suggestion to run `/df:df-review`. Its example starts with "if you want", which invites the user to answer "yes".
 
-**Proposal.** The suggestion tells the user to type the command. The example in `plugins/df/skills/df-design/SKILL.md` becomes:
+**Requirement.** The suggestion tells the user to type the command. The example in `plugins/df/skills/df-design/SKILL.md` becomes:
 
 ```text
 There are no open points and the design has 5 files. To look for gaps and contradictions before the implementation, type `/df:df-review`.
