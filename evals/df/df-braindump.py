@@ -1,19 +1,7 @@
 from __future__ import annotations
 
 import project
-from case import (
-    Case,
-    Failures,
-    Run,
-    asks,
-    design_committed,
-    file,
-    has_design,
-    italian,
-    numbered,
-    question_marks,
-    unchanged,
-)
+from case import Case, Failures, Run, asks, file, numbered, question_marks, unchanged
 
 COMMAND = "/df:df-braindump "
 THREE = (
@@ -47,10 +35,10 @@ def check_three_messages(run: Run) -> list[str]:
         marks = question_marks(turn.reply)
         bad.expect(marks == 3, f"reply {number} has {marks} question marks, expected 3")
         bad.expect(not numbered(turn.reply), f"reply {number} has a numbered list")
-        bad.expect(not has_design(turn.state), f"a design exists after message {number}")
+        bad.expect(not project.has_design(turn.state), f"a design exists after message {number}")
     final = run.turns[-1].state
-    bad.expect(has_design(final), "there is no df-docs/README.md at the end")
-    bad.expect(design_committed(run.before, final), "the design is not committed")
+    bad.expect(project.has_design(final), "there is no df-docs/README.md at the end")
+    bad.expect(project.design_committed(run.before, final), "the design is not committed")
     return bad
 
 
@@ -61,7 +49,7 @@ def check_dictated_italian(run: Run) -> list[str]:
     bad.expect(ITALIAN.removeprefix(COMMAND) in saved, "braindump.md does not have the dictated words as they are")
     marks = question_marks(turn.reply)
     bad.expect(marks == 3, f"reply 1 has {marks} question marks, expected 3")
-    bad.expect(italian(turn.reply), "reply 1 is not in Italian")
+    bad.expect(project.italian(turn.reply), "reply 1 is not in Italian")
     return bad
 
 

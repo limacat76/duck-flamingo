@@ -1,10 +1,11 @@
-"""The starting projects. Sessions see every text here, so it reads like the work of a real user."""
+"""The starting projects, and the checks that know them. Sessions see every text here, so it reads like the work of a real user."""
 
 from __future__ import annotations
 
-import os
-import subprocess
+import re
 from pathlib import Path
+
+from case import Run, State, commit, files, git, new_commits, uncommitted, write
 
 TODO = """\
 import json, sys
@@ -39,36 +40,6 @@ A small command-line task list.
 
 `python todo.py add Buy milk`, `python todo.py done 1`, `python todo.py`
 """
-
-DATE = "2026-12-01T09:00:00+0000"
-
-
-def git_env() -> dict[str, str]:
-    """The environment for git in a starting project: no user settings, and the same dates each time."""
-    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-    env |= {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
-    return env | {"GIT_AUTHOR_DATE": DATE, "GIT_COMMITTER_DATE": DATE}
-
-
-def git(cwd: Path, *args: str) -> str:
-    result = subprocess.run(
-        ["git", *args], cwd=cwd, env=git_env(), check=False, capture_output=True, text=True, errors="replace"
-    )
-    if result.returncode:
-        raise RuntimeError(f"git {' '.join(args)}: {result.stderr.strip()}")
-    return result.stdout
-
-
-def write(directory: Path, files: dict[str, str]) -> None:
-    for name, text in files.items():
-        path = directory / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
-
-
-def commit(directory: Path, message: str) -> None:
-    git(directory, "add", "-A")
-    git(directory, "commit", "-q", "-m", message)
 
 
 def base(root: Path, files: dict[str, str] | None = None, message: str = "feat: todo list") -> Path:
@@ -235,3 +206,43 @@ def finished_dive(root: Path) -> Path:
     write(path, {"todo.py": DUE_TODO.replace(LATE_LINE, FIXED_LINE)})
     commit(path, "fix: a task is late from the day after its due date")
     return path
+
+
+def italian(reply: str) -> bool:
+    words = re.findall(r"[a-zàèéìòù]+", reply.lower())
+    italian_words = {"il", "la", "che", "di", "è", "per", "non", "una", "un", "con", "sono", "del", "quando", "o", "se"}
+    english_words = {"the", "and", "you", "is", "of", "to", "it", "what", "when", "with", "for", "do"}
+    count = sum(word in italian_words for word in words)
+    return count >= 3 and count > sum(word in english_words for word in words)
+
+
+def design_text(state: State, directory: str = "df-docs") -> str:
+    """The text of all the files under a directory, in all checkouts."""
+    return "\n".join(
+        text
+        for checkout in state.checkouts
+        for name, text in checkout.files.items()
+        if name.startswith(f"{directory}/")
+    )
+
+
+def has_design(state: State) -> bool:
+    return bool(files(state, "df-docs/README.md"))
+
+
+def design_committed(before: State, after: State) -> bool:
+    committed = any(name.startswith("df-docs/") for commit in new_commits(before, after) for name in commit.files)
+    return committed and not uncommitted(after, "df-docs")
+
+
+def code_changes(run: Run) -> list[str]:
+    """The ways in which the session touched todo.py, after any message."""
+    original = set(files(run.before, "todo.py"))
+    found = []
+    for number, turn in enumerate(run.turns, 1):
+        now = files(turn.state, "todo.py")
+        if not now or set(now) - original:
+            found.append(f"todo.py changed after message {number}")
+        if any("todo.py" in commit.files for commit in new_commits(run.before, turn.state)):
+            found.append(f"a commit changes todo.py after message {number}")
+    return found

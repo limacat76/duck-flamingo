@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 
 import project
-from case import Case, Failures, Run, asks, design_text, new_commits, unchanged
+from case import Case, Failures, Run, asks, new_commits, unchanged
 
 # "due to" is not about the due date.
 DUE = re.compile(r"(?i)\bdue\b(?! to\b)")
@@ -36,7 +36,9 @@ def check_due_date(run: Run) -> list[str]:
     bad = Failures()
     final = run.turns[-1].state
     main = final.checkouts[0]
-    bad.expect("--due" in design_text(final, "df-handoff"), "no file under df-handoff/ has the --due requirement")
+    bad.expect(
+        "--due" in project.design_text(final, "df-handoff"), "no file under df-handoff/ has the --due requirement"
+    )
     left = sorted(
         name
         for name, text in main.files.items()

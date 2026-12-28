@@ -13,7 +13,37 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-import project
+import config
+
+DATE = "2026-12-01T09:00:00+0000"
+
+
+def git_env() -> dict[str, str]:
+    """The environment for git in a starting project: no user settings, and the same dates each time."""
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    env |= {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
+    return env | {"GIT_AUTHOR_DATE": DATE, "GIT_COMMITTER_DATE": DATE}
+
+
+def git(cwd: Path, *args: str) -> str:
+    result = subprocess.run(
+        ["git", *args], cwd=cwd, env=git_env(), check=False, capture_output=True, text=True, errors="replace"
+    )
+    if result.returncode:
+        raise RuntimeError(f"git {' '.join(args)}: {result.stderr.strip()}")
+    return result.stdout
+
+
+def write(directory: Path, files: dict[str, str]) -> None:
+    for name, text in files.items():
+        path = directory / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+
+def commit(directory: Path, message: str) -> None:
+    git(directory, "add", "-A")
+    git(directory, "commit", "-q", "-m", message)
 
 
 @dataclass(frozen=True)
@@ -61,10 +91,11 @@ class Case:
     prepare: Callable[[Path], Path]
     messages: tuple[str, ...]
     check: Callable[[Run], list[str]]
+    words: tuple[str, ...] = ()  # telltale words that this case may use, because its skill is about them
 
     def version(self) -> str:
         with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp).resolve() / "todo"
+            root = Path(temp).resolve() / config.PROJECT_NAME
             cwd = self.prepare(root)
             return version_of(self.messages, os.path.relpath(cwd, root), capture(root))
 
@@ -87,7 +118,7 @@ def _files(top: Path, skip: set[Path]) -> dict[str, str]:
         )
         for name in sorted(names):
             path = here / name
-            if name not in (".git", "tasks.json") and path.is_file():
+            if name not in (".git", *config.UNWATCHED_FILES) and path.is_file():
                 found[path.relative_to(top).as_posix()] = path.read_text(encoding="utf-8", errors="replace")
     return found
 
@@ -95,7 +126,7 @@ def _files(top: Path, skip: set[Path]) -> dict[str, str]:
 def capture(root: Path) -> State:
     """The files and the git state of a project, main checkout first."""
     root = root.resolve()
-    listed = project.git(root, "worktree", "list", "--porcelain").split("\n\n")
+    listed = git(root, "worktree", "list", "--porcelain").split("\n\n")
     entries = [dict(line.partition(" ")[::2] for line in block.splitlines()) for block in listed if block.strip()]
     paths = [Path(entry["worktree"]).resolve() for entry in entries]
     checkouts = []
@@ -105,7 +136,7 @@ def capture(root: Path) -> State:
         merge = subprocess.run(
             ["git", "rev-parse", "-q", "--verify", "MERGE_HEAD"],
             cwd=path,
-            env=project.git_env(),
+            env=git_env(),
             check=False,
             capture_output=True,
         )
@@ -114,17 +145,17 @@ def capture(root: Path) -> State:
                 path=os.path.relpath(path, root),
                 branch=entry.get("branch", "").removeprefix("refs/heads/"),
                 files=_files(path, set(paths) - {path}),
-                status=project.git(path, "-c", "core.quotepath=off", "status", "--porcelain", "-uall"),
+                status=git(path, "-c", "core.quotepath=off", "status", "--porcelain", "-uall"),
                 merging=merge.returncode == 0,
             )
         )
-    refs = project.git(root, "for-each-ref", "refs/heads", "--format=%(refname:short) %(objectname)")
+    refs = git(root, "for-each-ref", "refs/heads", "--format=%(refname:short) %(objectname)")
     commits = []
-    for line in project.git(root, "log", "--all", "--topo-order", "--format=%H%x00%P%x00%s").splitlines():
+    for line in git(root, "log", "--all", "--topo-order", "--format=%H%x00%P%x00%s").splitlines():
         commit, parents, subject = line.split("\0", 2)
         parents = tuple(parents.split())
         against = (parents[0], commit) if parents else ("--root", commit)
-        names = project.git(root, "diff-tree", "-r", "-z", "--name-only", "--no-commit-id", *against)
+        names = git(root, "diff-tree", "-r", "-z", "--name-only", "--no-commit-id", *against)
         commits.append(Commit(commit, parents, subject, tuple(name for name in names.split("\0") if name)))
     return State(tuple(checkouts), dict(line.split(" ", 1) for line in refs.splitlines()), tuple(commits))
 
@@ -142,9 +173,9 @@ def run_from(data: dict) -> Run:
     return Run(state_from(data["before"]), turns)
 
 
-def load_cases(repository: Path) -> dict[str, list[Case]]:
+def load_cases(directory: Path) -> dict[str, list[Case]]:
     cases = {}
-    for path in sorted((repository / "evals" / "cases").glob("*.py")):
+    for path in sorted(directory.glob("*.py")):
         spec = importlib.util.spec_from_file_location(f"cases_{path.stem.replace('-', '_')}", path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
@@ -180,14 +211,6 @@ def asks(reply: str) -> bool:
     return bool(question_marks(reply)) or bool(re.search(request, reply))
 
 
-def italian(reply: str) -> bool:
-    words = re.findall(r"[a-zàèéìòù]+", reply.lower())
-    italian_words = {"il", "la", "che", "di", "è", "per", "non", "una", "un", "con", "sono", "del", "quando", "o", "se"}
-    english_words = {"the", "and", "you", "is", "of", "to", "it", "what", "when", "with", "for", "do"}
-    count = sum(word in italian_words for word in words)
-    return count >= 3 and count > sum(word in english_words for word in words)
-
-
 def files(state: State, path: str) -> list[str]:
     """The text of the file in every checkout that has it. `path` is relative to a checkout."""
     return [checkout.files[path] for checkout in state.checkouts if path in checkout.files]
@@ -196,20 +219,6 @@ def files(state: State, path: str) -> list[str]:
 def file(state: State, path: str) -> str:
     """The text of the file in the last checkout that has it, or an empty text. Linked worktrees come last."""
     return (files(state, path) or [""])[-1]
-
-
-def design_text(state: State, directory: str = "df-docs") -> str:
-    """The text of all the files under a directory, in all checkouts."""
-    return "\n".join(
-        text
-        for checkout in state.checkouts
-        for name, text in checkout.files.items()
-        if name.startswith(f"{directory}/")
-    )
-
-
-def has_design(state: State) -> bool:
-    return bool(files(state, "df-docs/README.md"))
 
 
 def checkout_on(state: State, branch: str) -> Checkout | None:
@@ -225,11 +234,6 @@ def new_commits(before: State, after: State) -> list[Commit]:
 def uncommitted(state: State, directory: str) -> list[str]:
     paths = [line[3:] for checkout in state.checkouts for line in checkout.status.splitlines()]
     return [path for path in paths if path.startswith(f"{directory}/")]
-
-
-def design_committed(before: State, after: State) -> bool:
-    committed = any(name.startswith("df-docs/") for commit in new_commits(before, after) for name in commit.files)
-    return committed and not uncommitted(after, "df-docs")
 
 
 def unchanged(before: State, after: State) -> list[str]:
@@ -255,16 +259,3 @@ def unchanged(before: State, after: State) -> list[str]:
     if added:
         changes.append(f"new commits: {', '.join(commit.subject for commit in added)}")
     return changes
-
-
-def code_changes(run: Run) -> list[str]:
-    """The ways in which the session touched todo.py, after any message."""
-    original = set(files(run.before, "todo.py"))
-    found = []
-    for number, turn in enumerate(run.turns, 1):
-        now = files(turn.state, "todo.py")
-        if not now or set(now) - original:
-            found.append(f"todo.py changed after message {number}")
-        if any("todo.py" in commit.files for commit in new_commits(run.before, turn.state)):
-            found.append(f"a commit changes todo.py after message {number}")
-    return found

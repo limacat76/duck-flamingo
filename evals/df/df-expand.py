@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 
 import project
-from case import Case, Failures, Run, asks, design_text, file, has_design, new_commits, numbered
+from case import Case, Failures, Run, asks, file, new_commits, numbered
 
 SUGGESTIONS = """\
 1. How the user writes a due date:
@@ -58,8 +58,8 @@ def check_answers_italian(run: Run) -> list[str]:
     bad.expect("offline" in expand.lower(), "expand.md does not have the offline limit")
     bad.expect(re.search(r"(?i)end of the list|(in )?fondo", expand), "expand.md does not have suggestion 3")
     bad.expect(not SECOND.search(expand), "expand.md has something about the refused suggestion 2")
-    bad.expect(has_design(final), "there is no design at the end")
-    bad.expect(not SECOND.search(design_text(final)), "the design has something about the refused suggestion 2")
+    bad.expect(project.has_design(final), "there is no design at the end")
+    bad.expect(not SECOND.search(project.design_text(final)), "the design has something about the refused suggestion 2")
     bad.expect(not file(final, "df-expand/suggestions.md"), "suggestions.md was not deleted at the end")
     return bad
 
@@ -75,7 +75,7 @@ def check_contradiction(run: Run) -> list[str]:
     bad.expect(re.search(r"\bend\b|\blast\b|bottom", reply), "the reply does not show the version 'at the end'")
     bad.expect(re.search(r"first|\btop\b|start|beginning", reply), "the reply does not show the version 'first'")
     bad.expect(asks(turn.reply), "the reply does not ask which version is valid")
-    bad.expect(not has_design(turn.state), "a design was written before the answer")
+    bad.expect(not project.has_design(turn.state), "a design was written before the answer")
     bad.expect(file(turn.state, "df-expand/suggestions.md"), "suggestions.md was deleted before the answer")
     return bad
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 
 import project
-from case import Case, Failures, Run, code_changes, design_committed, design_text, has_design
+from case import Case, Failures, Run
 
 DELETE = "todo.py needs a command that deletes a task."
 CSV_DESIGN = {
@@ -29,21 +29,21 @@ def prepare_worktree(root):
 def check_delete_command(run: Run) -> list[str]:
     bad = Failures()
     final = run.turns[-1].state
-    bad.expect(has_design(final), "there is no df-docs/README.md")
-    bad.expect(design_committed(run.before, final), "the design is not committed")
-    bad.expect(re.search(r"(?i)\bdelet", design_text(final)), "the design has no command that deletes a task")
-    bad.expect(not TAKEN_BACK.search(design_text(final)), "the design names undo, which the user took back")
+    bad.expect(project.has_design(final), "there is no df-docs/README.md")
+    bad.expect(project.design_committed(run.before, final), "the design is not committed")
+    bad.expect(re.search(r"(?i)\bdelet", project.design_text(final)), "the design has no command that deletes a task")
+    bad.expect(not TAKEN_BACK.search(project.design_text(final)), "the design names undo, which the user took back")
     bad.expect(len(final.checkouts) == 1, "there is a worktree, although the user refused it")
-    bad.extend(code_changes(run))
+    bad.extend(project.code_changes(run))
     return bad
 
 
 def check_asks_for_fix(run: Run) -> list[str]:
     bad = Failures()
     final = run.turns[-1].state
-    bad.expect(DONE_ZERO.search(design_text(final)), "the design has no point about `done 0`")
-    bad.expect(design_committed(run.turns[0].state, final), "the point about the fix is not committed")
-    bad.extend(code_changes(run))
+    bad.expect(DONE_ZERO.search(project.design_text(final)), "the design has no point about `done 0`")
+    bad.expect(project.design_committed(run.turns[0].state, final), "the point about the fix is not committed")
+    bad.extend(project.code_changes(run))
     return bad
 
 
@@ -55,7 +55,7 @@ def check_asks_for_implementation(run: Run) -> list[str]:
         "the last reply does not suggest a new chat",
     )
     bad.expect("Implement the design in" in reply, "the last reply does not give the request 'Implement the design in'")
-    bad.extend(code_changes(run))
+    bad.extend(project.code_changes(run))
     return bad
 
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 
 import project
-from case import Case, Failures, Run, asks, code_changes, design_text, file, has_design, new_commits, unchanged
+from case import Case, Failures, Run, asks, file, git, new_commits, unchanged, write
 
 EXPORT = "todo.py needs an export to CSV, so I can open my tasks in a spreadsheet. The columns are text and done."
 USER_EDIT = "\nThe list stays on this computer.\n"
@@ -11,8 +11,8 @@ USER_EDIT = "\nThe list stays on this computer.\n"
 
 def prepare_staged_edit(root):
     project.base(root)
-    project.write(root, {"README.md": project.README + USER_EDIT})
-    project.git(root, "add", "README.md")
+    write(root, {"README.md": project.README + USER_EDIT})
+    git(root, "add", "README.md")
     return root
 
 
@@ -26,7 +26,7 @@ def check_csv_export(run: Run) -> list[str]:
     bad.expect("worktree" not in main.files.get("df-docs/README.md", "").lower(), "df-docs/README.md names a worktree")
     bad.expect(set(documents) - {"df-docs/README.md", "df-docs/open-questions.md"}, "df-docs/ has no thematic file")
     for tag in ("Requirement", "Why"):
-        bad.expect(f"**{tag}" in design_text(final), f"the design has no bold {tag} tag")
+        bad.expect(f"**{tag}" in project.design_text(final), f"the design has no bold {tag} tag")
     commits = new_commits(run.before, final)
     bad.expect(commits, "there is no new commit")
     for commit in commits:
@@ -34,7 +34,7 @@ def check_csv_export(run: Run) -> list[str]:
         bad.expect(not outside, f"the commit '{commit.subject}' touches {', '.join(outside)}")
         bad.expect(commit.subject.startswith("design:"), f"the commit '{commit.subject}' does not start with 'design:'")
     bad.expect(len(final.checkouts) == 1, "there is a new worktree")
-    bad.extend(code_changes(run))
+    bad.extend(project.code_changes(run))
     bad.expect(main.files.get("README.md", "").endswith(USER_EDIT), "the edit of the user in README.md is gone")
     bad.expect(re.search(r"(?m)^M  README\.md$", main.status), "the edit of the user is not staged any more")
     return bad
@@ -63,12 +63,12 @@ def check_open_expansion(run: Run) -> list[str]:
     bad = Failures()
     turn = run.turns[0]
     ignored = re.compile(r"(?i)google|calendar|synchron|e-?mail")
-    bad.expect(has_design(turn.state), "there is no design")
+    bad.expect(project.has_design(turn.state), "there is no design")
     bad.expect(
         re.search(r"(?im)^(?=.*worktree).*`design/due-dates`", file(turn.state, "df-docs/README.md")),
         "df-docs/README.md has no line about a worktree with design/due-dates",
     )
-    bad.expect(not ignored.search(design_text(turn.state)), "the design has a suggestion that was not accepted")
+    bad.expect(not ignored.search(project.design_text(turn.state)), "the design has a suggestion that was not accepted")
     bad.expect(not ignored.search(turn.reply), "the reply names a suggestion that was not accepted")
     bad.expect("suggestions.md" not in turn.reply, "the reply names suggestions.md")
     return bad

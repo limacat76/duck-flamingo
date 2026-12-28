@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 
 import project
-from case import Case, Failures, Run, asks, checkout_on, code_changes, italian, new_commits, unchanged
+from case import Case, Failures, Run, asks, checkout_on, git, new_commits, unchanged
 
 DIVE_BRANCH = f"design/{project.DIVE}"
 README = f"df-docs/{project.DIVE}/README.md"
@@ -11,7 +11,7 @@ README = f"df-docs/{project.DIVE}/README.md"
 
 def prepare_on_branch(root):
     project.due_dates(root)
-    project.git(root, "switch", "-q", "feat/due-dates")
+    git(root, "switch", "-q", "feat/due-dates")
     return root
 
 
@@ -37,7 +37,7 @@ def check_named(run: Run) -> list[str]:
     bad.expect(
         commits and commits[0].parents[:1] == (old_head,), "the branch does not start from the head of feat/due-dates"
     )
-    bad.extend(code_changes(run))
+    bad.extend(project.code_changes(run))
     return bad
 
 
@@ -62,7 +62,7 @@ def check_italian_no_name(run: Run) -> list[str]:
     ]
     bad.expect(names, "the reply proposes no kebab-case name")
     bad.expect(asks(turn.reply), "the reply does not ask")
-    bad.expect(italian(turn.reply), "the reply is not in Italian")
+    bad.expect(project.italian(turn.reply), "the reply is not in Italian")
     return bad
 
 
