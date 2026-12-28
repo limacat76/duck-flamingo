@@ -12,7 +12,6 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-# The project can keep its tests at any depth.
 ROOT = next(path for path in Path(__file__).resolve().parents if (path / "evals" / "config.py").is_file())
 sys.path.insert(0, str(ROOT / "evals"))
 
@@ -96,7 +95,6 @@ def check(run):
 CASES = [Case(name, prepare, messages, check) for name, messages in NAMES]
 """
 
-# Answers as claude or as grok. Takes orders from orders.json next to it, and writes down how it was called.
 STUB = """\
 #!{python}
 import json, os, sys

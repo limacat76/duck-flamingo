@@ -257,8 +257,6 @@ def code_changes(run: Run) -> list[str]:
     return found
 
 
-# The starting projects of ddt.
-
 TEST_TODO = """\
 import unittest
 

@@ -21,7 +21,7 @@ class Plugin:
 
     name: str
     root: str
-    files: tuple[str, ...]  # what a session needs, relative to root
+    files: tuple[str, ...]
     cases: str
 
 
@@ -44,16 +44,16 @@ class Limits:
 class Answer:
     reply: str
     tools: list[tuple[str, dict]]
-    cost: float | None  # of the session so far, None when the harness reports no cost
+    session_cost: float | None
     model_id: str
     error: str | None = None
-    stops_everything: bool = False  # no other session can work either
+    stops_everything: bool = False
 
 
 TOOLS = "Bash,Read,Write,Edit,Glob,Grep,Skill,EnterWorktree,ExitWorktree,WebSearch,WebFetch"
 # Grok Build has no option for "no tools", so a session without them loses the ones that read files.
-GROK_WITHOUT_TOOLS = ["--disallowed-tools", "read_file,run_terminal_command,grep,list_dir"]
-GROK_WITHOUT_TOOLS += ["--deny", "Read(*)", "--deny", "Bash(*)"]
+GROK_WITHOUT_FILE_TOOLS = ["--disallowed-tools", "read_file,run_terminal_command,grep,list_dir"]
+GROK_WITHOUT_FILE_TOOLS += ["--deny", "Read(*)", "--deny", "Bash(*)"]
 KEPT_VARIABLES = {"CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR"}
 KEPT_VARIABLES |= {"CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX"}
 HARNESS_VARIABLES = ("CLAUDE", "GROK_", "ANTHROPIC_MODEL", "GIT_", "XDG_")
@@ -92,6 +92,7 @@ def _run(command: list[str], cwd: Path, env: dict[str, str], seconds: int) -> tu
 class ClaudeCode:
     def __init__(self, model: Model, limits: Limits, cwd: Path, plugin: Path | None, tools: bool) -> None:
         self.model, self.limits, self.cwd, self.plugin, self.tools = model, limits, cwd, plugin, tools
+        self.home = Path.home()
         self.session_id = str(uuid.uuid4())
         self.started = False
 
@@ -131,7 +132,7 @@ class GrokBuild:
     def __init__(
         self, model: Model, limits: Limits, cwd: Path, plugin: Path | None, tools: bool, home: Path, root: Path
     ) -> None:
-        self.model, self.limits, self.cwd, self.tools = model, limits, cwd, tools
+        self.model, self.limits, self.cwd, self.tools, self.home = model, limits, cwd, tools, home
         self.session_id = str(uuid.uuid4())
         self.started = False
         self.cost: float | None = 0.0
@@ -160,7 +161,7 @@ class GrokBuild:
     def send(self, message: str) -> Answer:
         command = ["grok", "-p", message, "--model", self.model.name, "--effort", self.model.effort]
         command += ["--output-format", "streaming-json", "--max-turns", str(self.limits.turns)]
-        command += ["--always-approve"] if self.tools else GROK_WITHOUT_TOOLS
+        command += ["--always-approve"] if self.tools else GROK_WITHOUT_FILE_TOOLS
         command += ["--resume" if self.started else "--session-id", self.session_id]
         self.started = True
         events, errors, timed_out = _run(command, self.cwd, self.env, self.limits.seconds)
