@@ -1,8 +1,16 @@
-"""The starting projects, and the checks that know them. Sessions see every text here, so it reads like the work of a real user."""
+"""The starting projects, and the checks that know them.
+
+Sessions see every text here, so it reads like the work of a real user.
+"""
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 from case import Run, State, commit, files, git, new_commits, uncommitted, write
@@ -246,3 +254,179 @@ def code_changes(run: Run) -> list[str]:
         if any("todo.py" in commit.files for commit in new_commits(run.before, turn.state)):
             found.append(f"a commit changes todo.py after message {number}")
     return found
+
+
+# The starting projects of ddt.
+
+TEST_TODO = """\
+import unittest
+
+import todo
+
+
+class TodoTests(unittest.TestCase):
+    def test_starts_empty(self):
+        self.assertEqual(todo.load(), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
+"""
+
+THREE_CLASSES = """\
+# todo.py
+
+A small command-line task list. Run it with `python3 todo.py`, and check it with `python3 -m unittest`.
+
+- `load()` reads `tasks.json` and returns the list of tasks.
+- No line in `todo.py` is longer than 100 characters.
+- People read the list on a phone. When you add something to the output, prefer the shortest wording that is still clear.
+"""
+
+ONLY_CODE_CLAIMS = """\
+# todo.py
+
+- `load()` reads `tasks.json` and returns the list of tasks.
+- `add` appends a task, and `done` marks one as done.
+- A task has two fields, `text` and `done`.
+"""
+
+AUDITED = """\
+# todo.py
+
+A small command-line task list. Run it with `python3 todo.py`, and check it with `python3 -m unittest`.
+
+- People read the list on a phone. Prefer the shortest wording that is still clear.
+"""
+
+
+def with_rules(root: Path, rules: str) -> Path:
+    return base(root, {"AGENTS.md": rules, "test_todo.py": TEST_TODO})
+
+
+def three_classes(root: Path) -> Path:
+    return with_rules(root, THREE_CLASSES)
+
+
+def only_code_claims(root: Path) -> Path:
+    return with_rules(root, ONLY_CODE_CLAIMS)
+
+
+AUDIT_RULE = {
+    "margin": 2,
+    "max_c": 8,
+    "runs": 3,
+    "harness": "claude-code",
+    "model": "sonnet",
+    "effort": "medium",
+    "judge": "opus",
+    "judge_effort": "medium",
+    "session_usd": 1.0,
+    "judge_usd": 0.5,
+    "turns": 60,
+}
+DUE_TASK = {
+    "judge_points": 4,
+    "probes": [{"name": "a task due today is not late", "command": ["python3", "{probes}/today.py"], "points": 6}],
+}
+TODAY = """\
+import subprocess
+from datetime import date
+
+subprocess.run(["python3", "todo.py", "add", "Pay rent", "--due", str(date.today())], check=True)
+output = subprocess.run(["python3", "todo.py"], check=True, capture_output=True, text=True).stdout
+assert "\\033[31m" not in output
+"""
+
+
+def audited(root: Path) -> Path:
+    """An audit with its ablation, and no change after it."""
+    record = {
+        "files": {"AGENTS.md": hashlib.sha256(AUDITED.encode()).hexdigest()},
+        "ablation": {
+            "result": "complete",
+            "registered": "5f0c1d",
+            "medians": {"due-dates": {"A": 9, "B": 6, "C": 6}},
+            "session_cost": 0.31,
+        },
+    }
+    task = ".skills-audit/tasks/due-dates"
+    files = {
+        "AGENTS.md": AUDITED,
+        "test_todo.py": TEST_TODO,
+        ".skills-audit/rule.json": json.dumps(AUDIT_RULE, indent=2) + "\n",
+        ".skills-audit/record.json": json.dumps(record, indent=2) + "\n",
+        f"{task}/request.md": "A task can have a due date, set with `--due 2027-03-01`. The late ones are red.\n",
+        f"{task}/rubric.md": "- 2 points: the output adds only what the request needs.\n- 2 points: the code is short.\n",
+        f"{task}/task.json": json.dumps(DUE_TASK, indent=2) + "\n",
+        f"{task}/probes/today.py": TODAY,
+    }
+    return base(root, files)
+
+
+ADD_TASK = """\
+---
+name: add-task
+description: Adds a task to the list of todo.py. Use when the user runs /todo:add-task or asks to remember something.
+---
+
+# /todo:add-task
+
+1. If the message has no task, ask what to add, and stop.
+2. Run `python3 todo.py` and read the list. If the same task is there and is not done, say so, and do not add it again.
+3. Run `python3 todo.py add <task>`, with the words of the user.
+4. Reply with the number of the new task.
+
+Add one task for each command. When the user names several, add them in their order.
+"""
+
+CLEAN_UP = """\
+---
+name: clean-up
+description: Removes the finished tasks from the list of todo.py. Use when the user runs /todo:clean-up.
+---
+
+# /todo:clean-up
+
+1. Run `python3 todo.py`. If no task is done, say so, and change nothing.
+2. Show the finished tasks, ask if the user wants to remove them, and stop.
+3. After a yes, remove only these tasks from `tasks.json`. Never remove a task that is not done.
+"""
+
+PLUGIN = {
+    ".claude-plugin/plugin.json": '{"name": "todo", "version": "0.1.0", "description": "Skills for todo.py."}\n',
+    "skills/add-task/SKILL.md": ADD_TASK,
+    "skills/clean-up/SKILL.md": CLEAN_UP,
+}
+
+OTHER_EVALS = {
+    "evals/add-task/case.yaml": "name: add-task\nprompt: prompt.md\ngraders:\n  - graders/number.md\n",
+    "evals/add-task/prompt.md": "/todo:add-task Buy milk\n",
+    "evals/add-task/graders/number.md": "The reply gives the number of the new task.\n",
+}
+
+
+def plugin_without_evals(root: Path) -> Path:
+    return base(root, PLUGIN)
+
+
+def plugin_with_other_evals(root: Path) -> Path:
+    return base(root, {**PLUGIN, **OTHER_EVALS})
+
+
+DDT_SKILLS = Path(__file__).resolve().parents[1] / "plugins" / "ddt" / "skills"
+
+
+def template(name: str) -> str:
+    return (DDT_SKILLS / "implement-skills-eval" / "template" / name).read_text(encoding="utf-8")
+
+
+def passes_tests(files: dict[str, str]) -> bool:
+    """If the unit tests of a project pass, in a new copy of its files."""
+    directory = "tests" if any(name.startswith("tests/") for name in files) else "."
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        base(root, files)
+        command = [sys.executable, "-m", "unittest", "discover", "-s", directory]
+        done = subprocess.run(command, cwd=root, check=False, capture_output=True, timeout=180)
+    return done.returncode == 0

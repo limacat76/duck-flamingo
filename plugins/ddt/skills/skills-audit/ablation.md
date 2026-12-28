@@ -61,7 +61,7 @@ The three conditions differ only in the text under test, which is what is left a
 
 C is part of B, and B is part of A. An instruction about how to work is in A only. The protected rules are in all three.
 
-Write the files of each condition in `ddt-skills-audit/conditions/A/`, `B/`, and `C/`, with their paths from the root of the repository. The script takes the files of A out of the repository, and puts in the files of the condition. If `ddt-skills-audit/` does not exist, `ablation.py plan` creates it, with a `.gitignore` that keeps it out of git.
+Write the files of each condition in `ddt-skills-audit/conditions/A/`, `B/`, and `C/`, with their paths from the root of the repository. The script takes the files of A out of the repository, and puts in the files of the condition. If `ddt-skills-audit/` does not exist, create it first, with a `.gitignore` that contains only the line `*`.
 
 - Leave out the skills that the repository ships.
 - When the user named files or directories, a file outside them is the same in all three conditions, so leave it out too. Put a file in the conditions only if it is in what the user named.
