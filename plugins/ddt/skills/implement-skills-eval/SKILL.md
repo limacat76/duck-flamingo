@@ -1,6 +1,7 @@
 ---
 name: implement-skills-eval
-description: Checks if a repository of skills has evals, and implements them if it has none, with three cases for each skill and a runner that starts real agent sessions. Use when the user runs /ddt:implement-skills-eval or asks David's design tools to add evals to a skill or to a plugin with skills.
+description: Checks if a repository of skills has evals, and implements them if it has none, with three cases for each skill and a runner that starts real agent sessions. Use when the user runs /ddt:implement-skills-eval.
+disable-model-invocation: true
 ---
 
 # /ddt:implement-skills-eval

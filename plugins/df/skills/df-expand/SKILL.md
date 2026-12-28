@@ -1,6 +1,7 @@
 ---
 name: df-expand
-description: Opens a free chat to expand a concept before its design, where the agent suggests alternatives and details, also from web research, and the user accepts, refuses, or ignores them. Use when the user runs /df:df-expand or asks Duck Flamingo to expand a concept.
+description: Opens a free chat to expand a concept before its design, where the agent suggests alternatives and details, also from web research, and the user accepts, refuses, or ignores them. Use when the user runs /df:df-expand.
+disable-model-invocation: true
 ---
 
 # /df:df-expand

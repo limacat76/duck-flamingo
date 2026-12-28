@@ -24,10 +24,10 @@ Run steps 3 to 8 every time.
 
 End with a short summary in the chat: what changed, and all the [open points](../df-mode/SKILL.md#open-points). If you created a worktree, give its path and its branch. The summary covers only the design directory. Do not say which input you used, left out, or did not find.
 
-If there are no open points and the design has at least four thematic files, without counting `README.md` and `open-questions.md`, suggest `/df:df-review` in the last line of the summary. Write one sentence in the language of the chat:
+If there are no open points and the design has at least four thematic files, without counting `README.md` and `open-questions.md`, suggest `/df:df-review` in the last line of the summary. Write this line in the language of the chat:
 
 ```text
-There are no open points and the design has 5 files: if you want, `/df:df-review` looks for gaps and contradictions before the implementation.
+There are no open points and the design has 5 files. To look for gaps and contradictions before the implementation, type `/df:df-review`.
 ```
 
 Do not wait for an answer, and do not start the review yourself. Do not repeat the suggestion if the review already ran in this chat and no requirement has changed since then.

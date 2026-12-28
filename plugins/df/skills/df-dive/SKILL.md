@@ -1,6 +1,7 @@
 ---
 name: df-dive
-description: Opens a sub-design inside a Duck Flamingo design, on its own branch, to specify better a part that the agent did not understand. Use when the user runs /df:df-dive or asks Duck Flamingo to dive into one part of the design.
+description: Opens a sub-design inside a Duck Flamingo design, on its own branch, to specify better a part that the agent did not understand. Use when the user runs /df:df-dive.
+disable-model-invocation: true
 ---
 
 # /df:df-dive

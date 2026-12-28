@@ -1,6 +1,7 @@
 ---
 name: df-braindump
-description: Opens a free chat to collect ideas, by text or by voice, where the agent saves the user's words and asks three questions at a time that the user can ignore. Use when the user runs /df:df-braindump or asks Duck Flamingo for a braindump.
+description: Opens a free chat to collect ideas, by text or by voice, where the agent saves the user's words and asks three questions at a time that the user can ignore. Use when the user runs /df:df-braindump.
+disable-model-invocation: true
 ---
 
 # /df:df-braindump
