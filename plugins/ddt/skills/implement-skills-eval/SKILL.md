@@ -60,7 +60,7 @@ If the process was already there, write only the missing cases.
 
 If the user refused the sessions, skip the first two steps, and say that no session ran.
 
-1. Run each case once, with `python3 evals/run.py --case <name>`. Repeat `--case` to run all of them in one command. In Grok Build, add `--harness grok-build`.
+1. Run each case once, with `python3 evals/run.py --case <name>`. Repeat `--case` to run all of them in one command. In Grok Build, add `--harness grok-build`, also to `--rescore`.
 2. Read every reply in the saved runs, to find errors in the checks as well as in the skill. When a check is wrong, fix it, and check the saved runs again with `--rescore`, which starts no session. When a skill is wrong, report it, and do not fix it.
 3. Commit, and end with the result of each case, the failed checks, the cost, the branch, and the command to use after the next change to a skill.
 

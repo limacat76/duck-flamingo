@@ -1,10 +1,10 @@
-#!/usr/bin/env python3
 """The blinded ablation of /ddt:skills-audit. It holds the steps and the rules that are the same in every audit."""
 
 from __future__ import annotations
 
 import argparse
 import fcntl
+import glob
 import hashlib
 import importlib.util
 import json
@@ -43,10 +43,11 @@ OWNERS = "CBA"  # the first condition in this order runs for all the conditions 
 NOISE = ("__pycache__", ".DS_Store")
 PARALLEL = 3
 PROBE_SECONDS = 120
-TEXT_LIMIT = 90_000  # the judge gets its message as one argument of a command, and Linux allows 128 KB
+DIFF_BYTES, OUTPUT_BYTES = 90_000, 20_000  # the judge gets one argument of a command: Linux allows 128 KB
 BINARIES = {"claude-code": "claude", "grok-build": "grok"}
 SYSTEM = ("/usr", "/bin", "/sbin", "/opt", "/dev", "/etc", "/private/etc", "/proc", "/sys", "/System", "/Library")
 WORKTREE = re.compile(r"^\.claude/worktrees/[^/]+/")
+SEARCHES = ("grep", "rg", "find", "tree")
 SHELL_TOOLS = ("Bash", "run_terminal_command")
 PATH_KEYS = ("file_path", "path", "target_file", "target_directory", "notebook_path")
 RULE = {"margin": float, "max_c": float, "runs": int, "harness": str, "model": str, "effort": str, "judge": str}
@@ -112,12 +113,14 @@ def clean_env() -> dict[str, str]:
     return {name: value for name, value in os.environ.items() if not name.startswith("GIT_")}
 
 
-def git(cwd: Path, *args: str, isolated: bool = False, check: bool = True) -> bytes:
+def git(cwd: Path, *args: str, isolated: bool = False, check: bool = True, index: Path | None = None) -> bytes:
     """`isolated` is for the repositories of the sessions: no user settings."""
     env = clean_env()
+    if index:
+        env["GIT_INDEX_FILE"] = str(index)
     if isolated:
         env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull)
-    done = subprocess.run(["git", *args], cwd=cwd, env=env, capture_output=True)
+    done = subprocess.run(["git", *args], cwd=cwd, env=env, check=False, capture_output=True)
     if check and done.returncode:
         raise Stop(f"git {' '.join(args[:2])} failed: {done.stderr.decode(errors='replace').strip()[-200:]}")
     return done.stdout
@@ -158,6 +161,7 @@ class Setup:
     text: dict  # condition -> path -> ["file", content as latin-1] or ["link", target]
     registered: str
     id: str
+    start: str  # the commit that every session starts from, also when the repository has newer ones
 
     @property
     def under_test(self) -> list[str]:
@@ -202,6 +206,10 @@ def read_task(folder: Path) -> Task:
         texts[name] = path.read_text(encoding="utf-8").strip() if path.is_file() else ""
         if not texts[name]:
             raise Stop(f"{path}: missing or empty")
+    if texts["request.md"].startswith("-"):
+        raise Stop(
+            f"{folder / 'request.md'}: a request cannot start with '-', because the harness reads it as an option"
+        )
     path = folder / "task.json"
     data = read_json(path)
     judge, probes, artifacts = data.get("judge_points"), data.get("probes"), data.get("artifacts", [])
@@ -254,6 +262,10 @@ def registered_files(root: Path) -> list[Path]:
     return [record / "rule.json"] + sorted(path for path in tasks if not set(NOISE) & set(path.parts))
 
 
+def registration(root: Path) -> str:
+    return digest([[path.relative_to(root).as_posix(), file_digest(path)] for path in registered_files(root)])
+
+
 def load(root: Path) -> Setup:
     rule = read_rule(root)
     folder = root / RECORD_DIR / "tasks"
@@ -270,13 +282,11 @@ def load(root: Path) -> Setup:
         extra = sorted(set(text[small]) - set(text[large]))
         if extra:
             raise Stop(f"conditions/{small}/{extra[0]}: conditions/{large} does not have this file")
-    registered = digest([[p.relative_to(root).as_posix(), file_digest(p)] for p in registered_files(root)])
-    start = [
-        entry
-        for entry in paths_of(git(root, "ls-tree", "-r", "-z", "--full-tree", "HEAD"))
-        if entry.split("\t", 1)[1].split("/")[0] not in (RECORD_DIR, STORE) and entry.split("\t", 1)[1] not in text["A"]
-    ]
-    return Setup(root, rule, tasks, text, registered, digest([registered, text, start])[:12])
+    registered = registration(root)
+    name = digest([registered, text])[:12]
+    pinned = root / STORE / name / "start"
+    start = pinned.read_text().strip() if pinned.exists() else git(root, "rev-parse", "HEAD").decode().strip()
+    return Setup(root, rule, tasks, text, registered, name, start)
 
 
 def check_committed(root: Path) -> None:
@@ -284,8 +294,9 @@ def check_committed(root: Path) -> None:
     changed = git(root, "status", "--porcelain", "--untracked-files=all", "-z", "--", *spec)
     tracked = set(paths_of(git(root, "ls-files", "-z", "--", *spec)))
     loose = [entry[3:] for entry in paths_of(changed) if not set(NOISE) & set(Path(entry[3:]).parts)]
-    loose += [p.relative_to(root).as_posix() for p in registered_files(root)
-              if p.relative_to(root).as_posix() not in tracked]
+    loose += [
+        p.relative_to(root).as_posix() for p in registered_files(root) if p.relative_to(root).as_posix() not in tracked
+    ]
     if loose:
         raise Stop(f"{loose[0]} is not committed. Commit the tasks and rule.json before the first session")
 
@@ -304,8 +315,10 @@ def inside(repo: Path, name: str) -> Path:
 def build_start(setup: Setup, task: Task, condition: str, repo: Path) -> None:
     repo.mkdir()
     repo = repo.resolve()
-    archive = git(setup.root, "archive", "--format=tar", "HEAD")
-    subprocess.run(["tar", "-xf", "-", "-C", str(repo)], input=archive, check=True, capture_output=True)
+    index = repo.parent / "index"
+    git(setup.root, "read-tree", setup.start, index=index)
+    git(setup.root, "checkout-index", "-a", "-q", f"--prefix={repo}/", index=index)
+    index.unlink()
     # The second one has the conditions, when somebody committed it before its .gitignore existed.
     for folder in (RECORD_DIR, STORE):
         shutil.rmtree(repo / folder, ignore_errors=True)
@@ -358,7 +371,7 @@ def snapshot(gitdir: Path, repo: Path) -> str:
 def final_checkout(repo: Path) -> Path:
     """The last linked worktree when the session made one, because its work is there."""
     listed = git(repo, "worktree", "list", "--porcelain", isolated=True, check=False).decode(errors="replace")
-    paths = [Path(line[len("worktree "):]) for line in listed.splitlines() if line.startswith("worktree ")]
+    paths = [Path(line[len("worktree ") :]) for line in listed.splitlines() if line.startswith("worktree ")]
     return next((path for path in reversed(paths) if path.is_dir()), repo)
 
 
@@ -436,6 +449,15 @@ class Reads:
         path = self.resolve(word, base)
         if path is None:
             return
+        if any(c in word for c in "*?["):
+            temporary = {os.path.realpath(folder) for folder in (tempfile.gettempdir(), "/tmp")}
+            if path in temporary and path not in self.leaks:  # the other sessions work there
+                self.leaks.append(path)
+            pattern = os.path.join(glob.escape(base), word)
+            for name in glob.glob(pattern, recursive=True) if opens and within(path, str(self.repo)) else []:
+                self.look(glob.escape(name) if any(c in name for c in "*?[") else name, base, tool)
+            if within(path, str(self.repo)):
+                return
         if within(path, str(self.repo)):
             name = WORKTREE.sub("", os.path.relpath(path, self.repo))
             if opens and name in self.present and os.path.isfile(path):
@@ -458,8 +480,12 @@ class Reads:
                 self.open(name, "Skill")
 
     def shell(self, command: str, tool: str) -> None:
-        base, previous = str(self.repo), ""
+        base, previous, program = str(self.repo), "", ""
         for word in shell_words(command):
+            if previous in ("", ";", "&&", "||", "|", "&", "("):
+                program = word
+            if word == "/" and program in SEARCHES:
+                self.leaks.append(word)
             if previous in (">", ">>", "&>", ">|", "tee"):
                 self.written.add(self.resolve(word, base))
             else:
@@ -550,8 +576,13 @@ def run_command(command: list[str], cwd: Path) -> tuple[int | None, str]:
     """The exit code (None after the time limit) and the output of a probe or of an artifact."""
     try:
         process = subprocess.Popen(
-            command, cwd=cwd, env=clean_env(), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT, start_new_session=True,
+            command,
+            cwd=cwd,
+            env=clean_env(),
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
         )
     except OSError as error:
         return 127, str(error)
@@ -583,8 +614,9 @@ def measure(setup: Setup, task: Task, path: Path, workspaces: set) -> None:
         results = []
         for number, probe in enumerate(task.probes):
             code, output = run(probe["command"], number)
-            results.append({"name": probe["name"], "points": probe["points"], "passed": code == 0,
-                            "output": output[-2000:]})
+            results.append(
+                {"name": probe["name"], "points": probe["points"], "passed": code == 0, "output": output[-2000:]}
+            )
         artifacts = []
         for number, command in enumerate(task.artifacts, len(task.probes)):
             _, output = run(command, number)
@@ -597,6 +629,17 @@ def measure(setup: Setup, task: Task, path: Path, workspaces: set) -> None:
 
 
 # What is saved, and the money
+
+
+def unfinished(root: Path) -> list[str]:
+    """The ablations that started and have no result yet. The maximum that the user agreed to covers all of them."""
+    path = root / STORE / "unfinished"
+    return path.read_text().split() if path.exists() else []
+
+
+def spent_before(setup: Setup) -> float:
+    stores = [setup.root / STORE / name for name in {setup.id, *unfinished(setup.root)}]
+    return sum(read_json(path)["cost"] for store in stores for path in store.glob("*/*.json"))
 
 
 def saved(setup: Setup, kind: str) -> list[tuple[Path, dict]]:
@@ -654,7 +697,7 @@ class Money:
     def __init__(self, setup: Setup, maximum: float, given: float | None) -> None:
         rule = setup.rule
         self.maximum, self.rule = maximum, rule
-        self.spent = sum(r["cost"] for _, r in saved(setup, "sessions") + saved(setup, "grades"))
+        self.spent = spent_before(setup)
         self.reserved = 0.0
         estimate = session_estimate(setup.root, rule, setup.registered, given)
         self.session = None if estimate is None else estimate[0]
@@ -765,14 +808,22 @@ def run_sessions(setup: Setup, money: Money, slots: list, workspaces: set) -> No
                 measure(setup, task, path, workspaces)
 
 
+def cut(text: str, most: int) -> str:
+    """Text that fits in an argument of a command, which cannot have a NUL."""
+    data = text.replace("\0", "").encode(errors="replace")
+    return data.decode() if len(data) <= most else data[:most].decode(errors="ignore") + "\n[the rest is cut]"
+
+
 def judge_message(task: Task, record: dict) -> str:
-    artifacts = "\n".join(f"$ {a['command']}\n{a['output']}" for a in record["artifacts"])
-    diff = record["diff"]
-    if len(diff) > TEXT_LIMIT:
-        diff = diff[:TEXT_LIMIT] + "\n[the rest of the change is cut]"
+    artifacts = cut("\n".join(f"$ {a['command']}\n{a['output']}" for a in record["artifacts"]), OUTPUT_BYTES)
+    diff = cut(record["diff"], DIFF_BYTES)
     return JUDGE_MESSAGE.format(
-        label=record["label"], request=task.request, rubric=task.rubric, diff=diff or "(no change)",
-        artifacts=artifacts or "(none)", most=task.judge_points,
+        label=record["label"],
+        request=task.request,
+        rubric=task.rubric,
+        diff=diff or "(no change)",
+        artifacts=artifacts or "(none)",
+        most=task.judge_points,
     )
 
 
@@ -799,8 +850,11 @@ def ask_judge(setup: Setup, task: Task, record: dict, path: Path, estimate: floa
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     entry.update(
-        state="done", cost=estimate if answer.cost is None else answer.cost, estimated=answer.cost is None,
-        reply=answer.reply, error=answer.error,
+        state="done",
+        cost=estimate if answer.cost is None else answer.cost,
+        estimated=answer.cost is None,
+        reply=answer.reply,
+        error=answer.error,
     )
     found = None if answer.error else points_in(answer.reply, task.judge_points)
     if found:
@@ -928,7 +982,8 @@ def scorecard(setup: Setup) -> dict:
         "keep": None,
         "effects": [],
         "unopened": [
-            name for name, (kind, _) in sorted(setup.text["A"].items())
+            name
+            for name, (kind, _) in sorted(setup.text["A"].items())
             if kind == "file" and not any(name in r["opened"] for r in valid_records)
         ],
         "cost": round(total, 4),
@@ -959,8 +1014,10 @@ def show(card: dict) -> None:
         median = "-" if row["median"] is None else f"{row['median']:g}"
         cost = f"same as {row['same_as']}" if "same_as" in row else f"${row['cost']:.2f}"
         probes = row["probes"] if row["scores"] else "-"
-        print(f"{row['task']:<{width}}  {row['condition']:<4}  {scores:<10} {median:<6}  {probes:<6}  "
-              f"{row['bytes']:<8}  {cost}")
+        print(
+            f"{row['task']:<{width}}  {row['condition']:<4}  {scores:<10} {median:<6}  {probes:<6}  "
+            f"{row['bytes']:<8}  {cost}"
+        )
         for note in row["stopped"]:
             print(f"{'':<{width}}        {note}")
     print()
@@ -989,7 +1046,7 @@ def text_files(root: Path) -> list[str]:
         for path in paths_of(git(root, "ls-files", "-z"))
         if path.lower().endswith((".md", ".mdc"))
         and path not in ignored
-        and Path(path).name != "README.md"
+        and path != "README.md"
         and path.split("/")[0] not in ("df-docs", RECORD_DIR, STORE)
         and (root / path).is_file()
     ]
@@ -1011,7 +1068,8 @@ def status(root: Path, args: argparse.Namespace) -> None:
     path = root / RECORD_DIR / "record.json"
     record = read_json(path) if path.exists() else {}
     hashes, last = record.get("files", {}), record.get("ablation", {})
-    names = [relative(root, name) for name in args.files] if args.files else text_files(root)
+    known = {name for name in hashes if (root / name).is_file()}
+    names = [relative(root, name) for name in args.files] if args.files else sorted({*text_files(root), *known})
     total, changes = 0, 0
     for name in names:
         size = (root / name).stat().st_size
@@ -1026,8 +1084,11 @@ def status(root: Path, args: argparse.Namespace) -> None:
     rule = root / RECORD_DIR / "rule.json"
     limit = read_json(rule).get("max_c", 8) if rule.exists() else 8
     idle = sorted(task for task, medians in last.get("medians", {}).items() if medians.get("C", 0) > limit)
+    registered = last.get("registered")
+    other_rule = registered is not None and (not rule.exists() or registration(root) != registered)
     print(
-        f"changed: {'yes' if changes or gone else 'no'}; last ablation declined: "
+        f"changed: {'yes' if changes or gone else 'no'}; "
+        f"tasks or rule changed: {'yes' if other_rule else 'no'}; last ablation declined: "
         f"{'yes' if last.get('result') == 'declined' else 'no'}; tasks that did not count: {', '.join(idle) or 'none'}"
     )
 
@@ -1053,8 +1114,10 @@ def plan(root: Path, args: argparse.Namespace) -> None:
         f"wins by at least {margin} points in a counted task and loses by {margin} or more in none. "
         "B against C, then A against the winner."
     )
-    print(f"models: {rule['harness']}, sessions {rule['model']} ({rule['effort']}), "
-          f"judge {rule['judge']} ({rule['judge_effort']}), {rule['runs']} runs")
+    print(
+        f"models: {rule['harness']}, sessions {rule['model']} ({rule['effort']}), "
+        f"judge {rule['judge']} ({rule['judge_effort']}), {rule['runs']} runs"
+    )
     for condition in "ABC":
         same = setup.owner(condition)
         note = f", the same text as {same}: not run" if same != condition else ""
@@ -1066,17 +1129,23 @@ def plan(root: Path, args: argparse.Namespace) -> None:
     print(f"  one judge reply ${judge[0]:.2f}: {judge[1]}")
     if rule["harness"] == "claude-code":
         maximum = count * (rule["session_usd"] + rule["judge_usd"])
-        print(f"maximum cost: ${maximum:.2f} ({count} sessions at ${rule['session_usd']:.2f}, "
-              f"{count} replies at ${rule['judge_usd']:.2f})")
+        print(
+            f"maximum cost: ${maximum:.2f} ({count} sessions at ${rule['session_usd']:.2f}, "
+            f"{count} replies at ${rule['judge_usd']:.2f})"
+        )
     else:
-        print(f"maximum cost: Grok Build has no cost limit for one session ({rule['turns']} turns). "
-              "run starts nothing more when the estimates reach --max-cost")
+        print(
+            f"maximum cost: Grok Build has no cost limit for one session ({rule['turns']} turns). "
+            "run starts nothing more when the estimates reach --max-cost"
+        )
     sessions, replies = saved(setup, "sessions"), saved(setup, "grades")
-    if sessions:
+    spent = spent_before(setup)
+    if spent:
         done = sum(valid(r) for _, r in sessions), sum("points" in r for _, r in replies)
-        spent = sum(r["cost"] for _, r in sessions + replies)
-        print(f"already spent on this ablation: ${spent:.2f}, and --max-cost covers it too. "
-              f"Saved and not run again: {done[0]} sessions, {done[1]} judge replies")
+        print(
+            f"already spent, also on an ablation without a result: ${spent:.2f}. --max-cost covers it too. "
+            f"Saved and not run again: {done[0]} sessions, {done[1]} judge replies"
+        )
     try:
         check_committed(root)
     except Stop as warning:
@@ -1094,6 +1163,9 @@ def run(root: Path, args: argparse.Namespace) -> None:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
             raise Stop("another run of this ablation is going on") from None
+        write_text(setup.store / "start", setup.start + "\n")
+        names = unfinished(root)
+        write_text(root / STORE / "unfinished", "\n".join(dict.fromkeys([*names, setup.id])) + "\n")
         try:
             run_ablation(setup, Money(setup, args.max_cost, args.session_cost))
         except Stop as reason:
@@ -1101,6 +1173,7 @@ def run(root: Path, args: argparse.Namespace) -> None:
         card = scorecard(setup)
         write_json(setup.store / "scorecard.json", card)
         write_text(root / STORE / "last", setup.id + "\n")
+        (root / STORE / "unfinished").unlink()
     show(card)
 
 
@@ -1110,6 +1183,9 @@ def record(root: Path, args: argparse.Namespace) -> None:
     pointer = root / STORE / "last"
     if args.declined or args.none:
         ablation = {"result": "declined" if args.declined else "none"}
+        (root / STORE / "unfinished").unlink(missing_ok=True)
+    elif unfinished(root):
+        raise Stop("the last ablation has no result yet: finish it with run, or use --declined")
     elif pointer.exists():
         card = read_json(root / STORE / pointer.read_text().strip() / "scorecard.json")
         ablation = {key: card[key] for key in ("result", "registered", "medians", "session_cost")}

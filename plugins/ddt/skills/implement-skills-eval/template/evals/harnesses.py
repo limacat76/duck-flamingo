@@ -55,6 +55,7 @@ TOOLS = "Bash,Read,Write,Edit,Glob,Grep,Skill,EnterWorktree,ExitWorktree,WebSear
 GROK_WITHOUT_TOOLS = ["--disallowed-tools", "read_file,run_terminal_command,grep,list_dir"]
 GROK_WITHOUT_TOOLS += ["--deny", "Read(*)", "--deny", "Bash(*)"]
 KEPT_VARIABLES = {"CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR"}
+KEPT_VARIABLES |= {"CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX"}
 HARNESS_VARIABLES = ("CLAUDE", "GROK_", "ANTHROPIC_MODEL", "GIT_", "XDG_")
 LIMIT_REPLY = re.compile(r"\s*(You['’]ve hit your .{0,40}limit|API Error)")
 

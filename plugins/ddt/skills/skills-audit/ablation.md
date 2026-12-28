@@ -61,7 +61,7 @@ The three conditions differ only in the text under test, which is what is left a
 
 C is part of B, and B is part of A. An instruction about how to work is in A only. The protected rules are in all three.
 
-Write the files of each condition in `ddt-skills-audit/conditions/A/`, `B/`, and `C/`, with their paths from the root of the repository. The script takes the files of A out of the repository, and puts in the files of the condition. If `ddt-skills-audit/` does not exist, create it first, with a `.gitignore` that contains only the line `*`.
+Write the files of each condition in `ddt-skills-audit/conditions/A/`, `B/`, and `C/`, with their paths from the root of the repository. The script takes the files of A out of the repository, and puts in the files of the condition. If `ddt-skills-audit/` does not exist, create it first, with a `.gitignore` that contains only the line `*`. The directory `ddt-skills-audit/conditions/` holds only copies. If it has files from an earlier audit, delete it first, by its literal path.
 
 - Leave out the skills that the repository ships.
 - When the user named files or directories, a file outside them is the same in all three conditions, so leave it out too. Put a file in the conditions only if it is in what the user named.
@@ -78,7 +78,9 @@ Write the files of each condition in `ddt-skills-audit/conditions/A/`, `B/`, and
 
 Run `ablation.py run --max-cost <usd>` with the maximum cost that the user agreed to. Give `--session-cost` again if `plan` needed it. The command can take an hour, so run it in the background.
 
-After a usage limit or an API error, it starts no more sessions. Tell the user. The same command later runs only the missing ones.
+After a usage limit or an API error, it starts no more sessions. Tell the user. The same command later runs only the missing ones, from the same commit, also when the repository has newer ones. Do not change the text, the tasks, or the rule before it is complete. The maximum covers what the interrupted sessions cost.
+
+A session that reads a file outside its repository is not valid, and runs again once. After the second time, the script stops and names the file. The task sends agents out of the repository, so tell the user, and choose: replace the task and ask for a new yes, or go to the report without a result, with `record --declined`.
 
 ## 6. Read the scorecard
 
@@ -86,7 +88,7 @@ The script prints the three scores and the median of each task and condition, th
 
 - **A set fails the rule.** Delete its text in the step for the [report](SKILL.md#4-report), except the protected rules.
 - **Inconclusive.** No task counts, because the agents did well without the text. The remaining text stays, and the report says so. The next audit needs harder tasks.
-- **Files that no session opened.** The list leaves out the text that was only in the system prompt, such as `AGENTS.md`. In the report, say which files a session opened and which ones the harness loaded by itself.
+- **Files that no session opened.** The list leaves out the text that was only in the system prompt, such as `AGENTS.md`. A search over a directory does not count as opening its files. In the report, say which files a session opened and which ones the harness loaded by itself.
 - **Failures that repeat.** Read the diffs in `ddt-skills-audit/`. When several sessions make the same error, write a test or a lint for it.
 
 Do not run it again to get a better result. Do not keep a text that fails because it looks useful.

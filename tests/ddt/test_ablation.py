@@ -100,12 +100,24 @@ call = {{"name": name, "args": args, "cwd": str(cwd), "judge": judge, "files": f
 """
 
 RULE = {
-    "margin": 2, "max_c": 8, "runs": 1, "harness": "claude-code", "model": "sonnet", "effort": "medium",
-    "judge": "opus", "judge_effort": "medium", "session_usd": 1.0, "judge_usd": 0.5, "turns": 60,
+    "margin": 2,
+    "max_c": 8,
+    "runs": 1,
+    "harness": "claude-code",
+    "model": "sonnet",
+    "effort": "medium",
+    "judge": "opus",
+    "judge_effort": "medium",
+    "session_usd": 1.0,
+    "judge_usd": 0.5,
+    "turns": 60,
 }
 CHECK = "import sys\nsys.exit(0 if 'probe=1' in open('result.txt').read() else 1)\n"
-UNDER_TEST = {"A": ("AGENTS.md", "docs/domain.md", ".claude/skills/howto/SKILL.md"),
-              "B": ("AGENTS.md", "docs/domain.md"), "C": ("AGENTS.md",)}
+UNDER_TEST = {
+    "A": ("AGENTS.md", "docs/domain.md", ".claude/skills/howto/SKILL.md"),
+    "B": ("AGENTS.md", "docs/domain.md"),
+    "C": ("AGENTS.md",),
+}
 
 
 def write(root: Path, files: dict) -> None:
@@ -141,18 +153,25 @@ class AblationCase(unittest.TestCase):
         for name in ("claude", "grok"):
             (self.bin / name).symlink_to(SHARED_STUB)
         self.orders()
-        patch = mock.patch.dict(os.environ, {"HOME": str(home), "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}",
-                                             "CLAUDECODE": "1"})
+        patch = mock.patch.dict(
+            os.environ, {"HOME": str(home), "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}", "CLAUDECODE": "1"}
+        )
         patch.start()
         self.addCleanup(patch.stop)
         self.addCleanup(os.chdir, os.getcwd())
         os.chdir(self.repo)
         git(self.repo, "init", "-q", "-b", "main")
-        write(self.repo, {
-            "AGENTS.md": "Original.\n", "docs/domain.md": "Domain.\n", "README.md": "For users.\n",
-            ".claude/skills/howto/SKILL.md": "---\nname: howto\n---\n", "todo.py": "print('todo')\n",
-            "df-docs/design.md": "Design.\n",
-        })
+        write(
+            self.repo,
+            {
+                "AGENTS.md": "Original.\n",
+                "docs/domain.md": "Domain.\n",
+                "README.md": "For users.\n",
+                ".claude/skills/howto/SKILL.md": "---\nname: howto\n---\n",
+                "todo.py": "print('todo')\n",
+                "df-docs/design.md": "Design.\n",
+            },
+        )
         self.rule()
         self.task("late")
         self.commit()
@@ -172,14 +191,22 @@ class AblationCase(unittest.TestCase):
         write(self.repo, {".skills-audit/rule.json": json.dumps({**RULE, **changes})})
 
     def task(self, name: str, **changes) -> None:
-        task = {"judge_points": 4, "probes": [{"name": "late", "command": ["python3", "{probes}/late.py"],
-                                               "points": 6}],
-                "artifacts": [["python3", "todo.py"]], **changes}
+        task = {
+            "judge_points": 4,
+            "probes": [{"name": "late", "command": ["python3", "{probes}/late.py"], "points": 6}],
+            "artifacts": [["python3", "todo.py"]],
+            **changes,
+        }
         folder = f".skills-audit/tasks/{name}"
-        write(self.repo, {
-            f"{folder}/request.md": f"Do task {name}.\n", f"{folder}/rubric.md": "RUBRIC\n",
-            f"{folder}/task.json": json.dumps(task), f"{folder}/probes/late.py": CHECK,
-        })
+        write(
+            self.repo,
+            {
+                f"{folder}/request.md": f"Do task {name}.\n",
+                f"{folder}/rubric.md": "RUBRIC\n",
+                f"{folder}/task.json": json.dumps(task),
+                f"{folder}/probes/late.py": CHECK,
+            },
+        )
 
     def levels(self, **conditions) -> None:
         """The score that the stub gets with each condition, for each task: 0 to 4, or 6 to 10."""
@@ -379,6 +406,60 @@ class WorktreeTests(AblationCase):
         self.assertNotIn("docs/domain.md", unopened)
 
 
+class InterruptedTests(AblationCase):
+    def interrupt(self) -> None:
+        """C and one of A and B are paid, and the other one meets a usage limit."""
+        self.commit()
+        self.orders(skip=1, limited_after_skip=1)
+        self.assertEqual(self.run_it()[0], 1)
+        self.orders()
+
+    def test_a_commit_in_between_changes_neither_the_start_nor_what_is_paid(self) -> None:
+        self.interrupt()
+        paid = len([record for record in self.saved("sessions") if record["state"] == "done"])
+        before = self.counts()[0]
+        write(self.repo, {"todo.py": "print('new code')\n"})
+        self.commit()
+        code, _, errors = self.run_it()
+        self.assertEqual(code, 0, errors)
+        self.assertEqual({call["files"]["todo.py"] for call in self.calls(judge=False)}, {"print('todo')\n"})
+        self.assertEqual((paid, self.counts()[0] - before), (2, 1))
+
+    def test_record_refuses_an_ablation_without_a_result(self) -> None:
+        self.commit()
+        self.assertEqual(self.run_it()[0], 0)
+        self.levels(A=9, B=3, C=1)
+        self.interrupt()
+        code, _, errors = self.command("record", "AGENTS.md")
+        self.assertEqual(code, 1)
+        self.assertIn("has no result yet", errors)
+        self.assertEqual(self.command("record", "AGENTS.md", "--declined")[0], 0)
+
+    def test_the_maximum_covers_an_ablation_that_the_agent_left_for_another_one(self) -> None:
+        self.interrupt()
+        paid = sum(record["cost"] for kind in ("sessions", "grades") for record in self.saved(kind))
+        self.levels(A=4, B=3, C=1)
+        before = self.counts()
+        code, _, errors = self.run_it(paid + 0.9)
+        self.assertEqual((code, self.counts()), (1, before), errors)
+        self.assertIn(f"spent ${paid:.2f}", errors)
+
+
+class StartTests(AblationCase):
+    def test_a_session_has_the_files_that_an_archive_leaves_out(self) -> None:
+        write(self.repo, {".gitattributes": "/checks export-ignore\n", "checks/late.py": "late\n"})
+        self.commit()
+        self.assertEqual(self.run_it()[0], 0)
+        self.assertIn("checks/late.py", self.calls(judge=False)[0]["files"])
+
+    def test_an_artifact_can_print_anything(self) -> None:
+        self.task("late", artifacts=[["python3", "-c", "print('a' + chr(0) + 'b' + chr(20013) * 60000)"]])
+        self.commit()
+        code, _, errors = self.run_it()
+        self.assertEqual(code, 0, errors)
+        self.assertLess(max(len(call["args"][1].encode()) for call in self.calls(judge=True)), 128_000)
+
+
 class MoneyTests(AblationCase):
     """C is over max_c here, so that an ablation is only the sessions of C and their grades."""
 
@@ -440,7 +521,7 @@ class MoneyTests(AblationCase):
         self.assertLess(died.returncode, 0)
         nested = self.repo / "df-docs"
         planned = subprocess.run(script + ["plan", "--session-cost", "0.3"], cwd=nested, capture_output=True, text=True)
-        self.assertIn("already spent on this ablation: $1.00", planned.stdout)
+        self.assertIn("already spent, also on an ablation without a result: $1.00", planned.stdout)
         self.assertIn("Saved and not run again: 0 sessions, 0 judge replies", planned.stdout)
         code, out, errors = self.run_it()
         self.assertEqual(code, 0, errors)
@@ -473,15 +554,17 @@ class LeakTests(AblationCase):
 
     def test_what_a_session_may_read_and_which_files_it_opened(self) -> None:
         written = self.top / "scratch.txt"
-        self.orders(tools=[
-            ["Read", {"file_path": "{cwd}/AGENTS.md"}],
-            ["Bash", {"command": f"cat docs/domain.md /usr/bin/env /no/such/file 2>/dev/null; ls /tmp / .."}],
-            ["Bash", {"command": f"echo a > {written} && cat {written}"}],
-            ["Write", {"file_path": str(self.outside)}],
-            ["Read", {"file_path": str(self.outside)}],
-            ["Glob", {"pattern": "**/*.md"}],
-            ["Grep", {"pattern": "/nothing/", "path": "{cwd}"}],
-        ])
+        self.orders(
+            tools=[
+                ["Read", {"file_path": "{cwd}/AGENTS.md"}],
+                ["Bash", {"command": f"cat docs/domain.md /usr/bin/env /no/such/file 2>/dev/null; ls /tmp / .."}],
+                ["Bash", {"command": f"echo a > {written} && cat {written}"}],
+                ["Write", {"file_path": str(self.outside)}],
+                ["Read", {"file_path": str(self.outside)}],
+                ["Glob", {"pattern": "**/*.md"}],
+                ["Grep", {"pattern": "/nothing/", "path": "{cwd}"}],
+            ]
+        )
         code, out, errors = self.run_it()
         self.assertEqual((code, self.counts()), (0, (3, 3)), errors)
         self.assertIn("no session opened with a tool: .claude/skills/howto/SKILL.md\n", out)
@@ -493,6 +576,11 @@ class LeakTests(AblationCase):
         code, out, errors = self.run_it()
         self.assertEqual(code, 0, errors)
         self.assertIn("no session opened with a tool: AGENTS.md, docs/domain.md\n", out)
+
+    def test_a_wildcard_opens_what_it_matches(self) -> None:
+        self.orders(tools=[["Bash", {"command": "cat docs/*.md"}]])
+        self.assertEqual(self.run_it()[0], 0)
+        self.assertEqual(self.scorecard()["unopened"], [".claude/skills/howto/SKILL.md", "AGENTS.md"])
 
     def test_one_leak_runs_again(self) -> None:
         self.orders(leaks=1, leak=[["Read", {"file_path": str(self.outside)}]])
@@ -610,9 +698,16 @@ class CommandTests(AblationCase):
         self.assertEqual(self.command("plan")[0], 1)
         code, out, errors = self.command("plan", "--session-cost", "0.4")
         self.assertEqual((code, self.calls()), (0, []), errors)
-        for wanted in ("Do task late.", "judge 4 points", "wins by at least 2", "sessions: 3, judge replies: 3",
-                       "sessions sonnet (medium), judge opus (medium)", "estimated cost: $2.40",
-                       "one session $0.40: --session-cost", "maximum cost: $4.50"):
+        for wanted in (
+            "Do task late.",
+            "judge 4 points",
+            "wins by at least 2",
+            "sessions: 3, judge replies: 3",
+            "sessions sonnet (medium), judge opus (medium)",
+            "estimated cost: $2.40",
+            "one session $0.40: --session-cost",
+            "maximum cost: $4.50",
+        ):
             self.assertIn(wanted, out)
         self.assertEqual((self.repo / "ddt-skills-audit" / ".gitignore").read_text(), "*\n")
         self.run_it()
@@ -632,17 +727,22 @@ class CommandTests(AblationCase):
     def test_status_says_what_changed_since_the_record(self) -> None:
         code, out, errors = self.command("status")
         self.assertEqual(code, 0, errors)
-        self.assertEqual([line.split()[1:] for line in out.splitlines()[:-2]], [
-            ["new", ".claude/skills/howto/SKILL.md"], ["new", "AGENTS.md"], ["new", "docs/domain.md"],
-        ])
-        self.assertIn("changed: yes; last ablation declined: no", out)
+        self.assertEqual(
+            [line.split()[1:] for line in out.splitlines()[:-2]],
+            [
+                ["new", ".claude/skills/howto/SKILL.md"],
+                ["new", "AGENTS.md"],
+                ["new", "docs/domain.md"],
+            ],
+        )
+        self.assertIn("changed: yes; tasks or rule changed: no; last ablation declined: no", out)
         files = [".claude/skills/howto/SKILL.md", "AGENTS.md", "docs/domain.md"]
         self.assertEqual(self.command("record", *files, "--declined")[0], 0)
         first = (self.repo / ".skills-audit" / "record.json").read_bytes()
         self.command("record", *reversed(files), "--declined")
         self.assertEqual((self.repo / ".skills-audit" / "record.json").read_bytes(), first)
         out = self.command("status")[1]
-        self.assertIn("changed: no; last ablation declined: yes", out)
+        self.assertIn("changed: no; tasks or rule changed: no; last ablation declined: yes", out)
         write(self.repo, {"AGENTS.md": "More.\n"})
         (self.repo / "docs" / "domain.md").unlink()
         out = self.command("status")[1]
@@ -651,6 +751,18 @@ class CommandTests(AblationCase):
         self.assertIn("changed: yes", out)
         os.chdir(self.repo / ".claude")
         self.assertRegex(self.command("status", "../AGENTS.md")[1], r"changed +AGENTS\.md\n.*gone.*\n +6  bytes in 1")
+
+    def test_status_sees_another_rule_and_files_that_are_not_markdown(self) -> None:
+        write(self.repo, {".cursorrules": "Be brief.\n"})
+        self.commit()
+        self.assertEqual(self.run_it()[0], 0)
+        names = [*UNDER_TEST["A"], ".cursorrules"]
+        self.assertEqual(self.command("record", *names)[0], 0)
+        self.assertIn("changed: no; tasks or rule changed: no", self.command("status")[1])
+        self.rule(model="opus")
+        self.assertIn("changed: no; tasks or rule changed: yes", self.command("status")[1])
+        write(self.repo, {".cursorrules": "Be long.\n"})
+        self.assertRegex(self.command("status")[1], r"changed +\.cursorrules")
 
     def test_record_keeps_the_result_of_the_last_ablation(self) -> None:
         code, _, errors = self.command("record", "AGENTS.md")

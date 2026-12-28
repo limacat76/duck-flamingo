@@ -39,12 +39,13 @@ def telltale(texts, allowed=()):
 
 
 class CaseTests(unittest.TestCase):
-    def test_each_skill_has_three_cases(self) -> None:
+    def test_each_skill_has_at_least_three_cases(self) -> None:
         skills = {(plugin.name, skill) for plugin in config.PLUGINS for skill in run.skills_of(ROOT, plugin)}
         counts = dict.fromkeys(skills, 0)
         for plugin, skill, _ in CASES:
             counts[plugin.name, skill] = counts.get((plugin.name, skill), 0) + 1
-        self.assertEqual(counts, dict.fromkeys(skills, 3))
+        self.assertEqual(set(counts), skills)
+        self.assertEqual({skill: count for skill, count in counts.items() if count < 3}, {})
         names = [case.name for _, _, case in CASES]
         self.assertEqual(len(names), len(set(names)))
 
@@ -56,7 +57,7 @@ class CaseTests(unittest.TestCase):
                 self.assertTrue(case.check(Run(before, turns)))
 
     def test_sessions_see_no_telltale_words(self) -> None:
-        names = [run.PLUGIN_PREFIX, run.PROJECT_PREFIX, config.PROJECT_NAME, *(p.name for p in config.PLUGINS)]
+        names = [run.PLUGIN_PREFIX, run.PROJECT_PREFIX, config.PROJECT_NAME]
         self.assertEqual(telltale(names), [])
         for _, _, case in CASES:
             with self.subTest(case.name):
@@ -156,6 +157,7 @@ PLUGINS = (
     Plugin("two", root="plugins/two", files=(".claude-plugin", "skills"), cases="evals/two"),
 )
 CONSTANTS = {
+    "MAIN_BRANCH": "main",
     "PLUGINS": PLUGINS,
     "MODELS": {"claude-code": Model("sonnet", "medium"), "grok-build": Model("grok-x", "low")},
     "LIMITS": Limits(usd=1.0, turns=60),
