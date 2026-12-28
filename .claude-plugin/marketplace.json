@@ -1,14 +1,19 @@
 {
   "name": "duck-flamingo",
-  "description": "Design and feedback cycle: the agent writes the design, you review it, and the agent updates it until it is ready to implement.",
+  "description": "Two plugins: df (Duck Flamingo), a design and feedback cycle, and ddt (David's design tools), the skills that refactor and maintain your repo.",
   "owner": {
     "name": "limacat76"
   },
   "plugins": [
     {
       "name": "df",
-      "source": "./",
+      "source": "./plugins/df",
       "description": "Design and feedback cycle: the agent writes the design, you review it, and the agent updates it until it is ready to implement."
+    },
+    {
+      "name": "ddt",
+      "source": "./plugins/ddt",
+      "description": "David's design tools: the home of the skills that refactor and maintain your repo."
     }
   ]
 }

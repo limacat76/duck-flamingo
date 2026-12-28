@@ -1,0 +1,9 @@
+{
+  "name": "ddt",
+  "version": "0.1.0",
+  "description": "David's design tools: the home of the skills that refactor and maintain your repo.",
+  "author": {
+    "name": "limacat76"
+  },
+  "license": "MIT"
+}
