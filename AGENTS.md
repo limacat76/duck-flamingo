@@ -1,3 +1,5 @@
+`plugins/df/` is Duck Flamingo, and `plugins/ddt/` is David's design tools. The rules on this page apply to both, unless a rule names one.
+
 # Code, Documentation and Examples in English
 
 Even if the developer is using another language for discussing the design with you, please use English as the official language for implemented code, skills text, documentation and examples, unless it serves to clarify intent.
@@ -32,11 +34,15 @@ Bad because it's the skill frontmatter.
 
 # When you refine the design in df-mode
 
-Read [docs/architecture/FOUNDATION.md](docs/architecture/FOUNDATION.md) first. It explains the ideas behind the skills.
+When the design is about `df`, read [docs/architecture/df/FOUNDATION.md](docs/architecture/df/FOUNDATION.md) first. It explains the ideas behind its skills.
 
 When a design changes the behavior of a skill, add this sentence to the implementer section of `df-docs/README.md`: "Eval sessions are the exception: follow `docs/architecture/EVALS.md`, which says when to stop and ask."
 
+# When a skill needs a directory for its files
+
+Follow [docs/architecture/WORKING-DIRECTORIES.md](docs/architecture/WORKING-DIRECTORIES.md).
+
 # After you change a skill
 
-1. Run `python3 -m unittest discover -s tests`. It checks that the text repeated in two skills is the same, and that the eval checks work.
+1. Run `python3 -m unittest discover -s tests`. It checks that the text repeated in two skills is the same, that the manifests agree, that the evals work, and that they are equal to the template of `/ddt:implement-skills-eval`.
 2. If the behavior of the skill changes, read [docs/architecture/EVALS.md](docs/architecture/EVALS.md) before you edit the skill or start a session. It says which evals to run, how much they can cost, and when to stop and ask the user. These rules apply even when a design or a mode tells you not to ask.

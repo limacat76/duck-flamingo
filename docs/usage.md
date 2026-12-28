@@ -1,4 +1,6 @@
-# How to use Duck Flamingo
+# How to use Duck Flamingo and David's design tools
+
+The commands of Duck Flamingo (`df`) come first. The ones of [David's design tools](#davids-design-tools) (`ddt`) are at the end.
 
 The examples come from real test sessions. The project is `todo.py`, a small command-line task list.
 
@@ -306,3 +308,95 @@ The agent remembers the choice in `~/.duck-flamingo/projects.md`, with one line 
 A directory inside the repository is a relative path, so that it is valid in every worktree. A directory outside the repository is an absolute path.
 
 To change the directory, name the new one in a command or edit the line. To go back to `df-docs/`, delete the line.
+
+## David's design tools
+
+The project in the examples is again `todo.py`.
+
+### `/ddt:skills-audit`: audit the text that agents read
+
+Use it when `AGENTS.md`, the rules, and the skills of your repository have grown, and you do not know what still helps.
+
+```text
+/ddt:skills-audit
+```
+
+To audit only a part, name the files or the directories: `/ddt:skills-audit docs/architecture`. The skill then changes and deletes text only there.
+
+The first time in a repository, the agent shows this disclaimer, and changes nothing until you agree:
+
+> - I delete text from the instructions, the skills, and the documents of this repository. I work on a new branch, so you can review each deletion in the diff.
+> - I add the directory `.skills-audit/` to the repository, under git. It holds what the next audit needs.
+> - At the end, I can measure the remaining text with an ablation. It starts agent sessions that cost money. Before that, I show you the estimated cost and ask you again.
+
+After you answer `ok`, the agent classifies each claim. In the example, `AGENTS.md` has these three:
+
+| Claim in `AGENTS.md` | Class | What happens |
+|---|---|---|
+| "`load()` reads the tasks from `tasks.json`" | Repeats the code | The agent deletes it |
+| "`todo.py` imports only the standard library" | A machine can enforce it | A unit test now checks the imports. The agent sees it fail with a wrong import, and then deletes the claim |
+| "Keep the output short, because people read it on a phone" | Needs judgment | It stays for the ablation |
+
+#### The ablation
+
+The ablation says if the remaining text helps. Agents do the same task with all the text, with only the text about the domain, and with almost none. Probe tests and a separate judge model give points to each result. The larger set of text stays only if its median is at least 2 points out of 10 higher.
+
+Before the first session, the agent shows the tasks, the rule, the number of sessions, and the estimated cost, and waits:
+
+```text
+Task: "A task can have a due date, and the late ones are red."
+Rule: the larger set of text stays only if its median is at least 2 points higher.
+Sessions: up to 9 on sonnet, medium effort, the model of your evals, and up to 9 replies from opus as the judge.
+Estimated cost: $2.90, from the list price. Maximum: $13.50.
+Can I start the sessions?
+```
+
+If you say no, the text stays, and the next audit offers the ablation again.
+
+#### Rules about security, data loss, or money
+
+The skill never deletes one of these rules because of the scores: one or two tasks rarely meet the case that the rule prevents. It deletes the text only when a check covers the whole rule. When a check covers a part of it, the whole rule stays in the text, and the check is an addition.
+
+A rule can then be both in the text and in a check, or in two texts. The report lists these duplicates, so that you decide which copy to remove:
+
+```text
+Never overwrite tasks.json when it cannot be read
+  AGENTS.md:9                   the whole rule
+  docs/architecture/data.md:21  the whole rule
+  tests/test_todo.py:14         only a file that is not JSON. A file without read permission: only the text
+```
+
+Two copies of a rule can start to say different things, so it is better to keep one.
+
+#### Run it again
+
+The audit saves what it needs in `.skills-audit/`. The next audit looks only at the files that changed and at the new ones, with the same tasks and the same rule. If nothing changed, it says so and stops.
+
+### `/ddt:implement-skills-eval`: add evals to a repository of skills
+
+Use it once, in a repository that is a skill or a plugin with skills. An eval is a real session in which an agent uses the skill, with checks in code on the result.
+
+```text
+/ddt:implement-skills-eval
+```
+
+The agent looks for the skills and for evals that exist already. If the repository has none, it proposes three cases for each skill, and writes no file yet. In the example, the plugin `todo` has the skills `remind` and `clean-up`:
+
+| Skill | Case | What the checks look at |
+|---|---|---|
+| `remind` | `remind-with-date` | The task has the date, and one commit contains only `tasks.md` |
+| | `remind-no-date` | The reply asks for the date, and no file changed |
+| | `remind-past-date` | The reply says that the date is in the past, and no file changed |
+| `clean-up` | `clean-up-done` | The finished tasks are gone, and the open ones are still there |
+| | `clean-up-nothing` | The reply says that there is nothing to remove, and no file changed |
+| | `clean-up-asks` | The reply lists the tasks and asks before it deletes them |
+
+```text
+Model: sonnet, medium effort. I found no baseline in this repository, so this is my proposal.
+Estimated cost: 6 sessions at about $0.15 each, $0.90 in total.
+Are these cases right, and can I start the sessions?
+```
+
+After your answer, the agent writes the evals on a new branch, runs each case once, and reports the results. To have the files without the sessions, answer `ok, but do not start the sessions`.
+
+A failure that comes from a skill is reported and not fixed. After the next change to a skill, run `python3 evals/run.py`: it runs only the cases of the skills that changed, and stops at a budget of $5 for each branch. `docs/EVALS.md`, which the skill adds to your repository, explains the process.

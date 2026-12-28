@@ -4,9 +4,14 @@
 
 # Duck Flamingo
 
-Duck Flamingo is a plugin for Claude Code and Grok Build.
+This repository is the home of two plugins for Claude Code and Grok Build:
 
-It runs a design and feedback cycle:
+- **Duck Flamingo** (`df`), a design and feedback cycle. It is the subject of the next sections.
+- **[David's design tools](#davids-design-tools)** (`ddt`), the skills that refactor and maintain your repo.
+
+The two plugins work without each other. Install one or both.
+
+Duck Flamingo runs a design and feedback cycle:
 - you describe what you want
 - the agent writes a short design
 - you comment with your feedback on it and promote the proposals to requirements 
@@ -45,17 +50,21 @@ Duck Flamingo replaces the interview about the requirements. It comes before you
 ```text
 /plugin marketplace add limacat76/duck-flamingo
 /plugin install df@duck-flamingo
+/plugin install ddt@duck-flamingo
 ```
 
 ## Install in Grok Build
 
 ```text
 grok plugin install limacat76/duck-flamingo --trust
+grok plugin install limacat76/duck-flamingo#plugins/ddt --trust
 ```
+
+The first command installs `df`, and the second one installs `ddt`.
 
 Without `--trust`, Grok shows the source and stops. After the install, start a new session.
 
-## Commands
+## Commands of Duck Flamingo
 
 | Command | What it does |
 |---|---|
@@ -76,6 +85,29 @@ Where you start depends on what you know:
 - If you know what you want, start with `/df:df-design` and a description of it.
 
 [docs/usage.md](docs/usage.md) shows each command with an example.
+
+## David's design tools
+
+| Command | What it does | When to use it |
+|---|---|---|
+| `/ddt:skills-audit` | Replaces the text that agents read with checks where it can, and measures which of the remaining text helps | When `AGENTS.md`, the rules, and the skills of your repository have grown, and you do not know what still helps. You can run it again |
+| `/ddt:implement-skills-eval` | Adds evals to a repository of skills: three cases for each skill, and a runner that starts real sessions | Once, in a repository that is a skill or a plugin with skills |
+
+### Before the first audit
+
+`/ddt:skills-audit` deletes text. The first time in a repository, it shows this disclaimer and changes nothing until you agree:
+
+> - I delete text from the instructions, the skills, and the documents of this repository. I work on a new branch, so you can review each deletion in the diff.
+> - I add the directory `.skills-audit/` to the repository, under git. It holds what the next audit needs.
+> - At the end, I can measure the remaining text with an ablation. It starts agent sessions that cost money. Before that, I show you the estimated cost and ask you again.
+
+A rule about security, data loss, or money has more protection. The skill never deletes one because of the scores. When a check covers only a part of the rule, the rule stays in the text too, so it can then be both in the text and in a check. The report lists these duplicates, and you decide which copy to remove.
+
+### What the sessions cost
+
+Both commands can start agent sessions, which cost money or use the limits of your plan. The skill first does the research and the calculation: which sessions it needs, on which model, and what one of them costs. Then it gives you an estimate, and starts only after you say yes.
+
+After that, the evals that agents run have a budget of $5 for each branch. It keeps them from using up a paid plan, such as Claude Pro, and leaving you without usage for other work.
 
 ## License
 
