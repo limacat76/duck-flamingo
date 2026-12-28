@@ -6,6 +6,8 @@ The examples come from real test sessions. The project is `todo.py`, a small com
 
 Type the full command name, such as `/df:df-design`. Your agent can have its own `/design`, `/feedback`, or `/review`, and the `df-` in each name keeps the commands apart.
 
+Some commands start only when you type them, such as the ones that change branches, delete text, or can cost money: `/df:df-braindump`, `/df:df-expand`, `/df:df-review`, `/df:df-dive`, `/df:df-float`, and the two commands of `ddt`. To start one of them, type the command, also when the agent suggests it: a "yes" is not enough.
+
 ## `/df:df-braindump`: collect your ideas
 
 Use the braindump when you do not know yet what you want. Type or dictate your ideas, in any order.

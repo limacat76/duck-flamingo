@@ -1,6 +1,7 @@
 ---
 name: skills-audit
-description: Audits the text that agents read in a repository, such as AGENTS.md, skills, rules, and architecture documents. Replaces what a machine can enforce with checks, and measures which of the remaining text helps. Use when the user runs /ddt:skills-audit or asks David's design tools to audit the instructions of a repository.
+description: Audits the text that agents read in a repository, such as AGENTS.md, skills, rules, and architecture documents. Replaces what a machine can enforce with checks, and measures which of the remaining text helps. Use when the user runs /ddt:skills-audit.
+disable-model-invocation: true
 ---
 
 # /ddt:skills-audit

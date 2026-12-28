@@ -1,6 +1,7 @@
 ---
 name: df-float
-description: Closes a finished Duck Flamingo dive and merges its branch back into the branch it came from, with the implementation if there is one. Use when the user runs /df:df-float or asks Duck Flamingo to bring a dive back.
+description: Closes a finished Duck Flamingo dive and merges its branch back into the branch it came from, with the implementation if there is one. Use when the user runs /df:df-float.
+disable-model-invocation: true
 ---
 
 # /df:df-float

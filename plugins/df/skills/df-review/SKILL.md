@@ -1,6 +1,7 @@
 ---
 name: df-review
-description: Reads Duck Flamingo design documents with a critical eye and proposes the parts that should not be left to the implementer. Use when the user runs /df:df-review or asks Duck Flamingo to review the design. Not for code review.
+description: Reads Duck Flamingo design documents with a critical eye and proposes the parts that should not be left to the implementer. Use when the user runs /df:df-review. Not for code review.
+disable-model-invocation: true
 ---
 
 # /df:df-review
