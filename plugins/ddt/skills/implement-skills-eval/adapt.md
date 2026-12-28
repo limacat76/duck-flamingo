@@ -70,9 +70,11 @@ def base(root: Path) -> Path:
 
 ## `tests/test_evals.py`
 
-Copy it into the test directory of the project. It finds `evals/` from the root of the repository, one directory above. If the project runs its tests with another command than `python3 -m unittest`, make sure that the command also finds this file.
+Copy it into the test directory of the project. It looks for `evals/config.py` in the directories above it. If the project runs its tests with another command than `python3 -m unittest`, make sure that the command also finds this file.
 
 If the project is not in Python, keep the file in `tests/`, and add its command to `EVALS.md` and to the CI.
+
+Python writes `__pycache__/` next to the files that it runs. Do not commit it. If git does not ignore it, add it to the `.gitignore` of the project.
 
 ## `docs/EVALS.md`
 
