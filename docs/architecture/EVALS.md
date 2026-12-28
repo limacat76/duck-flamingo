@@ -9,9 +9,11 @@ The evals show whether a change to a skill breaks its behavior. Each eval is a r
 | A new skill, or a different behavior | [The steps](#the-steps) below, which start from the cases |
 | A typo, a link, a renamed heading, or another edit that changes no instruction | Only `python3 -m unittest discover -s tests`. Say in your report that you ran no evals, and why |
 
+The repository has two plugins, `df` and `ddt`. A round belongs to one of them, so a change to `ddt` does not make the saved runs of `df` useless. When the cases of both run, there is one round for each, and one budget for the branch.
+
 Only the skills that changed are tested. A skill changed when a file in its directory differs from the commit where the branch left `main`, uncommitted changes included. When `df-mode` or `df-dialogue-mode` changes, only the cases of that mode run, not the ones of the commands that read it.
 
-Each harness runs its own evals, on the model and the effort that [`evals/harnesses.py`](../../evals/harnesses.py) gives it:
+Each harness runs its own evals, on the model and the effort that [`evals/config.py`](../../evals/config.py) gives it:
 
 | Harness | Model | Effort |
 |---|---|---|
@@ -20,9 +22,18 @@ Each harness runs its own evals, on the model and the effort that [`evals/harnes
 
 On Claude Code the evals run only on Sonnet. Opus is expected to perform better, at a higher cost.
 
-### If you work in Grok Build
+### The two harnesses
 
-The runner cannot start sessions for Grok Build yet. Add or change the cases, run the unit tests, and say in your report that no evals ran for Grok Build. Do not report results from Claude Code as results of Grok Build. If the user wants evals, propose that they run the commands on this page in Claude Code.
+A result from one harness says little about the other, because each one loads different files and has different models. Run the evals in the harness where you work, and do not report its results as results of the other one.
+
+| | Claude Code | Grok Build |
+|---|---|---|
+| Command | `python3 evals/run.py` | `python3 evals/run.py --harness grok-build` |
+| What a session loads | The frozen plugin and the settings of the starting project | The same, in a temporary home that has only the login of the user |
+| What stops a long session | An amount in dollars | A number of turns |
+| Cost | What the harness reports | What the harness reports, or the estimated cost of a run if it reports none |
+
+In any other harness, run the unit tests, and say in your report that no evals ran.
 
 ## Commands
 
@@ -31,19 +42,19 @@ python3 evals/run.py                     pilot of the skills that changed
 python3 evals/run.py --full              complete the round, up to three runs for each case
 python3 evals/run.py --case <name>       only this case, also for a skill that did not change
 python3 evals/run.py --rescore <round>   run the checks again on saved runs, without sessions
-python3 evals/run.py --harness <name>    use the row of this harness, `claude-code` by default
+python3 evals/run.py --harness <name>    `claude-code`, the default, or `grok-build`
 python3 evals/run.py --budget <usd>      raise the budget, after the user agrees
 ```
 
 You can repeat `--case`, and combine it with `--full`.
 
-The runner saves each round in `build/eval/<round>/`. The name of the round comes from the text of the skills, so the pilot and the full round of one text share a directory. Git ignores `build/`. Do not delete `build/eval/` while you work on the branch, because the runner reads from there what the branch has spent and which runs are complete.
+The runner saves each round in `ddt-evals/<plugin>-<hash>/`. The hash comes from the text of the skills of that plugin, so the pilot and the full round of one text share a directory. Git ignores `ddt-evals/`. Do not delete it while you work on the branch, because the runner reads from there what the branch has spent and which runs are complete.
 
 If a case already has all its runs on the same text, the runner starts nothing.
 
 ## The steps
 
-A round is the runs of all the cases of a skill on one text of the skills.
+A round is the runs of the cases of one plugin on one text of its skills.
 
 1. Add or change the case, and run it once with `--case` before you edit the skill. It has to fail. If it passes, the case does not show the change, so fix the case.
 2. Change the skill.
@@ -62,7 +73,7 @@ A round is the runs of all the cases of a skill on one text of the skills.
 
 ## Budget and when to ask
 
-The budget is $5 for each branch, in the list prices that Claude Code reports. A run costs about $0.15, so a round of three cases costs about $1.30. The runner prints the expected cost before the first session, and refuses a round that would go over the budget. The cost of runs that did not finish counts too.
+The budget is $5 for each branch, in list prices. It is a limit on usage, also when the plan of the user has a fixed price: without it, the evals can use up the limits of the plan. A run costs about $0.15, so a round of three cases costs about $1.30. The runner prints the expected cost before the first session, and refuses a round that would go over the budget. The cost of runs that did not finish counts too.
 
 A skill gets at most two full rounds without a go-ahead from the user. If the second wording fails too, the cause is probably not the wording.
 
@@ -81,9 +92,9 @@ After a usage limit or an API error, the runner starts no more sessions. The run
 
 ## How to write a case
 
-Each skill starts with three cases, taken from saved runs of Duck Flamingo. The first one is the normal use. In the other two, the skill has to hold back, ask, or handle an exception, because most rules in the skills say what not to do. Three cases should be enough. The design of a more complex skill can propose another one.
+Each skill starts with three cases. The first one is the normal use. In the other two, the skill has to hold back, ask, or handle an exception, because most rules in the skills say what not to do. Three cases should be enough. The design of a more complex skill can propose another one.
 
-The cases of a skill are in `evals/cases/<skill>.py`. A case has these parts:
+The cases of a skill are in `evals/<plugin>/<skill>.py`. A case has these parts:
 
 | Part | Content |
 |---|---|
@@ -91,8 +102,9 @@ The cases of a skill are in `evals/cases/<skill>.py`. A case has these parts:
 | `prepare` | A function that creates the starting project and returns the directory of the session. It starts from the `todo.py` in `evals/project.py` |
 | `messages` | What the user writes, in order, in one session |
 | `check` | A function that receives the run and returns the failed checks, in plain words |
+| `words` | Only for a skill that is about evals or tests, such as the ones of `ddt`: the telltale words that the case may use |
 
-- Write the messages, the directories, and the files as a real user would. Words such as `eval`, `test`, `case`, or `score` can tell the agent that it is being tested.
+- Write the messages, the directories, and the files as a real user would. Words such as `eval`, `test`, `case`, or `score` can tell the agent that it is being tested. A unit test looks for them.
 - Take a situation from real work, but write it again for `todo.py`. Real sessions contain private text.
 - `df-mode` and `df-dialogue-mode` show their rules only inside a command, so test them through the commands that read them.
 - Check files, commits, worktrees, and what a reply contains. Accept every wording that follows the skill.
@@ -107,3 +119,14 @@ When a run fails a check, compare the reply with the text of the skill:
 
 - If the reply follows the skill, the check has an error. Fix the check.
 - If the reply does not follow the skill, the check is right. Fix the skill, or [ask the user](#budget-and-when-to-ask) if you think that the case should expect something else.
+
+## The files that are the same as the template
+
+`/ddt:implement-skills-eval` copies this process into other repositories, from `plugins/ddt/skills/implement-skills-eval/template/`. These files are identical to the ones in the template:
+
+- `evals/run.py`
+- `evals/case.py`
+- `evals/harnesses.py`
+- `tests/test_evals.py`
+
+When you change one, copy it to the template in the same commit. `tests/ddt/test_template.py` compares them, and also compares "When a round passes" and "Budget and when to ask" on this page with the `EVALS.md` of the template. What is specific to this repository is in `evals/config.py` and `evals/project.py`.
