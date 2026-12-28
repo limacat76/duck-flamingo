@@ -56,7 +56,7 @@
 
 **Requirement.** The runner of the template starts sessions in Claude Code and in Grok Build, as [Harnesses](sessions.md#harnesses) says, so all four steps work in both.
 
-**Proposal.** In Grok Build, the frozen plugin goes in the `plugins/` directory of the temporary `GROK_HOME`, and the `config.toml` there enables it.
+***Requirement.** In Grok Build, the frozen plugin goes in the `plugins/` directory of the temporary `GROK_HOME`, and the `config.toml` there enables it.
 
 ## What the template contains
 
