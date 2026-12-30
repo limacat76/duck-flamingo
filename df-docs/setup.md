@@ -2,6 +2,8 @@
 
 **Requisito.** Un setup prepara il progetto nella home dell'utente.
 
+Forse servirebbe un /df:rules-setup per evitare di far entrare qualcuno nell'opt-in
+
 **Perché.** Senza il setup, l'agente chiede di nuovo la directory a ogni design.
 
 **Requisito.** Il setup attiva, disattiva e personalizza le regole di revisione del progetto, nei [due livelli](livelli.md).

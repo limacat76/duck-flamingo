@@ -4,7 +4,7 @@
 
 La regola "`df-docs/` è cancellata prima della pull request" può valere per ogni progetto che usa Duck Flamingo, oppure solo per questo repository.
 
-**Proposta.** Per ogni progetto. Il setup la scrive nel livello abituale quando attiva la revisione, e l'utente può sospenderla come le altre.
+**Requisito.** Per ogni progetto. Il setup la scrive nel livello abituale quando attiva la revisione, e l'utente può sospenderla come le altre.
 
 **Perché.** Ogni progetto che usa `df-docs/` ha lo stesso rischio, e il setup mostra subito com'è fatta una regola.
 
