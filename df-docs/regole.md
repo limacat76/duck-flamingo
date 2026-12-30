@@ -26,7 +26,7 @@
 
 **Requisito.** L'utente può restringere la regola quando applicarla ovunque chiede di rifare troppo codice. L'agente glielo suggerisce, e l'utente valuta se ne vale la pena.
 
-**Proposta.** Se il codice di oggi contraddice già la regola in altri punti, l'agente li elenca accanto alla regola, con file e riga, e suggerisce la versione più stretta.
+**Requisito.** Se il codice di oggi contraddice già la regola in altri punti, l'agente li elenca accanto alla regola, con file e riga, e suggerisce la versione più stretta.
 
 **Perché.** Con l'elenco davanti, l'utente vede quanto lavoro chiede la regola prima di decidere.
 
@@ -138,7 +138,7 @@ L'esportazione ha anche la colonna `priority`, dopo `done`.
 
 **Conflitto.** SHOP-1 dice che il CSV di `todo.py export` ha le colonne `text` e `done`, perché la contabilità importa il file ogni lunedì.
 
-**Proposta.** La colonna `priority` compare solo con l'opzione `--priority`.
+**Requisito.** La colonna `priority` compare solo con l'opzione `--priority`.
 ```
 
 **Requisito.** L'utente sceglie fra tre risposte:
@@ -163,9 +163,9 @@ L'esportazione ha anche la colonna `priority`, dopo `done`.
 
 **Requisito.** L'utente può chiedere una o più regole anche quando il progetto non ha un design aperto, per esempio "implementa una regola sulle colonne del CSV e una sui colori". La decisione resta in chat: l'agente completa le regole, fa lì le sue domande, e scrive solo i file delle regole.
 
-**Proposta.** Le regole vanno nel [livello abituale](livelli.md#conservare-le-regole), a meno che l'utente ne indichi un altro.
+**Requisito.** Le regole vanno nel [livello abituale](livelli.md#conservare-le-regole), a meno che l'utente ne indichi un altro.
 
-**Proposta.** Se la revisione non è attiva, l'agente propone il [setup delle regole](setup.md#il-setup-delle-regole) e si ferma, come fa `/df:df-grade`.
+**Requisito.** Se la revisione non è attiva, l'agente propone il [setup delle regole](setup.md#il-setup-delle-regole) e si ferma, come fa `/df:df-grade`.
 
 **Perché.** Il setup sceglie il prefisso e il livello abituale, che servono per scrivere il file.
 
