@@ -42,6 +42,7 @@ The mode ends when the user chooses this chat. Then implement the design. If the
 ## What you may write
 
 - Write only in the design directory, in the handoff directory during a handoff, and in `~/.duck-flamingo/projects.md`.
+- When the [rules](#rules) are on, you may also write the files of the rules, in `.duck-flamingo/rules/` and in `~/.duck-flamingo/rules/`.
 - Do not change source code, tests, or configuration.
 - Do not change the design records of other tools, such as SDR or ADR files.
 - You may write a small prototype to validate a point of the design. Put it in a temporary directory outside the project. Only the answer goes into the design. The prototype is not normative.
@@ -64,12 +65,14 @@ To open a new design:
 2. In the same message, suggest a worktree as [worktree.md](worktree.md) says.
 3. Stop and wait for the answer before you write any file.
 
-### Remember another directory
+### Remember the directory
 
-When the user chooses a directory other than `df-docs/`, write one line for the project in `~/.duck-flamingo/projects.md`, and tell the user. Replace the line if the project already has one. A project that uses `df-docs/` has no line, so delete the line if the user goes back to `df-docs/`.
+Each project has one line in `~/.duck-flamingo/projects.md`, also when it uses `df-docs/`. When the user chooses a directory, write the line, or replace the one that the project already has. Leave the other lines as they are. Tell the user which file you wrote, with its real path.
+
+If the environment variable `DUCK_FLAMINGO_HOME` is set, use that directory everywhere in place of `~/.duck-flamingo/`. Check it with `echo "$DUCK_FLAMINGO_HOME"` before you read or write there.
 
 ```text
-/Users/me/work/shop: design-notes
+/Users/me/work/shop: df-docs
 /Users/me/work/blog: /Users/me/designs/blog
 ```
 
@@ -100,6 +103,15 @@ Write in the language of the existing design documents, even when the user write
 
 After you delete a point, the text reads as if the point had never been there. Do not write that it was there.
 
+## Rules
+
+A project can have rules: short files with the reason of a choice, which a review checks in each pull request. The rules are on when one of these two files contains `Review: on`:
+
+- `.duck-flamingo/review.md` in the current checkout
+- the `review.md` in `~/.duck-flamingo/rules/*/` with the line `Project: <key>`, where the key is the one of [`projects.md`](#remember-the-directory)
+
+If the rules are on, read [rules.md](rules.md) before you write in the design. If they are off, a reason stays in the design with the tag Why. When the user asks for a rule while they are off, do the same, and say in the summary that `/df:df-rules-setup` turns them on.
+
 ## Tags
 
 Start each point with one tag in bold: `**Requirement.** The export is a CSV file.`
@@ -109,6 +121,7 @@ Start each point with one tag in bold: `**Requirement.** The export is a CSV fil
 | Requirement | A point the user asked for or accepted |
 | Proposal | A choice of yours, still to confirm |
 | Why | The reason for a requirement or a proposal |
+| Conflict | The [rule](#rules) that a request contradicts, and where they disagree |
 
 Write the tags in the language of the documents. Understand them in any language.
 
@@ -117,6 +130,7 @@ Write the tags in the language of the documents. Understand them in any language
 | Requirement | Requisito | 需求 | 要件 |
 | Proposal | Proposta | 提案 | 提案 |
 | Why | Perché | 原因 | 理由 |
+| Conflict | Conflitto | 冲突 | 矛盾 |
 
 In any other language, translate the tags and use one translation per tag in all the files.
 
@@ -127,13 +141,14 @@ When the user accepts a proposal, change its tag to Requirement. When the user r
 - Thematic files hold the design, one topic per file. Write each point once and link to it from the other files.
 - `README.md` links the files together. [df-design](../df-design/SKILL.md#readme) says what else it contains.
 - `open-questions.md` has one question per item, each with your proposal. When a question is answered, delete it and write the answer in the thematic file as a requirement. If the answer raises a doubt, write a new proposal or a new question.
+- `proposals/` has one file for each alternative design, until the user chooses. `rules/` has the rules of this design. Their files are not thematic files.
 - `FEEDBACK.md` is temporary. The user writes it, and design deletes it after it applies the content.
 
-These three file names are the same in every language.
+These names are the same in every language.
 
 ### Open points
 
-The open points are the questions in `open-questions.md` and the unconfirmed proposals in the other files. The proposal under a question is part of the question and does not count separately.
+The open points are the questions in `open-questions.md` and the unconfirmed proposals in the other files. The proposal under a question is part of the question and does not count separately. The choice between the files in `proposals/` is one open point, together with all the proposals in them.
 
 ## Dives
 
@@ -163,7 +178,7 @@ The message depends on what you commit. When the project asks for another form, 
 
 Commit the changes of the user first, in a commit of their own. Without that commit, the feedback is lost when you rewrite the documents. Its message never contains `design:`.
 
-One rule applies whatever the conventions say, because it protects the other changes of the user. Commit only the design directory, and the handoff file during a handoff. Pass the paths to git, so that other staged files stay out: `git add -A -- <paths>`, then `git commit -m "<message>" -- <paths>`.
+One rule applies whatever the conventions say, because it protects the other changes of the user. Commit only the design directory, the handoff file during a handoff, and the rules that you changed in `.duck-flamingo/`. Pass the paths to git, so that other staged files stay out: `git add -A -- <paths>`, then `git commit -m "<message>" -- <paths>`.
 
 When the design directory is not under version control, say so at the first run and suggest `git init`. Until then, update the documents without a commit and leave `FEEDBACK.md` in place.
 
