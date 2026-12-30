@@ -70,7 +70,7 @@ Qui e negli altri documenti, `df-docs/` è la [directory del design](setup.md#la
 | "Disattiva SHOP-2 per me" | Crea o aggiorna il file personale con lo stesso nome, con `Attiva: no` |
 | "Disattiva SHOP-2 per tutti" | Aggiorna il file condiviso nel repository, con `Attiva: no` |
 
-**Requisito.** Una regola condivisa con `Attiva: no` vale come una regola eliminata. Nessuna revisione la valuta, e nella pull request che la disattiva conta come un'[eliminazione](revisione.md#ordine-dei-controlli).
+**Requisito.** Una regola condivisa con `Attiva: no` vale come una regola eliminata. Nessuna revisione la valuta, e nella pull request che la disattiva conta come un'[eliminazione](revisione.md#i-controlli).
 
 **Requisito.** `Attiva: no` è la forma italiana. L'agente scrive e riconosce la sospensione nella lingua della regola.
 

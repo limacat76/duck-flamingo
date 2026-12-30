@@ -4,7 +4,7 @@
 
 > Puoi implementarlo in un nuovo worktree locale che parte da `design/review-rules`. Riporta il codice su `design/review-rules` con un merge, e apri la pull request da lì.
 
-I perché e i perché no dell'utente diventano poche regole che sopravvivono al design, e un revisore scettico le usa per valutare ogni pull request. Un setup prepara il progetto, un altro attiva la revisione, e una nuova skill scrive più design alternativi fra cui scegliere.
+I perché e i perché no dell'utente diventano poche regole che sopravvivono al design, e un revisore le usa per valutare ogni pull request. Un setup prepara il progetto, un altro attiva la revisione, e una nuova skill scrive più design alternativi fra cui scegliere.
 
 Leggi in quest'ordine:
 

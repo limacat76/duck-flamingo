@@ -6,7 +6,7 @@
 
 **Requisito.** Un setup attiva, disattiva e personalizza la revisione e le regole del progetto, nei [due livelli](livelli.md).
 
-**Requisito.** Il setup decide quale modello fa da revisore scettico nell'harness in cui gira.
+**Requisito.** Il setup decide quale modello fa da [revisore](revisione.md#il-revisore) nell'harness in cui gira.
 
 **Requisito.** La revisione è opt-in: un progetto la usa solo dopo che il setup l'ha attivata.
 
@@ -49,7 +49,6 @@
 | Modello del revisore in Claude Code | `sonnet` | `opus` |
 | Modello del revisore in Grok Build | Il modello predefinito dell'harness | Il modello predefinito dell'harness |
 | Regole per ogni revisore | 10 | 10 |
-| Controllo delle regole nuove contro il design di destinazione | Spento | Spento |
 | Commento automatico sulla pull request | Spento | Spento |
 
 **Perché.** Chi lavora da solo su un piano da 20 dollari condivide i limiti fra lavoro e revisione, e un modello più leggero ne lascia di più al lavoro.
@@ -63,12 +62,8 @@
 ```text
 Review: on
 Prefix: SHOP
-Check-new-rules: off
-Design: docs/architecture
 Comment: off
 ```
-
-`Design` è la directory che il secondo dei [controlli](revisione.md#ordine-dei-controlli) legge nel branch di destinazione.
 
 **Requisito.** Nella home, ogni progetto ha `~/.duck-flamingo/rules/<progetto>/review.md`, accanto alle sue regole personali:
 

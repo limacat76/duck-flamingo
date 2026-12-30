@@ -1,47 +1,39 @@
 # Domande aperte
 
-## 1. Con quali comandi si gestiscono le regole?
+## 1. Quanto possono costare le eval di questo branch?
 
-Fuori dal setup, l'utente crea, attiva, disattiva, elimina e sposta le regole. I comandi possono avere due forme:
-
-| | Un comando solo | Un comando per operazione |
-|---|---|---|
-| Come si scrive | `/df:df-rules deactivate SHOP-2` | `/df:df-rules-deactivate SHOP-2`, e allo stesso modo `-create`, `-activate` e `-delete` |
-| Senza argomenti | Elenca le regole dei due livelli | Ogni comando chiede quale regola |
-| Skill nuove | 1 | 4 |
-| Un round completo di eval | Circa 1,30 dollari | Circa 5,20 dollari |
-| Nel menu dei comandi | Una voce | Quattro voci, ognuna con il nome di ciò che fa |
-
-**Requisito.** Un comando solo, `/df:df-rules`. L'agente lo avvia anche quando l'utente lo chiede in parole sue, come "disattiva SHOP-2 per me".
-
-**Perché.** Le operazioni lavorano sugli stessi file con le stesse domande, e ogni skill in più aggiunge la sua descrizione al contesto di ogni sessione.
-
-## 2. Quanto possono costare le eval di questo branch?
-
-Le skill nuove o cambiate sono nove, oppure dodici con un comando per ogni operazione sulle regole. A circa 1,30 dollari per skill, secondo `docs/architecture/EVALS.md`, un round completo costa circa 11,70 dollari, oppure 15,60. Il budget è di 5 dollari per branch. I casi di `df-grade` avviano anche il revisore, quindi possono costare di più.
+Le skill nuove o cambiate sono nove. A circa 1,30 dollari per skill, secondo `docs/architecture/EVALS.md`, un round completo costa circa 11,70 dollari. Il budget è di 5 dollari per branch. I casi di `df-grade` avviano anche il revisore, quindi possono costare di più.
 
 **Proposta.** Alza il budget di questo branch a 16 dollari, che coprono un round completo di nove skill e un secondo round per tre skill.
 
 La stima può essere troppo alta, quindi va rifatta verso la fine del design, prima di decidere.
 
-## 3. Questo repository attiva la revisione?
+## 2. Questo repository attiva la revisione, e con quali regole?
 
-La regola sulle lingue vale per ogni pull request di Duck Flamingo, anche dopo la rimozione di `df-docs/`. Il repository può essere il primo progetto a usare la revisione, oppure la regola può restare solo nei test.
+Due regole sulle lingue valgono per ogni pull request di Duck Flamingo, anche dopo la rimozione di `df-docs/`. Il repository può essere il primo progetto a usare la revisione.
 
-**Proposta.** Sì, alla fine dell'implementazione, nel livello condiviso e con il prefisso `DF`. La prima regola è quella su `df-docs/`. La seconda è questa, in inglese come gli altri documenti del repository:
+**Proposta.** Sì, alla fine dell'implementazione, nel livello condiviso e con il prefisso `DF`. La prima regola è quella su `df-docs/`. Le altre due sono in inglese, come i documenti del repository.
+
+`DF-2-english-skills-scripts.md`:
 
 ```markdown
 > For the reviewer of a pull request, and for whoever looks for the reason of a choice. Do not copy this text into the design.
 
-Type: why not
-Rule: a person who writes in any language can use every skill, with the files in their own language and script.
-Reason: a Hungarian or an Indian must be able to use the skill too.
-Check: create and list two rules in Hungarian and two in Hindi, also in the prefix and the title, and suspend one of them. No rule is lost, and the suspension is recognized. In the scripts, look for lists of words of some languages, and for comparisons with text that the user wrote.
+Type: why
+Rule: skills and scripts in `plugins/` must be in English. Another language appears only where it clarifies what a user can write, such as the translations of a tag.
+Reason: an international user who mainly speaks English would find the text confusing.
+Check: in the files of `plugins/` that the diff changes, look for text in another language. For each one, say what it clarifies.
 ```
 
-La forma direi di sì ma questa che mi hai proposto è una eval, non una regola. Che non dico che sia sbagliata, potremmo metterla come caso di eval. Magari cerca la definizione di eval e arricchischi regole.md con la differenza.
+`DF-3-any-language-parameters-free-text.md`:
 
-Una regola è "Skills and scripts must be in english."
-Un'altra regola potrebbe essere che le skills accettano qualsiasi lingua, ma per quanto riguarda il nome dei parametri e non il testo libero devono tradurre.
+```markdown
+> For the reviewer of a pull request, and for whoever looks for the reason of a choice. Do not copy this text into the design.
 
-**Perché.** I test unitari controllano gli script di oggi. La regola controlla anche uno script o una skill che arriva dopo.
+Type: why
+Rule: every skill in `plugins/` accepts any language. The skill translates the name of a parameter to the one it knows, such as `disattiva` to `deactivate`, and leaves free text as the user wrote it.
+Reason: a Hungarian or an Indian must be able to use the skill too.
+Check: in the scripts that the diff changes, look for lists of words of some languages, and for comparisons with text that the user wrote. In the skills that the diff changes, look for a parameter that works only with its English name.
+```
+
+**Perché.** I test unitari controllano gli script di oggi. Le regole controllano anche uno script o una skill che arriva dopo.

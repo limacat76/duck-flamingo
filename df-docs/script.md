@@ -8,12 +8,12 @@
 
 | Comando | Che cosa fa | Chi lo usa |
 |---|---|---|
-| `rules.py list` | Elenca le regole del design e dei due livelli con il loro testo intero, abbina i file con lo stesso nome e segnala i numeri doppi | `df-grade`, `df-design`, `df-feedback` e i comandi delle regole |
-| `rules.py add` | Assegna il primo numero libero e scrive il file con il testo che riceve. Un file che esiste già resta com'è, e il comando dà un errore | `df-design`, `df-feedback` e i comandi delle regole |
-| `rules.py delete` | Elimina il file nel livello indicato | I comandi delle regole, `df-feedback` |
-| `rules.py move` | Sposta una regola in un altro livello, senza cambiarne il testo | `df-grade` quando l'utente sceglie che cosa conservare, e i comandi delle regole |
+| `rules.py list` | Elenca le regole del design e dei due livelli con il loro testo intero, abbina i file con lo stesso nome e segnala i numeri doppi | `df-grade`, `df-design`, `df-feedback` e `df-rules` |
+| `rules.py add` | Assegna il primo numero libero e scrive il file con il testo che riceve. Un file che esiste già resta com'è, e il comando dà un errore | `df-design`, `df-feedback` e `df-rules` |
+| `rules.py delete` | Elimina il file nel livello indicato | `df-rules`, `df-feedback` |
+| `rules.py move` | Sposta una regola in un altro livello, senza cambiarne il testo | `df-grade` quando l'utente sceglie che cosa conservare, e `df-rules` |
 | `rules.py setup` | Mostra o scrive i due file `review.md`, e trova la chiave del progetto | `df-rules-setup`, `df-grade` |
-| `grade.py prepare` | Trova il branch di destinazione e l'ultimo commit che contiene il design, scrive il diff, elenca i file delle regole aggiunti, cambiati ed eliminati, e divide fra i revisori le regole che l'agente indica come attive | `df-grade` |
+| `grade.py prepare` | Trova il branch di destinazione e l'ultimo commit che contiene il design, scrive il diff, elenca i file delle regole aggiunti, cambiati ed eliminati, estrae il testo che quelli cambiati ed eliminati hanno nel branch di destinazione, e divide fra i revisori queste regole e quelle che l'agente indica come attive | `df-grade` |
 | `grade.py report` | Riceve i giudizi, controlla che ogni regola ne abbia uno con la sua prova, e calcola il voto | `df-grade` |
 
 ## Che cosa resta all'agente
@@ -25,7 +25,7 @@
 - decidere se una frase dell'utente [crea una regola](regole.md#che-cosa-crea-una-regola), e scriverla
 - riconoscere un conflitto fra due regole, o fra una regola e una richiesta
 - riconoscere un [motivo riservato](livelli.md#i-motivi-riservati)
-- dare un giudizio, con la prova
+- dare un giudizio, con la prova, e dire se il motivo di una regola eliminata vale ancora
 - proporre quale regola conservare
 - scrivere i documenti del design, `proposals/` e la riga in `projects.md`
 
