@@ -19,7 +19,7 @@ The path goes in one direction. When the user seems to go back, the agent asks w
 ## Principles
 
 1. **The user leads.** In a free chat, the agent does not press the user, repeat an ignored point, or propose to close.
-2. **What is refused disappears.** The agent deletes a refused idea and does not note the refusal. A note about it returns in the context and pollutes it, even after `/compact`. The cost is that the agent can propose the idea again.
+2. **What is refused disappears.** The agent deletes a refused idea and does not note the refusal. A note about it returns in the context and pollutes it, even after `/compact`. The cost is that the agent can propose the idea again. When the review is on, the reason of a refusal goes in a rule. Only the reviewer reads it, and whoever looks for the reason of a choice.
 3. **The design says only what to do.** A line about what not to do puts that idea in front of the implementer, who can then build it.
 4. **What is ignored does not become design.** A point without an answer is not a decision.
 5. **Only the user makes a requirement.** A choice left to the agent becomes a proposal, so that the next review can see it.
