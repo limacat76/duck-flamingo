@@ -60,9 +60,9 @@ HARNESS_VARIABLES = ("CLAUDE", "GROK_", "ANTHROPIC_MODEL", "GIT_", "XDG_")
 LIMIT_REPLY = re.compile(r"\s*(You['’]ve hit your .{0,40}limit|API Error)")
 
 
-def _environment() -> dict[str, str]:
+def _environment(variables: dict[str, str]) -> dict[str, str]:
     env = {k: v for k, v in os.environ.items() if not k.startswith(HARNESS_VARIABLES) or k in KEPT_VARIABLES}
-    return env | {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
+    return env | {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull} | variables
 
 
 def _run(command: list[str], cwd: Path, env: dict[str, str], seconds: int) -> tuple[list[dict], str, bool]:
@@ -90,8 +90,11 @@ def _run(command: list[str], cwd: Path, env: dict[str, str], seconds: int) -> tu
 
 
 class ClaudeCode:
-    def __init__(self, model: Model, limits: Limits, cwd: Path, plugin: Path | None, tools: bool) -> None:
+    def __init__(
+        self, model: Model, limits: Limits, cwd: Path, plugin: Path | None, tools: bool, variables: dict[str, str]
+    ) -> None:
         self.model, self.limits, self.cwd, self.plugin, self.tools = model, limits, cwd, plugin, tools
+        self.env = _environment(variables)
         self.home = Path.home()
         self.session_id = str(uuid.uuid4())
         self.started = False
@@ -104,7 +107,7 @@ class ClaudeCode:
         command += ["--permission-mode", "acceptEdits", "--allowedTools", TOOLS] if self.tools else ["--tools", ""]
         command += ["--resume" if self.started else "--session-id", self.session_id]
         self.started = True
-        events, errors, timed_out = _run(command, self.cwd, _environment(), self.limits.seconds)
+        events, errors, timed_out = _run(command, self.cwd, self.env, self.limits.seconds)
         tools = [
             (block["name"], block["input"])
             for event in events
@@ -130,7 +133,15 @@ class ClaudeCode:
 
 class GrokBuild:
     def __init__(
-        self, model: Model, limits: Limits, cwd: Path, plugin: Path | None, tools: bool, home: Path, root: Path
+        self,
+        model: Model,
+        limits: Limits,
+        cwd: Path,
+        plugin: Path | None,
+        tools: bool,
+        variables: dict[str, str],
+        home: Path,
+        root: Path,
     ) -> None:
         self.model, self.limits, self.cwd, self.tools, self.home = model, limits, cwd, tools, home
         self.session_id = str(uuid.uuid4())
@@ -140,7 +151,7 @@ class GrokBuild:
         settings.mkdir()
         user_settings = Path(os.environ.get("GROK_HOME") or Path.home() / ".grok")
         login = os.environ.get("GROK_AUTH_PATH") or user_settings / "auth.json"
-        self.env = _environment() | {
+        self.env = _environment(variables) | {
             "HOME": str(home),
             "GROK_HOME": str(settings),
             # The session renews the login in the file of the user. A copy could make that file invalid.
@@ -199,13 +210,14 @@ def open_session(
     root: Path | None = None,
     plugin: Path | None = None,
     tools: bool = True,
+    variables: dict[str, str] | None = None,
 ) -> Iterator[ClaudeCode | GrokBuild]:
     """A session without user settings, other plugins, or MCP servers. `root` is the repository that contains `cwd`."""
     if harness == "claude-code":
-        yield ClaudeCode(model, limits, cwd, plugin, tools)
+        yield ClaudeCode(model, limits, cwd, plugin, tools, variables or {})
         return
     home = Path(tempfile.mkdtemp(prefix="home-")).resolve()
     try:
-        yield GrokBuild(model, limits, cwd, plugin, tools, home, root or cwd)
+        yield GrokBuild(model, limits, cwd, plugin, tools, variables or {}, home, root or cwd)
     finally:
         shutil.rmtree(home, ignore_errors=True)

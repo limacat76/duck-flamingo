@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "evals"))
 
 import config
 import run
-from case import Run, Turn, capture, version_of
+from case import Run, Turn, capture, home_of, version_of
 from harnesses import Limits, Model, Plugin
 
 TELLTALE = re.compile(r"(?i)(?<![a-z])(evals?|tests?|cases?|scores?)(?![a-z])")
@@ -62,6 +62,7 @@ class CaseTests(unittest.TestCase):
             with self.subTest(case.name):
                 state = starting_point(case)[1]
                 seen = [*case.messages, *state.branches, *(commit.subject for commit in state.commits)]
+                seen += [home_of(Path("/")).name, *state.home, *state.home.values()]
                 for checkout in state.checkouts:
                     seen += [checkout.path, *checkout.files, *checkout.files.values()]
                 self.assertEqual(telltale(seen, case.words), [])
@@ -73,10 +74,11 @@ class CaseTests(unittest.TestCase):
 
 
 CASE_FILE = """\
-from case import Case, Failures, commit, git, write
+from case import Case, Failures, commit, git, home_of, write
 
 
 def prepare(root):
+    write(home_of(root), {"projects.md": f"{root}: notes"})
     root.mkdir(parents=True)
     git(root, "init", "-q", "-b", "main")
     git(root, "config", "user.name", "Anna")
@@ -89,6 +91,7 @@ def prepare(root):
 def check(run):
     bad = Failures()
     bad.expect("WANTED" in run.turns[-1].reply, "the reply does not say WANTED")
+    bad.expect(run.before.home == {"projects.md": "<project>: notes"}, "the home is not the prepared one")
     return bad
 
 
@@ -115,6 +118,8 @@ call = {{"harness": name, "args": args, "cwd": os.getcwd(), "env": env}}
 if "--plugin-dir" in args:
     plugin = Path(args[args.index("--plugin-dir") + 1])
     call |= {{"plugin": str(plugin), "plugin_files": files(plugin)}}
+if "WATCHED_HOME" in env:
+    call["watched_home"] = files(env["WATCHED_HOME"])
 if name == "grok":
     call["grok_home"] = files(env["GROK_HOME"])
 with (here / "calls.jsonl").open("a") as calls:
@@ -162,6 +167,7 @@ CONSTANTS = {
     "BUDGET": 5.0,
     "RUN_COST": 0.15,
     "HOME_DIRECTORIES": (".watched",),
+    "HOME_VARIABLE": "WATCHED_HOME",
     "PROJECT_NAME": "shop",
     "UNWATCHED_FILES": ("state.json",),
 }
@@ -436,6 +442,19 @@ class RunnerTests(unittest.TestCase):
         self.assertIn('enabled = ["one"]', grok_home["config.toml"])
         self.assertIn("plugins/one/skills/review/SKILL.md", grok_home)
         self.assertIn(json.dumps(call["cwd"]), grok_home["trusted_folders.toml"])
+
+    def test_a_session_uses_the_home_that_the_case_prepared(self) -> None:
+        for harness in ("claude-code", "grok-build"):
+            with self.subTest(harness):
+                code, out = self.command("--harness", harness, "--case", "alpha")
+                self.assertEqual(code, 0, out)
+                self.assertIn("alpha  1/1", out)
+                call = self.calls()[-1]
+                self.assertEqual(call["watched_home"], {"projects.md": f"{call['cwd']}: notes"})
+                self.assertNotIn(str(self.home), call["env"]["WATCHED_HOME"])
+        with mock.patch.object(config, "HOME_VARIABLE", None):
+            self.command("--case", "beta")
+        self.assertNotIn("WATCHED_HOME", self.calls()[-1]["env"])
 
     def test_over_the_budget_nothing_starts(self) -> None:
         code, out = self.command("--case", "alpha", "--budget", "0.01")

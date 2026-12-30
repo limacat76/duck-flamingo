@@ -17,7 +17,7 @@ from itertools import count
 from pathlib import Path
 
 import config
-from case import Case, capture, load_cases, run_from, version_of
+from case import Case, capture, home_of, load_cases, run_from, version_of
 from harnesses import HARNESSES, Plugin, open_session
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -213,7 +213,11 @@ def run_case(
         path = create_run_file(runs, case.name, {**record, "cost": estimate, "cost_estimated": True})
         answer = None
         try:
-            with open_session(harness, model, config.LIMITS, cwd, root=root, plugin=plugin) as session:
+            home_of(root).mkdir(exist_ok=True)
+            variables = {config.HOME_VARIABLE: str(home_of(root))} if config.HOME_VARIABLE else {}
+            with open_session(
+                harness, model, config.LIMITS, cwd, root=root, plugin=plugin, variables=variables
+            ) as session:
                 record["session_id"] = session.session_id
                 for message in case.messages:
                     if stop.event.is_set():
