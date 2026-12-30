@@ -45,18 +45,11 @@ Qui e negli altri documenti, `df-docs/` è la [directory del design](setup.md#la
 
 ## Quale livello vince
 
-**Requisito.** La revisione legge entrambi i livelli. Se si contraddicono, la precedenza dipende da chi la esegue:
+**Requisito.** La revisione legge entrambi i livelli. Se si contraddicono, vince quello personale.
 
-| Chi esegue la revisione | Che cosa vince |
-|---|---|
-| Chi apre la pull request | Il livello personale |
-| Chi legge la pull request di un altro | Il livello condiviso |
-
-**Perché.** Chi apre la pull request segue le proprie regole, e chi la legge la controlla con quelle del progetto.
+**Perché.** È come una variabile d'ambiente: su ogni macchina valgono i valori impostati lì, e un ambiente non sa che cosa accade negli altri.
 
 **Requisito.** Per cambiare una regola condivisa solo per sé, l'utente ha nel livello personale un file con lo stesso nome, che contiene solo i campi diversi. `Attiva: no` sospende la regola sulla sua macchina.
-
-**Requisito.** Quando si legge la pull request di un altro, il file personale con lo stesso nome non conta. Le regole che esistono solo nel livello personale valgono come controlli in più.
 
 **Requisito.** L'esito elenca le regole condivise sospese, anche nella descrizione della pull request.
 
