@@ -53,6 +53,20 @@
 | `df-feedback` | La scelta di un'alternativa elimina `proposals/` e sposta le sue scelte nei file tematici |
 | `df-handoff` | Il file di handoff contiene il testo della regola dell'argomento, e il file della regola non c'è più |
 
+### Budget
+
+**Requisito.** Il budget delle eval per questo branch è di 16 dollari: `python3 evals/run.py --budget 16`.
+
+A 0,15 dollari per sessione, secondo `docs/architecture/EVALS.md`, il budget copre un round completo:
+
+| Che cosa gira | Sessioni | Costo stimato |
+|---|---|---|
+| I 15 casi nuovi e i 4 adattati, una volta prima di cambiare le skill | 19 | 2,85 dollari |
+| Il round completo delle nove skill: 27 casi, tre volte | 81 | 12,15 dollari |
+| Totale | 100 | 15 dollari |
+
+I casi di `df-grade` avviano anche il revisore, quindi possono costare di più. Un secondo round può superare il budget, e in quel caso `EVALS.md` dice di fermarsi e chiedere.
+
 ## Documentazione
 
 **Requisito.** Il `README.md` dice che la revisione esiste e a chi serve. Una nuova pagina, `docs/rules.md`, ne spiega il funzionamento. `docs/usage.md` mostra i comandi con un esempio, come fa per gli altri.
