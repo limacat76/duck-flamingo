@@ -41,7 +41,7 @@ Qui e negli altri documenti, `df-docs/` è la [directory del design](setup.md#la
 
 **Requisito.** L'utente può indicare il livello mentre parla del design, per esempio "questa vale per tutti" o "questa solo per me". Può spostare una regola da un livello all'altro anche in seguito.
 
-**Requisito.** Dopo la risposta, l'agente sposta i file senza cambiarne il testo. Se il progetto chiede una lingua per i suoi documenti, traduce in quella lingua le regole che passano al livello condiviso. Le regole condivise vanno in un commit a parte, prima di quello che toglie `df-docs/`.
+**Requisito.** Dopo la risposta, l'agente sposta i file senza cambiarne il testo. Le regole condivise vanno in un commit a parte, prima di quello che toglie `df-docs/`.
 
 ## Quale livello vince
 
@@ -56,7 +56,7 @@ Qui e negli altri documenti, `df-docs/` è la [directory del design](setup.md#la
 
 **Requisito.** Per cambiare una regola condivisa solo per sé, l'utente ha nel livello personale un file con lo stesso nome, che contiene solo i campi diversi. `Attiva: no` sospende la regola sulla sua macchina.
 
-**Requisito.** Quando si legge la pull request di un altro, dal file personale con lo stesso nome conta solo il `Motivo`, se la regola condivisa non lo ha. Le regole che esistono solo nel livello personale valgono come controlli in più.
+**Requisito.** Quando si legge la pull request di un altro, il file personale con lo stesso nome non conta. Le regole che esistono solo nel livello personale valgono come controlli in più.
 
 **Requisito.** L'esito elenca le regole condivise sospese, anche nella descrizione della pull request.
 
@@ -75,13 +75,3 @@ Qui e negli altri documenti, `df-docs/` è la [directory del design](setup.md#la
 **Requisito.** Una regola condivisa con `Attiva: no` vale come una regola eliminata. Nessuna revisione la valuta, e nella pull request che la disattiva conta come un'[eliminazione](revisione.md#i-controlli).
 
 **Requisito.** `Attiva: no` è la forma italiana. L'agente scrive e riconosce la sospensione nella lingua della regola.
-
-## I motivi riservati
-
-**Requisito.** L'agente segnala nel riassunto le regole nuove che sembrano contenere dati riservati, prima di qualsiasi push. Se l'utente conferma, il motivo resta nel livello personale, e il progetto riceve la regola senza il motivo.
-
-**Requisito.** Il controllo riguarda solo le regole nuove. Un motivo che una persona ha scritto a mano in una regola condivisa, con un proprio commit, resta com'è.
-
-**Requisito.** Il motivo riservato va in un file personale con lo stesso nome della regola, che contiene solo il campo `Motivo`.
-
-**Requisito.** La descrizione della pull request e i commenti contengono solo testo del livello condiviso. Una regola personale vi compare con il codice e il giudizio, senza il testo e senza il motivo.
