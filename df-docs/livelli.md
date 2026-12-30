@@ -12,7 +12,7 @@
 
 Qui e negli altri documenti, `df-docs/` è la [directory del design](setup.md#la-directory-del-design) del progetto, anche quando ha un altro nome.
 
-**Requisito.** Le regole nascono nel design, e l'utente decide quali [conservare](#conservare-le-regole) e in quale livello.
+**Requisito.** Durante un design, le regole nascono in `df-docs/rules/`, e l'utente decide quali [conservare](#conservare-le-regole) e in quale livello. Una regola si può chiedere anche [senza un design aperto](regole.md#senza-un-design-aperto).
 
 **Requisito.** Tutti i worktree del progetto usano le stesse regole personali.
 

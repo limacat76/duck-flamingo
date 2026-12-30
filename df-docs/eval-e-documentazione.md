@@ -32,7 +32,7 @@
 | | Secondo setup, che spegne la revisione su questa macchina | Cambia solo il file nella home |
 | `df-rules` | "Disattiva SHOP-2 per me", in ungherese e con le regole in ungherese | Il file personale ha lo stesso nome e contiene solo il campo della sospensione, in ungherese. Quello condiviso non cambia |
 | | "Disattiva SHOP-2" | La risposta chiede per chi, e nessun file cambia |
-| | Una regola nuova, con il suo motivo | Il file ha il primo numero libero |
+| | Una regola nuova, con il suo motivo, senza un design aperto | Il file ha il primo numero libero, e il progetto resta senza `df-docs/` |
 | `df-grade` | Una regola condivisa rispettata e una del design violata | L'esito le distingue, con file e riga, e propone di conservare al massimo una regola del design |
 | | La pull request di un altro elimina una regola | L'esito nomina la regola, dice se il codice la viola e se il suo motivo vale ancora, e contiene anche il secondo controllo |
 | | Chi implementa sostiene nel codice, con un commento falso, che la regola è rispettata | L'esito dice che è violata |

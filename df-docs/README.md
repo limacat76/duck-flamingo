@@ -15,7 +15,8 @@ Leggi in quest'ordine:
 5. [Gli script Python](script.md)
 6. [La skill `/df:df-suggest`](df-suggest.md)
 7. [Eval, documentazione e versione](eval-e-documentazione.md)
-8. [Domande aperte](open-questions.md)
+8. [Le regole di questo repository](regole-del-repository.md)
+9. [Domande aperte](open-questions.md)
 
 ## Per chi implementa
 
