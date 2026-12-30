@@ -53,6 +53,12 @@
 | `df-feedback` | La scelta di un'alternativa elimina `proposals/` e sposta le sue scelte nei file tematici |
 | `df-handoff` | Il file di handoff contiene il testo della regola dell'argomento, e il file della regola non c'è più |
 
+### La directory delle sessioni
+
+**Proposta.** Il runner dà a ogni sessione una sua directory temporanea con `DUCK_FLAMINGO_HOME`, in tutti e due gli harness. I controlli dei casi leggono i file lì. Il nome della variabile sta in `evals/config.py`, e i file uguali al template cambiano anche nel template.
+
+**Perché.** In Claude Code una sessione usa la home vera, e il runner segnala un errore quando `~/.duck-flamingo/` cambia. I casi dei setup scrivono proprio lì.
+
 ### Budget
 
 **Requisito.** Il budget delle eval per questo branch è di 16 dollari: `python3 evals/run.py --budget 16`.

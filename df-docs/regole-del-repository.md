@@ -19,6 +19,13 @@ claude --plugin-dir plugins/df
 
 **Requisito.** Il file di configurazione nella home lo scrive `/df:df-grade`, con [le risposte dell'utente](setup.md#la-domanda-della-prima-revisione).
 
+**Proposta.** Questa prima revisione usa `opus` e [una directory temporanea](setup.md#unaltra-directory-al-posto-della-home) al posto di `~/.duck-flamingo/`:
+
+```text
+DUCK_FLAMINGO_HOME="$(mktemp -d)" claude --plugin-dir plugins/df
+/df:df-grade con opus
+```
+
 ## Le regole sulle lingue
 
 `DF-2-english-skills-scripts.md`:
