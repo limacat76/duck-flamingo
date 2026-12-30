@@ -40,6 +40,7 @@
 |---|---|
 | Una sola alternativa, per esempio "la 2" | Le sue scelte diventano requisiti nei file tematici |
 | Un misto, per esempio "la 3, con i livelli della 4" | Le parti scelte diventano requisiti. Se due parti si contraddicono, il contrasto diventa una domanda |
+| Un'alternativa da riprendere in seguito, per esempio "la 5 in handoff" | L'agente segue `/df:df-handoff` per quell'alternativa, e applica il resto della risposta |
 | Nessuna, con un motivo | Il motivo diventa un requisito, e l'agente propone un nuovo `/df:df-suggest` |
 
 **Proposta.** Se la risposta riguarda solo una parte delle alternative, `proposals/` resta con i file ancora in gioco, e la domanda si aggiorna.

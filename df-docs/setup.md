@@ -4,11 +4,13 @@
 
 **Perché.** Senza il setup, l'agente chiede di nuovo la directory a ogni design.
 
-**Requisito.** Il setup attiva, disattiva e personalizza le regole di revisione del progetto. Le regole stanno nel progetto o in una directory dell'utente.
+**Requisito.** Il setup attiva, disattiva e personalizza le regole di revisione del progetto, nei [due livelli](livelli.md).
 
 **Requisito.** Il setup decide quale modello fa da revisore scettico nell'harness in cui gira.
 
 **Requisito.** La revisione è opt-in: un progetto la usa solo dopo che il setup l'ha attivata.
+
+**Requisito.** Nel livello condiviso, una persona attiva la revisione e l'attivazione vale per tutti dopo il merge. Ognuno può spegnerla sulla propria macchina.
 
 ## Il comando
 
@@ -20,6 +22,8 @@
 |---|---|---|
 | Directory del design | `df-docs/` | `df-docs/` |
 | Revisione | Attiva | Attiva |
+| Livello abituale delle regole | Personale | Condiviso |
+| Prefisso delle regole | Dal nome del progetto, per esempio `SHOP` | Dal nome del progetto, per esempio `SHOP` |
 | Modello del revisore in Claude Code | `sonnet` | `opus` |
 | Modello del revisore in Grok Build | Il modello predefinito dell'harness | Il modello predefinito dell'harness |
 
@@ -27,7 +31,7 @@
 
 **Perché.** Chi lavora da solo su un piano da 20 dollari condivide i limiti fra lavoro e revisione, e un modello più leggero ne lascia di più al lavoro.
 
-**Proposta.** Un nuovo `/df:df-setup` sullo stesso progetto cambia una scelta già fatta. Elenca anche le regole, e l'utente può sospenderne una, riattivarla, cambiarne il testo o aggiungerne una sua.
+**Proposta.** Un nuovo `/df:df-setup` sullo stesso progetto cambia una scelta già fatta. Elenca anche le regole dei due livelli, e l'utente può sospenderne una, riattivarla, cambiarne il testo, spostarla nell'altro livello o aggiungerne una sua.
 
 ## La directory del design
 
@@ -44,18 +48,31 @@
 
 ## La configurazione della revisione
 
-**Proposta.** `~/.duck-flamingo/review.md` ha una riga per progetto e una colonna per harness:
+**Requisito.** Se il livello abituale è quello condiviso, `.duck-flamingo/review.md` nel repository dice che la revisione è attiva. Nella home restano la directory del design e il modello del revisore.
 
-```markdown
-| Project | Review | claude-code | grok-build |
-|---|---|---|---|
-| /Users/me/work/shop | on | opus | grok-4.7 |
-| /Users/me/work/blog | on | sonnet | |
+**Proposta.** Il file del repository contiene due righe:
+
+```text
+Review: on
+Prefix: SHOP
 ```
 
-Con la revisione spenta, il valore di `Review` è `off`. La chiave del progetto è la stessa di `projects.md`.
+**Proposta.** `~/.duck-flamingo/review.md` ha una riga per progetto, con la directory delle regole personali e una colonna per harness:
+
+```markdown
+| Project | Review | Prefix | Rules | claude-code | grok-build |
+|---|---|---|---|---|---|
+| /Users/me/work/shop | on | SHOP | shop | opus | grok-4.7 |
+| /Users/me/work/blog | on | BLOG | blog | sonnet | |
+```
+
+La chiave del progetto è la stessa di `projects.md`. `Rules` è una directory dentro `~/.duck-flamingo/rules/`, e due progetti con lo stesso nome ne hanno due diverse. `Review` a `off` spegne la revisione su questa macchina, anche quando il repository la attiva.
 
 ## Il modello del revisore
+
+**Requisito.** Al primo `/df:df-grade` in un progetto clonato che ha la revisione attiva, l'agente chiede se continuare e con quale modello.
+
+**Proposta.** La risposta diventa la riga del progetto nella home, e un "no" la scrive con `Review` a `off`.
 
 **Proposta.** Il setup scrive il modello solo nella colonna dell'harness in cui gira. In un altro harness, il primo `/df:df-grade` chiede il modello e completa la riga.
 
