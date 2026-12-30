@@ -38,6 +38,18 @@
 
 **Requisito.** Quando `/df:df-design` scrive la riga per la prima volta, il riassunto nomina `/df:df-rules-setup` in una frase, per chi vuole la revisione.
 
+## Un'altra directory al posto della home
+
+**Proposta.** Se la variabile d'ambiente `DUCK_FLAMINGO_HOME` è impostata, le skill e gli script usano quella directory al posto di `~/.duck-flamingo/`. Vale per `projects.md`, per le regole personali e per la configurazione della revisione:
+
+```text
+DUCK_FLAMINGO_HOME="$(mktemp -d)" claude
+```
+
+**Perché.** Si dice una volta sola, e vale per il setup e per tutti i comandi successivi della sessione. Una prova lascia intatta la configurazione vera.
+
+**Proposta.** Quando una skill dice quale file ha scritto, mostra il percorso vero.
+
 ## Il setup delle regole
 
 **Requisito.** La prima domanda è se l'utente lavora da solo o in team. La risposta sceglie la colonna delle proposte:
@@ -88,6 +100,8 @@ La chiave in `Project` è la stessa di `projects.md`, e due progetti con lo stes
 **Requisito.** `/df:df-grade` passa il modello al subagent quando lo avvia. Se l'harness rifiuta quel modello, la revisione usa il modello della sessione, e l'esito lo dice.
 
 **Perché.** Un'organizzazione può limitare i modelli disponibili, e in Grok Build un'impostazione può togliere all'agente la scelta del modello dei subagent.
+
+**Proposta.** L'utente può nominare il modello nel comando, come in `/df:df-grade con opus`. Il modello vale per quella revisione. Se manca ancora la configurazione, l'agente lo salva e comincia senza la [domanda](#la-domanda-della-prima-revisione).
 
 ### La domanda della prima revisione
 
