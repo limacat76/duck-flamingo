@@ -68,6 +68,7 @@ class State:
     checkouts: tuple[Checkout, ...]
     branches: dict[str, str]
     commits: tuple[Commit, ...]
+    home: dict[str, str]
 
 
 @dataclass(frozen=True)
@@ -105,6 +106,11 @@ def version_of(messages: tuple[str, ...], cwd: str, before: State) -> str:
     return hashlib.sha256(data.encode()).hexdigest()[:12]
 
 
+def home_of(root: Path) -> Path:
+    """The directory that a session uses in place of the one in the home of the user, see HOME_VARIABLE in config.py."""
+    return root.parent / "home"
+
+
 def _files(top: Path, skip: set[Path]) -> dict[str, str]:
     found = {}
     for directory, subdirectories, names in os.walk(top):
@@ -124,7 +130,7 @@ def _files(top: Path, skip: set[Path]) -> dict[str, str]:
 
 
 def capture(root: Path) -> State:
-    """The files and the git state of a project, main checkout first."""
+    """The files and the git state of a project, main checkout first. In the files of the home, <project> is its path."""
     root = root.resolve()
     listed = git(root, "worktree", "list", "--porcelain").split("\n\n")
     entries = [dict(line.partition(" ")[::2] for line in block.splitlines()) for block in listed if block.strip()]
@@ -157,7 +163,8 @@ def capture(root: Path) -> State:
         against = (parents[0], commit) if parents else ("--root", commit)
         names = git(root, "diff-tree", "-r", "-z", "--name-only", "--no-commit-id", *against)
         commits.append(Commit(commit, parents, subject, tuple(name for name in names.split("\0") if name)))
-    return State(tuple(checkouts), dict(line.split(" ", 1) for line in refs.splitlines()), tuple(commits))
+    home = {name: text.replace(str(root), "<project>") for name, text in _files(home_of(root), set()).items()}
+    return State(tuple(checkouts), dict(line.split(" ", 1) for line in refs.splitlines()), tuple(commits), home)
 
 
 def state_from(data: dict) -> State:
@@ -165,6 +172,7 @@ def state_from(data: dict) -> State:
         tuple(Checkout(**checkout) for checkout in data["checkouts"]),
         data["branches"],
         tuple(Commit(c["hash"], tuple(c["parents"]), c["subject"], tuple(c["files"])) for c in data["commits"]),
+        data["home"],
     )
 
 
@@ -253,6 +261,8 @@ def unchanged(before: State, after: State) -> list[str]:
             changes.append(f"{path} is on branch {now.branch}, was on {was.branch}")
         if was.status != now.status or was.merging != now.merging:
             changes.append(f"the git status of {path} changed")
+    if before.home != after.home:
+        changes.append("files changed in the home directory of the plugin")
     if before.branches != after.branches:
         changes.append("branches changed")
     added = new_commits(before, after)

@@ -19,6 +19,7 @@ LIMITS = Limits(usd=1.0, turns=60)  # for one session: dollars in Claude Code, t
 BUDGET = 5.0  # for each branch, in USD
 RUN_COST = 0.15  # the estimate, until there are saved runs
 HOME_DIRECTORIES = ()
+HOME_VARIABLE = None
 PROJECT_NAME = "shop"
 UNWATCHED_FILES = ()
 ```
@@ -29,6 +30,7 @@ UNWATCHED_FILES = ()
 | `MODELS` | The baseline model and its effort, for each harness. Without another baseline, `sonnet` and `medium` for Claude Code, and the default model of `grok models` for Grok Build |
 | `MAIN_BRANCH` | The default branch of the repository. The runner compares the skills with it |
 | `HOME_DIRECTORIES` | Directories in the home of the user that the skills write to, such as `.todo`. The runner reports an error when a session changes one |
+| `HOME_VARIABLE` | The environment variable that gives the skills another directory in place of the one in the home, such as `TODO_HOME`, or `None`. Each session gets a temporary directory, which `home_of` in `case.py` returns. A case can write files there in `prepare`, and its checks read them in `state.home` |
 | `PROJECT_NAME` | The directory name of the starting project. Sessions see it |
 | `UNWATCHED_FILES` | Files that the starting project writes when it runs, which are not work of the agent |
 
