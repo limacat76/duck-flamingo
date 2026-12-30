@@ -36,13 +36,13 @@
 
 **Requisito.** Nel primo controllo, il revisore valuta anche le regole cambiate o eliminate, con il testo che hanno nel branch di destinazione. Dice se il codice le viola e se il loro motivo vale ancora.
 
-**Proposta.** I giudizi sulle regole cambiate o eliminate stanno in un elenco a parte, fuori dal voto. Il motivo vale ancora, non vale più, oppure i materiali non bastano per dirlo, e ogni risposta ha la sua prova.
+**Requisito.** I giudizi sulle regole cambiate o eliminate stanno in un elenco a parte, fuori dal voto. Il motivo vale ancora, non vale più, oppure i materiali non bastano per dirlo, e ogni risposta ha la sua prova.
 
 **Perché.** Una pull request può eliminare una regola apposta, e chi legge decide sapendo quale protezione si perde.
 
-**Proposta.** I punti del design che il codice non segue stanno in un elenco a parte, fuori dal voto, con file e riga.
+**Requisito.** I punti del design che il codice non segue stanno in un elenco a parte, fuori dal voto, con file e riga.
 
-**Proposta.** La revisione del proprio branch fa gli stessi due controlli. Il branch di destinazione è quello su cui si apre la pull request.
+**Requisito.** La revisione del proprio branch fa gli stessi due controlli. Il branch di destinazione è quello su cui si apre la pull request.
 
 ## Il revisore
 
@@ -53,7 +53,7 @@
 - i documenti del design
 - il diff del branch rispetto al branch di partenza, e accesso in lettura al codice
 
-**Proposta.** Per la pull request di un altro, le regole condivise e il codice vengono dal branch della pull request. Il design viene dall'ultimo commit di quel branch che lo contiene. Se nessun commit lo contiene, il revisore usa solo le regole e il codice.
+**Requisito.** Per la pull request di un altro, le regole condivise e il codice vengono dal branch della pull request. Il design viene dall'ultimo commit di quel branch che lo contiene. Se nessun commit lo contiene, il revisore usa solo le regole e il codice.
 
 **Requisito.** Il revisore parte dall'ipotesi che la regola sia violata, e cambia idea solo davanti a una prova. Il suo compito contiene solo i materiali dell'elenco, senza il riassunto di chi ha implementato.
 
@@ -63,7 +63,7 @@
 
 **Perché.** Un revisore trova quasi sempre un difetto. Se ogni difetto conta come una violazione, nessuna regola risulta rispettata e il voto non dice più niente.
 
-**Proposta.** Il suo nome è "revisore burocrate", nel compito del subagent e nella documentazione. Prende una regola alla volta, esegue la sua Verifica, e chiede una prova per ogni giudizio.
+**Requisito.** Il suo nome è "revisore burocrate", nel compito del subagent e nella documentazione. Prende una regola alla volta, esegue la sua Verifica, e chiede una prova per ogni giudizio.
 
 **Requisito.** Un solo revisore riceve fino a dieci regole. Oltre, i revisori sono più di uno, ognuno con al massimo dieci regole. Il [setup delle regole](setup.md#il-setup-delle-regole) può cambiare questo numero.
 
@@ -81,13 +81,13 @@
 
 **Perché.** Il design si butta dopo l'implementazione, a meno che non entri in `docs/architecture/`. Il codice dice che cosa succede davvero.
 
-**Proposta.** Una regola è violata quando il danno descritto nel suo motivo si presenta in un ambiente che il progetto dichiara di supportare. Se il progetto non ne dichiara, vale l'ambiente in cui gira la revisione. Se la regola non ha un motivo, è violata quando una prova nel codice del branch contraddice il suo testo.
+**Requisito.** Una regola è violata quando il danno descritto nel suo motivo si presenta in un ambiente che il progetto dichiara di supportare. Se il progetto non ne dichiara, vale l'ambiente in cui gira la revisione. Se la regola non ha un motivo, è violata quando una prova nel codice del branch contraddice il suo testo.
 
 **Requisito.** Una regola è rispettata quando il revisore ha eseguito la Verifica e il danno non si presenta.
 
 **Perché.** Le regole si ripetono a ogni revisione, e un controllo più ampio può diventare costoso.
 
-**Proposta.** L'esito propone di eliminare una regola quando il revisore dimostra che la sua parte non esiste più. La prova è composta da due elementi:
+**Requisito.** L'esito propone di eliminare una regola quando il revisore dimostra che la sua parte non esiste più. La prova è composta da due elementi:
 
 1. La ricerca del nome che la regola cita, come `export`, non trova niente nel branch.
 2. `git log -S'export'` trova il commit che lo ha tolto, e l'esito cita quel commit.
@@ -106,7 +106,7 @@ Se il commit ha solo cambiato il nome o il posto della parte, il revisore valuta
 
 **Requisito.** L'impostazione del commento automatico sta nel repository, insieme alle regole condivise, e vale per tutto il team.
 
-**Proposta.** Il commento automatico contiene l'esito dei due controlli. Una nuova revisione della stessa pull request aggiorna il commento di chi la esegue, se c'è già.
+**Requisito.** Il commento automatico contiene l'esito dei due controlli. Una nuova revisione della stessa pull request aggiorna il commento di chi la esegue, se c'è già.
 
 ## La prima regola
 

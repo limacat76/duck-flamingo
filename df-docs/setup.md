@@ -40,7 +40,7 @@
 
 ## Il setup delle regole
 
-**Proposta.** La prima domanda è se l'utente lavora da solo o in team. La risposta sceglie la colonna delle proposte:
+**Requisito.** La prima domanda è se l'utente lavora da solo o in team. La risposta sceglie la colonna delle proposte:
 
 | Punto | Da solo | In team |
 |---|---|---|
