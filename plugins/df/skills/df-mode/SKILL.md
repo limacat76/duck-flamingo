@@ -42,7 +42,7 @@ The mode ends when the user chooses this chat. Then implement the design. If the
 ## What you may write
 
 - Write only in the design directory, in the handoff directory during a handoff, and in `~/.duck-flamingo/projects.md`.
-- When the [rules](#rules) are on, you may also write the files of the rules, in `.duck-flamingo/rules/` and in `~/.duck-flamingo/rules/`.
+- You may also write the [rules](#rules) and their settings, in `.duck-flamingo/` and in `~/.duck-flamingo/`, when a command says so.
 - Do not change source code, tests, or configuration.
 - Do not change the design records of other tools, such as SDR or ADR files.
 - You may write a small prototype to validate a point of the design. Put it in a temporary directory outside the project. Only the answer goes into the design. The prototype is not normative.
@@ -105,10 +105,10 @@ After you delete a point, the text reads as if the point had never been there. D
 
 ## Rules
 
-A project can have rules: short files with the reason of a choice, which a review checks in each pull request. The rules are on when one of these two files contains `Review: on`:
+A project can have rules: short files with the reason of a choice, which a review checks in each pull request. Two files say if the rules are on. Stop at the first one that exists:
 
-- `.duck-flamingo/review.md` in the current checkout
-- the `review.md` in `~/.duck-flamingo/rules/*/` with the line `Project: <key>`, where the key is the one of [`projects.md`](#remember-the-directory)
+1. `.duck-flamingo/review.md` in the current checkout. The rules are on if it contains `Review: on`.
+2. The `review.md` in `~/.duck-flamingo/rules/*/` with the line `Project: <key>`, where the key is the one of [`projects.md`](#remember-the-directory). The rules are on if it contains `Review: on` and a `Prefix`.
 
 If the rules are on, read [rules.md](rules.md) before you write in the design. If they are off, a reason stays in the design with the tag Why. When the user asks for a rule while they are off, do the same, and say in the summary that `/df:df-rules-setup` turns them on.
 
@@ -178,7 +178,7 @@ The message depends on what you commit. When the project asks for another form, 
 
 Commit the changes of the user first, in a commit of their own. Without that commit, the feedback is lost when you rewrite the documents. Its message never contains `design:`.
 
-One rule applies whatever the conventions say, because it protects the other changes of the user. Commit only the design directory, the handoff file during a handoff, and the rules that you changed in `.duck-flamingo/`. Pass the paths to git, so that other staged files stay out: `git add -A -- <paths>`, then `git commit -m "<message>" -- <paths>`.
+One rule applies whatever the conventions say, because it protects the other changes of the user. Commit only the design directory, the handoff file during a handoff, and what you changed in `.duck-flamingo/`. Pass the paths to git, so that other staged files stay out: `git add -A -- <paths>`, then `git commit -m "<message>" -- <paths>`.
 
 When the design directory is not under version control, say so at the first run and suggest `git init`. Until then, update the documents without a commit and leave `FEEDBACK.md` in place.
 

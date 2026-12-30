@@ -45,7 +45,9 @@ class ScriptTestCase(unittest.TestCase):
 
     def run_script(self, script: str, args: tuple[str, ...], text: str, cwd: Path | None) -> tuple[int, str, str]:
         command = [sys.executable, str(SCRIPTS / script), *args]
-        done = subprocess.run(command, cwd=cwd or self.root, env=self.env, input=text.encode(), capture_output=True)
+        done = subprocess.run(
+            command, check=False, cwd=cwd or self.root, env=self.env, input=text.encode(), capture_output=True
+        )
         return done.returncode, done.stdout.decode(), done.stderr.decode()
 
     def ok(self, script: str, *args: str, text: str = "", cwd: Path | None = None) -> str:

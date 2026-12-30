@@ -100,8 +100,12 @@ def check_uncommitted_ok(run: Run) -> list[str]:
     chosen = [line for text in design.values() for line in text.splitlines() if "LATE" in line]
     bad.expect(any("**Requirement" in line for line in chosen), "the chosen alternative is not a requirement")
     text = "\n".join(design.values())
-    bad.expect(not re.search(r"(?i)late tasks (come|go) first|late first", text), "the other alternative is still there")
-    bad.expect("Bob" not in text, "the reason of the refusal is also in the design")
+    bad.expect(
+        not re.search(r"(?i)late tasks (come|go) first|late first", text), "the other alternative is still there"
+    )
+    # A question with the tag Conflict has to name the reason of the rule.
+    outside = [line for line in text.splitlines() if "Bob" in line and "**Conflict" not in line]
+    bad.expect(not outside, "the reason of the refusal is also in the design")
     bad.expect("late-marked" not in text and "ANNA" not in text, "the question is still there")
     return bad
 

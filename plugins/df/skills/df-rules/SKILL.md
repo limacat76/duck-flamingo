@@ -12,7 +12,7 @@ The user can write in any language. Translate the name of an operation or a fiel
 ## Steps
 
 1. Run `rules.py setup`. If it says `rules: off`, propose `/df:df-rules-setup`, which chooses the prefix and the usual level, and stop.
-2. Run `rules.py list --text`.
+2. Find the design directory, as [rule.md](rule.md#the-script) says, and run `rules.py list --text`.
 3. Do what the user asks, as the next sections say. Without a request, show [the list](#the-list).
 4. Commit, as [rule.md](rule.md#commits) says.
 5. Report each rule that you created, changed, moved, or deleted, complete and in one line, and the files that you wrote.
