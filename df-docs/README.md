@@ -4,7 +4,7 @@
 
 > Puoi implementarlo in un nuovo worktree locale che parte da `design/review-rules`. Riporta il codice su `design/review-rules` con un merge, e apri la pull request da lì.
 
-I perché e i perché no dell'utente diventano poche regole che sopravvivono al design, e un revisore scettico le usa per valutare ogni pull request. Un setup prepara il progetto, e una nuova skill scrive più design alternativi fra cui scegliere.
+I perché e i perché no dell'utente diventano poche regole che sopravvivono al design, e un revisore scettico le usa per valutare ogni pull request. Un setup prepara il progetto, un altro attiva la revisione, e una nuova skill scrive più design alternativi fra cui scegliere.
 
 Leggi in quest'ordine:
 
@@ -12,9 +12,10 @@ Leggi in quest'ordine:
 2. [I due livelli](livelli.md)
 3. [La revisione](revisione.md)
 4. [Il setup](setup.md)
-5. [La skill `/df:df-suggest`](df-suggest.md)
-6. [Eval, documentazione e versione](eval-e-documentazione.md)
-7. [Domande aperte](open-questions.md)
+5. [Gli script Python](script.md)
+6. [La skill `/df:df-suggest`](df-suggest.md)
+7. [Eval, documentazione e versione](eval-e-documentazione.md)
+8. [Domande aperte](open-questions.md)
 
 ## Per chi implementa
 

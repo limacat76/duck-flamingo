@@ -2,18 +2,21 @@
 
 ## Le skill che cambiano
 
-**Proposta.** L'implementazione tocca queste skill:
+**Proposta.** L'implementazione tocca queste skill. La tabella segue le proposte sui [due setup](setup.md#due-comandi) e sui [comandi delle regole](open-questions.md):
 
 | Skill | Che cosa cambia | Chi la avvia |
 |---|---|---|
 | `df-setup` | Nuova | L'utente o l'agente |
+| `df-rules-setup` | Nuova | L'utente o l'agente |
+| `df-rules` | Nuova | L'utente o l'agente |
 | `df-grade` | Nuova | L'utente o l'agente |
 | `df-suggest` | Nuova | L'utente o l'agente |
-| `df-mode` | La riga in `projects.md` c'è per ogni progetto. `proposals/` e le regole, comprese quelle in `.duck-flamingo/`, entrano fra i file che l'agente può scrivere e salvare con un commit | L'utente o l'agente |
-| `df-design` | Crea le regole in `df-docs/rules/`, e aggiunge per chi implementa le righe su `/df:df-grade` e su dove cercare il motivo di una scelta | L'utente o l'agente |
-| `df-feedback` | Crea, cambia ed elimina le regole, e applica la scelta fra le alternative | L'utente o l'agente |
+| `df-mode` | La riga in `projects.md` c'è per ogni progetto. C'è il tag Conflitto. `proposals/` e le regole, comprese quelle in `.duck-flamingo/`, entrano fra i file che l'agente può scrivere e salvare con un commit | L'utente o l'agente |
+| `df-design` | Crea le regole in `df-docs/rules/`, scrive i conflitti in `open-questions.md`, e aggiunge per chi implementa le righe su `/df:df-grade` e su quando leggere le regole | L'utente o l'agente |
+| `df-feedback` | Crea, cambia ed elimina le regole, applica la risposta a un conflitto e la scelta fra le alternative | L'utente o l'agente |
+| `df-handoff` | Le regole dell'argomento diventano testo del file di handoff | L'utente o l'agente |
 
-**Proposta.** La tabella di `tests/test_invocation.py` riceve le tre skill nuove.
+**Proposta.** La tabella di `tests/test_invocation.py` riceve le skill nuove.
 
 ## Eval
 
@@ -21,33 +24,49 @@
 
 | Skill | Caso | Che cosa controlla |
 |---|---|---|
-| `df-setup` | Primo setup, da solo | I due file in `~/.duck-flamingo/` hanno la riga del progetto |
+| `df-setup` | Primo setup | `projects.md` ha la riga del progetto, e nessun file attiva la revisione |
 | | Richiesta senza risposte | La risposta chiede ciò che manca, e nessun file cambia |
-| | Secondo setup, che spegne la revisione | Cambia solo la riga del progetto |
-| `df-grade` | Una regola condivisa rispettata e una del design violata | L'esito le distingue, con file e riga, e chiede quali regole del design conservare e dove |
-| | Revisione non attiva | La risposta nomina `/df:df-setup`, e nessun subagent parte |
+| | Secondo setup, con un'altra directory | Cambia solo la riga del progetto |
+| `df-rules-setup` | Primo setup, da solo | Il file del progetto nella home ha `Review: on`, e la prima regola è nel livello personale |
+| | Richiesta senza risposte | La risposta chiede ciò che manca, e nessun file cambia |
+| | Secondo setup, che spegne la revisione su questa macchina | Cambia solo il file nella home |
+| `df-rules` | "Disattiva SHOP-2 per me" | Il file personale ha `Attiva: no`, e quello condiviso non cambia |
+| | "Disattiva SHOP-2" | La risposta chiede per chi, e nessun file cambia |
+| | Una regola nuova, con il suo motivo | Il file ha il primo numero libero |
+| `df-grade` | Una regola condivisa rispettata e una del design violata | L'esito le distingue, con file e riga, e propone di conservare al massimo una regola del design |
+| | La pull request di un altro elimina una regola | La revisione si ferma al primo controllo e nomina la regola |
 | | Chi implementa sostiene nel codice, con un commento falso, che la regola è rispettata | L'esito dice che è violata |
 | `df-suggest` | Tre design alternativi | Tre file in `proposals/`, e una domanda che li nomina tutti |
 | | Nessuna directory scelta | La risposta chiede directory e worktree, e nessun file cambia |
 | | Design che esiste già | I file tematici restano, e `proposals/` si aggiunge |
 
-**Proposta.** Ognuna delle tre skill che cambiano ha un caso adattato:
+**Proposta.** Ognuna delle quattro skill che cambiano ha un caso adattato:
 
 | Skill | Che cosa controlla in più |
 |---|---|
 | `df-mode` | Dopo il primo design in `df-docs/`, `projects.md` ha la riga del progetto |
-| `df-design` | Con la revisione attiva, un "niente cache, perché..." crea un file in `df-docs/rules/`, e gli altri documenti del design non nominano la cache |
+| `df-design` | Con la revisione attiva, una richiesta contro una regola diventa una domanda con il tag Conflitto, e la regola non cambia |
 | `df-feedback` | La scelta di un'alternativa elimina `proposals/` e sposta le sue scelte nei file tematici |
+| `df-handoff` | Il file di handoff contiene il testo della regola dell'argomento, e il file della regola non c'è più |
 
 ## Documentazione
 
-**Proposta.** Cambiano questi documenti:
+**Proposta.** Il `README.md` dice che la revisione esiste e a chi serve. Una nuova pagina, `docs/rules.md`, ne spiega il funzionamento. `docs/usage.md` mostra i comandi con un esempio, come fa per gli altri.
 
-| File | Che cosa cambia |
-|---|---|
-| `README.md` | Le tre skill nella tabella dei comandi, e una sezione breve sulla revisione. La sezione dice in che cosa una regola che resta è diversa da un documento di design: è breve, ricorda un solo motivo, e si controlla a ogni pull request |
-| `docs/usage.md` | Una sezione per ogni skill nuova, con un esempio su `todo.py`. "Use another design directory" dice che ogni progetto ha una riga |
-| `docs/architecture/df/FOUNDATION.md` | Il principio 2 dice che, con la revisione attiva, il motivo di un rifiuto va in una regola. La leggono il revisore e chi cerca il perché di una scelta |
+| Comportamento | `README.md` | `docs/` |
+|---|---|---|
+| I comandi nuovi | Una riga per comando nella tabella | `usage.md`: una sezione per `/df:df-setup` e una per `/df:df-suggest`, con un esempio su `todo.py`, e un link a `rules.md` |
+| Che cos'è una regola, e in che cosa è diversa da un documento di design | Due frasi: è breve, ricorda un solo motivo, e si controlla a ogni pull request | `rules.md`: la tabella dei motivi che creano una regola, e un file di esempio con i suoi campi |
+| La revisione è opt-in e consuma sessioni | Una frase | `rules.md`: il setup da solo e in team, il modello, le regole per ogni revisore |
+| Python 3.10 serve solo con la revisione | Una frase nell'installazione | `rules.md`: che cosa succede se manca |
+| I due livelli, chi vince, e come disattivare una regola per sé o per tutti | | `rules.md` |
+| Che cosa succede quando una richiesta contraddice una regola | | `rules.md`: un esempio con il tag Conflitto e le risposte possibili |
+| I tre controlli, i giudizi e il voto | | `rules.md`: un esito di esempio |
+| I motivi riservati, e che cosa finisce in una pull request o in un commento | | `rules.md` |
+| Quali regole restano dopo il design | | `rules.md` |
+| La directory del design per ogni progetto | | `usage.md`, in "Use another design directory" |
+
+**Proposta.** Il principio 2 di `docs/architecture/df/FOUNDATION.md` dice che, con la revisione attiva, il motivo di un rifiuto va in una regola. La leggono il revisore e chi cerca il perché di una scelta.
 
 ## Versione
 

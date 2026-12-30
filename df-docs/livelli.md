@@ -10,11 +10,13 @@
 | Livello personale | `~/.duck-flamingo/rules/<progetto>/` | Finché l'utente le elimina |
 | Livello condiviso | `.duck-flamingo/rules/`, sotto git | Finché il team le elimina |
 
+Qui e negli altri documenti, `df-docs/` è la [directory del design](setup.md#la-directory-del-design) del progetto, anche quando ha un altro nome.
+
 **Requisito.** Le regole nascono nel design, e l'utente decide quali [conservare](#conservare-le-regole) e in quale livello.
 
 **Requisito.** Tutti i worktree del progetto usano le stesse regole personali.
 
-**Requisito.** Il setup propone `git init` in `~/.duck-flamingo/`. Se l'utente accetta, le skill fanno lì un commit a ogni cambio di regola.
+**Requisito.** Il setup delle regole propone `git init` in `~/.duck-flamingo/`. Se l'utente accetta, le skill fanno lì un commit a ogni cambio di regola.
 
 **Perché.** Fuori da git, una regola riscritta male è persa.
 
@@ -26,16 +28,16 @@
 
 **Requisito.** Prima di togliere `df-docs/`, l'agente che implementa esegue la [revisione](revisione.md) e chiede all'utente quali regole del design conservare e dove. Lo dice una riga nel `README.md` del design.
 
-**Requisito.** La domanda arriva insieme all'esito, in un solo messaggio. Per ogni regola del design, l'agente propone una di queste scelte:
+**Requisito.** La domanda arriva insieme all'esito, in un solo messaggio. Per ogni regola del design, l'agente propone una di queste scelte, e propone di conservarne al massimo una:
 
 | Scelta | Quando la propone |
 |---|---|
-| Conservala nel livello abituale | Una pull request successiva può violarla |
-| Lasciala finire con il design | Riguarda solo questo lavoro, oppure un test la controlla già |
+| Conservala nel livello abituale | È la più importante fra quelle che una pull request successiva può violare |
+| Lasciala finire con il design | Tutte le altre |
 
-**Requisito.** Il livello abituale è quello personale per chi lavora da solo e quello condiviso per un team. Lo sceglie il [setup](setup.md#il-comando).
+**Requisito.** Il livello abituale è quello personale per chi lavora da solo e quello condiviso per un team. Lo sceglie il [setup delle regole](setup.md#il-setup-delle-regole).
 
-**Requisito.** L'utente può indicare il livello mentre parla del design, per esempio "questa vale per tutti" o "questa solo per me". `/df:df-setup` sposta una regola da un livello all'altro.
+**Requisito.** L'utente può indicare il livello mentre parla del design, per esempio "questa vale per tutti" o "questa solo per me". Può spostare una regola da un livello all'altro anche in seguito.
 
 **Proposta.** Dopo la risposta, l'agente sposta i file senza cambiarne il testo. Le regole condivise vanno in un commit a parte, prima di quello che toglie `df-docs/`.
 
@@ -52,17 +54,23 @@
 
 **Requisito.** Per cambiare una regola condivisa solo per sé, l'utente ha nel livello personale un file con lo stesso nome, che contiene solo i campi diversi. `Attiva: no` sospende la regola sulla sua macchina.
 
-"disattiva X" chiede se per me o per altri
-"disattiva X per me" crea o aggiorna il file con attiva: no
-"disattiva X per tutti" aggiorna il file con attiva: sul repo
-un disattivato sul repo vale come cancellazione
-Forse abbiamo bisogno di avere skill nuove, /df:rules-activate, /df:rules-deactvate, /df:rules-delete e /df:rules-create (per andare fuori dal setup)?
-
 **Proposta.** Quando si legge la pull request di un altro, dal file personale con lo stesso nome conta solo il `Motivo`, se la regola condivisa non lo ha. Le regole che esistono solo nel livello personale valgono come controlli in più.
 
 **Requisito.** L'esito elenca le regole condivise sospese, anche nella descrizione della pull request.
 
 **Requisito.** L'elenco comprende anche le regole condivise che il livello personale cambia, e i contrasti fra due regole diverse.
+
+## Disattivare una regola
+
+**Requisito.** L'utente disattiva una regola in parole sue, e le parole dicono per chi:
+
+| L'utente dice | Che cosa fa l'agente |
+|---|---|
+| "Disattiva SHOP-2" | Chiede se vale solo per l'utente o per tutti |
+| "Disattiva SHOP-2 per me" | Crea o aggiorna il file personale con lo stesso nome, con `Attiva: no` |
+| "Disattiva SHOP-2 per tutti" | Aggiorna il file condiviso nel repository, con `Attiva: no` |
+
+**Requisito.** Una regola condivisa con `Attiva: no` vale come una regola eliminata. Nessuna revisione la valuta, e nella pull request che la disattiva conta come un'[eliminazione](revisione.md#ordine-dei-controlli).
 
 ## I motivi riservati
 
@@ -71,3 +79,5 @@ Forse abbiamo bisogno di avere skill nuove, /df:rules-activate, /df:rules-deactv
 **Requisito.** Il controllo riguarda solo le regole nuove. Un motivo che una persona ha scritto a mano in una regola condivisa, con un proprio commit, resta com'è.
 
 **Requisito.** Il motivo riservato va in un file personale con lo stesso nome della regola, che contiene solo il campo `Motivo`.
+
+**Proposta.** La descrizione della pull request e i commenti contengono solo testo del livello condiviso. Una regola personale vi compare con il codice e il giudizio, senza il testo e senza il motivo.

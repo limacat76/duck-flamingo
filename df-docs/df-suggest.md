@@ -45,4 +45,4 @@
 
 **Requisito.** Se la risposta riguarda solo una parte delle alternative, `proposals/` resta con i file ancora in gioco, e la domanda si aggiorna.
 
-**Requisito.** Con la revisione attiva, un'alternativa lasciata diventa una [regola](regole.md#che-cosa-crea-una-regola) solo se l'utente dice perché la scarta, o la esclude a prescindere.
+**Requisito.** Con la revisione attiva, un'alternativa lasciata diventa una [regola](regole.md#che-cosa-crea-una-regola) se l'utente dice perché la scarta. Se la esclude a prescindere, l'agente propone la regola in `open-questions.md`.
