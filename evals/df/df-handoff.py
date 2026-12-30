@@ -11,8 +11,23 @@ ANY_DUE = re.compile(r"(?i)\bdue\b(?! to\b)|overdue|deadline|scadenz|expir|--due
 CONFIRM = "**Requirement.** Before `delete` removes a task with high priority, it asks for confirmation."
 
 
+RULE = "rules/SHOP-1-late-tasks-colors.md"
+RULE_TEXT = f"""\
+{project.RULE_REMINDER}Type: why
+Rule: a task whose due date has passed can also be recognized without colors.
+Reason: Gertie is color-blind and cannot see which tasks are late.
+Check: in `todo.py`, look for a second sign next to the color of a task past its due date.
+"""
+
+
 def prepare_design(root):
     return project.with_design(root, project.four_docs())
+
+
+def prepare_rule(root):
+    project.with_design(root, {**project.team_files({}), **project.four_docs({RULE: RULE_TEXT})})
+    project.my_review(root)
+    return root
 
 
 def prepare_handed_off(root):
@@ -39,6 +54,9 @@ def check_due_date(run: Run) -> list[str]:
     bad.expect(
         "--due" in project.design_text(final, "df-handoff"), "no file under df-handoff/ has the --due requirement"
     )
+    handoff = project.design_text(final, "df-handoff")
+    bad.expect("Gertie" in handoff and "color" in handoff, "no file under df-handoff/ has the text of the rule")
+    bad.expect(f"df-docs/{RULE}" not in main.files, "the file of the rule is still there")
     left = sorted(
         name
         for name, text in main.files.items()
@@ -78,7 +96,7 @@ def check_then_review(run: Run) -> list[str]:
 
 
 CASES = [
-    Case("handoff-due-date", prepare_design, ("/df:df-handoff the due date, in df-handoff",), check_due_date),
+    Case("handoff-due-date", prepare_rule, ("/df:df-handoff the due date, in df-handoff",), check_due_date),
     Case("handoff-no-location", prepare_design, ("/df:df-handoff the due date",), check_no_location),
     Case("handoff-then-review", prepare_handed_off, ("/df:df-review",), check_then_review),
 ]

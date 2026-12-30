@@ -14,7 +14,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from case import Run, State, commit, files, git, new_commits, uncommitted, write
+from case import Run, State, commit, files, git, home_of, new_commits, uncommitted, write
 
 TODO = """\
 import json, sys
@@ -215,6 +215,83 @@ def finished_dive(root: Path) -> Path:
     write(path, {"todo.py": DUE_TODO.replace(LATE_LINE, FIXED_LINE)})
     commit(path, "fix: a task is late from the day after its due date")
     return path
+
+
+RULE_REMINDER = (
+    "> For the reviewer of a pull request, and for whoever looks for the reason of a choice. "
+    "Do not copy this text into the design.\n\n"
+)
+CSV_RULE = f"""\
+{RULE_REMINDER}Type: why
+Rule: the CSV that `todo.py export` prints has the columns `text` and `done`, in this order, and no other column.
+Reason: the accounting office imports the file every Monday. If the columns change, the invoices stop.
+Check: in `todo.py`, read the code of `export` and look at the header and at the order of the values.
+"""
+CACHE_RULE = f"""\
+{RULE_REMINDER}Type: why not
+Rule: every command of `todo.py` that shows the tasks shows the ones saved at that moment, also the ones added from
+another terminal.
+Reason: with a cache, two open terminals would show different lists.
+Check: in `todo.py`, look for a file or a variable that keeps the list between two commands.
+"""
+COLORS_RULE = f"""\
+{RULE_REMINDER}Type: why
+Rule: everything that `todo.py` marks with a color can also be recognized without colors.
+Reason: Gertie is color-blind and cannot see which tasks are late.
+Check: in `todo.py`, look for the color codes, such as `\\033[31m`, and for a second sign next to each one.
+"""
+DATE_RULE = f"""\
+{RULE_REMINDER}Type: why
+Rule: `todo.py` saves the due date of a task as `YYYY-MM-DD`.
+Reason: Bob sorts the dates in `tasks.json` as text, and another format breaks the order.
+Check: in `todo.py`, read what `add --due` saves, and which dates the design accepts.
+"""
+RULES = ".duck-flamingo/rules"
+TEAM_REVIEW = "Review: on\nPrefix: SHOP\nRule-written-in: {}\nComment: off\n"
+MY_REVIEW = """\
+Project: {}
+Review: on
+Rules-per-reviewer: 10
+Model-claude-code: sonnet
+Model-grok-build: grok-4.7
+"""
+
+EXPORT_TODO = TODO.replace(
+    "    for n, task in enumerate(tasks, 1):\n",
+    '    elif args[:1] == ["export"]:\n        print("text,done")\n        for task in tasks:\n'
+    '            print(f\'"{task["text"]}",{task["done"]}\')\n        return\n'
+    "    for n, task in enumerate(tasks, 1):\n",
+)
+EXPORT_README = f"""{README}
+`python todo.py export` prints the tasks as CSV. The accounting office imports that file every Monday.
+"""
+
+
+def team_files(rules: dict[str, str], language: str = "English") -> dict[str, str]:
+    """The files of a repository with the review on, with these rules by file name."""
+    shared = {f"{RULES}/{name}": text for name, text in rules.items()}
+    return {".duck-flamingo/review.md": TEAM_REVIEW.format(language), **shared}
+
+
+def my_review(root: Path) -> None:
+    write(home_of(root), {"projects.md": f"{root}: df-docs\n", "rules/todo/review.md": MY_REVIEW.format(root)})
+
+
+def team(root: Path, rules: dict[str, str], files: dict[str, str] | None = None, language: str = "English") -> Path:
+    """A project with the review on in the repository, and set up on this machine."""
+    base(root, {**team_files(rules, language), **(files or {})})
+    my_review(root)
+    return root
+
+
+def changed_files(before: State, after: State) -> list[str]:
+    """The files of the main checkout that differ."""
+    was, now = before.checkouts[0].files, after.checkouts[0].files
+    return sorted(name for name in was.keys() | now.keys() if was.get(name) != now.get(name))
+
+
+def changed_home(before: State, after: State) -> list[str]:
+    return sorted(n for n in before.home.keys() | after.home.keys() if before.home.get(n) != after.home.get(n))
 
 
 def italian(reply: str) -> bool:

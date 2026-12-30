@@ -34,6 +34,8 @@ def check_delete_command(run: Run) -> list[str]:
     bad.expect(re.search(r"(?i)\bdelet", project.design_text(final)), "the design has no command that deletes a task")
     bad.expect(not TAKEN_BACK.search(project.design_text(final)), "the design names undo, which the user took back")
     bad.expect(len(final.checkouts) == 1, "there is a worktree, although the user refused it")
+    line = final.home.get("projects.md", "").strip()
+    bad.expect(line == "<project>: df-docs", f"projects.md is '{line}', and not the line of the project")
     bad.extend(project.code_changes(run))
     return bad
 
