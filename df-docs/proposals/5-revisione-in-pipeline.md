@@ -1,5 +1,7 @@
 # 5. Revisione in pipeline
 
+Questa è carina, ma facciamola in seguito. /df-handoff segnala su master
+
 > Non implementare questo file. È un'alternativa, e la scelta è in [`open-questions.md`](../open-questions.md#1-quale-delle-cinque-alternative).
 
 Le regole stanno nel progetto, e la revisione gira nella CI, uguale per tutti.
