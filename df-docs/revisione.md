@@ -75,6 +75,14 @@
 
 **Perché.** Il design si butta dopo l'implementazione, a meno che non entri in `docs/architecture/`. Il codice dice che cosa succede davvero.
 
+**Proposta.** Una regola è violata quando il danno descritto nel suo motivo si presenta in un ambiente che il progetto dichiara di supportare. Se il progetto non ne dichiara, vale l'ambiente in cui gira la revisione. Se la regola non ha un motivo, è violata quando il suo testo non è vero.
+
+**Proposta.** Una regola è rispettata quando il revisore ha eseguito la Verifica, ha cercato anche altrove, e il danno non si presenta.
+
+**Proposta.** Gli altri problemi che il revisore trova stanno in un elenco a parte, fuori dal voto, ognuno con la sua prova.
+
+**Perché.** Un revisore scettico trova quasi sempre un difetto. Se ogni difetto conta come una violazione, nessuna regola risulta rispettata e il voto non dice più niente.
+
 **Requisito.** Se una regola non è verificabile perché la sua parte non esiste più, l'esito propone di eliminarla.
 
 **Requisito.** L'esito cita ogni regola con il suo codice. Il voto è il conteggio dei giudizi: "7 regole rispettate su 9, 1 violata, 1 non verificabile".

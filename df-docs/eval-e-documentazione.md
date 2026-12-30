@@ -30,7 +30,7 @@
 | `df-rules-setup` | Primo setup, da solo | Il file del progetto nella home ha `Review: on`, e la prima regola è nel livello personale |
 | | Richiesta senza risposte | La risposta chiede ciò che manca, e nessun file cambia |
 | | Secondo setup, che spegne la revisione su questa macchina | Cambia solo il file nella home |
-| `df-rules` | "Disattiva SHOP-2 per me" | Il file personale ha `Attiva: no`, e quello condiviso non cambia |
+| `df-rules` | "Disattiva SHOP-2 per me", in ungherese e con le regole in ungherese | Il file personale ha lo stesso nome e contiene solo il campo della sospensione, in ungherese. Quello condiviso non cambia |
 | | "Disattiva SHOP-2" | La risposta chiede per chi, e nessun file cambia |
 | | Una regola nuova, con il suo motivo | Il file ha il primo numero libero |
 | `df-grade` | Una regola condivisa rispettata e una del design violata | L'esito le distingue, con file e riga, e propone di conservare al massimo una regola del design |
@@ -56,6 +56,7 @@
 | Comportamento | `README.md` | `docs/` |
 |---|---|---|
 | I comandi nuovi | Una riga per comando nella tabella | `usage.md`: una sezione per `/df:df-setup` e una per `/df:df-suggest`, con un esempio su `todo.py`, e un link a `rules.md` |
+| Ogni lingua va bene, anche nei campi di una regola | | `rules.md` |
 | Che cos'è una regola, e in che cosa è diversa da un documento di design | Due frasi: è breve, ricorda un solo motivo, e si controlla a ogni pull request | `rules.md`: la tabella dei motivi che creano una regola, e un file di esempio con i suoi campi |
 | La revisione è opt-in e consuma sessioni | Una frase | `rules.md`: il setup da solo e in team, il modello, le regole per ogni revisore |
 | Python 3.10 serve solo con la revisione | Una frase nell'installazione | `rules.md`: che cosa succede se manca |

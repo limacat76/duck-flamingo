@@ -39,7 +39,7 @@ Qui e negli altri documenti, `df-docs/` è la [directory del design](setup.md#la
 
 **Requisito.** L'utente può indicare il livello mentre parla del design, per esempio "questa vale per tutti" o "questa solo per me". Può spostare una regola da un livello all'altro anche in seguito.
 
-**Proposta.** Dopo la risposta, l'agente sposta i file senza cambiarne il testo. Le regole condivise vanno in un commit a parte, prima di quello che toglie `df-docs/`.
+**Proposta.** Dopo la risposta, l'agente sposta i file senza cambiarne il testo. Se il progetto chiede una lingua per i suoi documenti, traduce in quella lingua le regole che passano al livello condiviso. Le regole condivise vanno in un commit a parte, prima di quello che toglie `df-docs/`.
 
 ## Quale livello vince
 
@@ -71,6 +71,8 @@ Qui e negli altri documenti, `df-docs/` è la [directory del design](setup.md#la
 | "Disattiva SHOP-2 per tutti" | Aggiorna il file condiviso nel repository, con `Attiva: no` |
 
 **Requisito.** Una regola condivisa con `Attiva: no` vale come una regola eliminata. Nessuna revisione la valuta, e nella pull request che la disattiva conta come un'[eliminazione](revisione.md#ordine-dei-controlli).
+
+**Requisito.** `Attiva: no` è la forma italiana. L'agente scrive e riconosce la sospensione nella lingua della regola.
 
 ## I motivi riservati
 
