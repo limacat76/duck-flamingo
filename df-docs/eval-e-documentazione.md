@@ -2,7 +2,7 @@
 
 ## Le skill che cambiano
 
-**Proposta.** L'implementazione tocca queste skill. La tabella segue le proposte sui [due setup](setup.md#due-comandi) e sui [comandi delle regole](open-questions.md):
+**Requisito.** L'implementazione tocca queste skill. La tabella segue le proposte sui [due setup](setup.md#due-comandi) e sui [comandi delle regole](open-questions.md):
 
 | Skill | Che cosa cambia | Chi la avvia |
 |---|---|---|
@@ -16,11 +16,11 @@
 | `df-feedback` | Crea, cambia ed elimina le regole, applica la risposta a un conflitto e la scelta fra le alternative | L'utente o l'agente |
 | `df-handoff` | Le regole dell'argomento diventano testo del file di handoff | L'utente o l'agente |
 
-**Proposta.** La tabella di `tests/test_invocation.py` riceve le skill nuove.
+**Requisito.** La tabella di `tests/test_invocation.py` riceve le skill nuove.
 
 ## Eval
 
-**Proposta.** Ogni skill nuova ha tre casi:
+**Requisito.** Ogni skill nuova ha tre casi:
 
 | Skill | Caso | Che cosa controlla |
 |---|---|---|
@@ -40,7 +40,7 @@
 | | Nessuna directory scelta | La risposta chiede directory e worktree, e nessun file cambia |
 | | Design che esiste già | I file tematici restano, e `proposals/` si aggiunge |
 
-**Proposta.** Ognuna delle quattro skill che cambiano ha un caso adattato:
+**Requisito.** Ognuna delle quattro skill che cambiano ha un caso adattato:
 
 | Skill | Che cosa controlla in più |
 |---|---|
@@ -51,7 +51,7 @@
 
 ## Documentazione
 
-**Proposta.** Il `README.md` dice che la revisione esiste e a chi serve. Una nuova pagina, `docs/rules.md`, ne spiega il funzionamento. `docs/usage.md` mostra i comandi con un esempio, come fa per gli altri.
+**Requisito.** Il `README.md` dice che la revisione esiste e a chi serve. Una nuova pagina, `docs/rules.md`, ne spiega il funzionamento. `docs/usage.md` mostra i comandi con un esempio, come fa per gli altri.
 
 | Comportamento | `README.md` | `docs/` |
 |---|---|---|
@@ -67,7 +67,7 @@
 | Quali regole restano dopo il design | | `rules.md` |
 | La directory del design per ogni progetto | | `usage.md`, in "Use another design directory" |
 
-**Proposta.** Il principio 2 di `docs/architecture/df/FOUNDATION.md` dice che, con la revisione attiva, il motivo di un rifiuto va in una regola. La leggono il revisore e chi cerca il perché di una scelta.
+**Requisito.** Il principio 2 di `docs/architecture/df/FOUNDATION.md` dice che, con la revisione attiva, il motivo di un rifiuto va in una regola. La leggono il revisore e chi cerca il perché di una scelta.
 
 ## Versione
 

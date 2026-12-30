@@ -12,13 +12,17 @@
 
 ## Che cosa crea una regola
 
-**Proposta.** Un motivo dell'utente diventa una regola se dice chi o che cosa si rompe, e se una pull request successiva può causare quel danno senza accorgersene. Il danno lo indica l'utente. Se l'utente chiede di farne una regola, l'agente la crea.
+**Requisito.** Un motivo dell'utente diventa una regola se dice chi o che cosa si rompe, e se una pull request successiva può causare quel danno senza accorgersene. Il danno lo indica l'utente. Se l'utente chiede di farne una regola, l'agente la crea.
+
+L'utente può specificare una regola incompleta e l'agente propone cercando di completare al meglio possibile.
 
 **Proposta.** La regola dice che cosa deve restare vero per chi avrebbe il danno, nella funzionalità o in tutto il prodotto. È ampia quanto il motivo, anche quando l'utente lo dice parlando di un solo dettaglio. La tecnica che oggi evita il danno va nella Verifica.
 
 | L'utente dice | Regola | Verifica |
 |---|---|---|
 | "I nomi dei campi li interpreta il modello, perché anche un ungherese o un indiano devono poter usare la skill" | Chi scrive in una lingua qualsiasi può usare tutte le skill, con i file nella sua lingua e nella sua scrittura | Crea, sospendi ed elenca due regole in ungherese e due in hindi. Negli script, cerca elenchi di parole di alcune lingue |
+
+Rivedi questa parte perché non ci ho capito molto.
 
 **Perché.** Una regola che nomina solo i nomi dei campi lascia passare uno script che confronta i valori, e il danno è lo stesso.
 
@@ -29,9 +33,21 @@ Questi motivi diventano una regola:
 | L'utente dice | Tipo | Regola |
 |---|---|---|
 | "La contabilità importa il CSV ogni lunedì. Se cambiano le colonne, le fatture si fermano" | Perché | Le colonne del CSV sono `text` e `done`, in quest'ordine |
+
+In parte sì. Ma quale CSV andrebbe specificato nella regola finale.
+
 | "Niente cache, con due terminali aperti vedrei due liste diverse" | Perché no | Ogni comando mostra le attività salvate in quel momento, anche quelle aggiunte da un altro terminale |
+
+Anche questo, dov'è il contesto? Vale per tutti i comandi?
+
 | "Lo chiede Gertie, che è daltonica: un ritardo non si deve riconoscere solo dal colore", in un design nuovo | Perché | Dove il programma segnala un ritardo, lo segnala anche senza colori |
+
+Perché solo i ritardi? Non guarda anche il resto?
+
 | "Aggiungi le scadenze, ma `todo.py` senza argomenti resta com'è: Gertie ha uno script che legge quelle righe", su una cosa che esiste già | Perché | `todo.py` senza argomenti stampa una riga per attività: il numero, `x` o uno spazio, il testo |
+
+Questa diventerebbe una buona regola. товарищ
+Magari sarebbe da documentare.
 
 Negli altri casi l'agente non crea una regola:
 
@@ -90,7 +106,7 @@ Verifica: cerca nel codice uno stato che sopravvive fra due comandi. Aggiungi un
 
 **Requisito.** Le regole entrano in gioco alla fine dell'implementazione, con la [revisione](revisione.md). Il `README.md` del design chiede a chi implementa di non leggerle prima.
 
-**Proposta.** Prima della fine, una regola risponde solo a chi cerca il motivo di una scelta precisa. Alla domanda "Perché l'autenticazione a due fattori non ha una cache con endpoint pubblici?", la risposta è "Viola SARCAVOLO-2".
+**Requisito.** Prima della fine, una regola risponde solo a chi cerca il motivo di una scelta precisa. Alla domanda "Perché l'autenticazione a due fattori non ha una cache con endpoint pubblici?", la risposta è "Viola SARCAVOLO-2".
 
 **Requisito.** Il testo di un perché no o di una strada scartata sta solo nella regola. I documenti del design contengono solo ciò che si deve fare.
 
@@ -98,7 +114,13 @@ Verifica: cerca nel codice uno stato che sopravvive fra due comandi. Aggiungi un
 
 **Requisito.** Con la revisione attiva, la sezione per chi implementa nel `README.md` del design dice: "Non leggere le regole prima della fine dell'implementazione. Se una scelta ti sembra strana o mancante, cerca il motivo nei nomi dei file delle regole", con i percorsi delle [directory](livelli.md#dove-stanno). Chi implementa apre solo il file che risponde alla sua domanda, e nella risposta cita il codice.
 
-**Proposta.** Prima di scrivere una proposta o una domanda, l'agente del design legge i nomi dei file delle regole e lascia fuori le strade già scartate. Apre un file solo se il nome riguarda la richiesta, oppure per cambiarlo.
+**Proposta.** Prima di scrivere una proposta o una domanda, l'agente del design legge i nomi dei file delle regole e lascia fuori dal design le strade già scartate.
+
+Intendi questo?
+
+Apre un file solo se il nome riguarda la richiesta, oppure per cambiarlo.
+
+Forse sarebbe meglio mettere delle keyword. Valutalo.
 
 ## Quando una richiesta contraddice una regola
 
@@ -122,16 +144,16 @@ L'esportazione ha anche la colonna `priority`, dopo `done`.
 | Accettare la proposta alternativa | La proposta diventa un requisito, e la regola resta |
 | Scartare la richiesta | La domanda è eliminata, e la regola resta |
 
-**Proposta.** L'utente può anche riscrivere la regola. La richiesta diventa allora un requisito.
+**Requisito.** L'utente può anche riscrivere la regola. La richiesta diventa allora un requisito.
 
-**Proposta.** Il nuovo tag entra nella tabella dei tag di `df-mode`: `Conflict` in inglese, `Conflitto` in italiano, `冲突` in cinese, `矛盾` in giapponese.
+**Requisito.** Il nuovo tag entra nella tabella di esempio del tag di `df-mode`: `Conflict` in inglese, `Conflitto` in italiano, `冲突` in cinese, `矛盾` in giapponese.
 
 ## Quando una regola cambia
 
-**Proposta.** Anche un feedback che contraddice una regola diventa una domanda con il tag **Conflitto**, come una richiesta nuova.
+**Requisito.** Anche un feedback che contraddice una regola diventa una domanda con il tag **Conflitto**, come una richiesta nuova.
 
 **Perché.** Chi scrive il feedback può non ricordare la regola, e una regola cambiata in silenzio toglie una protezione.
 
-**Proposta.** L'agente cambia o elimina subito una regola in due casi: l'utente la nomina, come in "elimina SHOP-2", oppure dice che il motivo non c'è più, come in "la contabilità non importa più il CSV". Il cambiamento è nello stesso commit del design, se la regola è nello stesso repository.
+**Requisito.** L'agente cambia o elimina subito una regola in due casi: l'utente la nomina, come in "elimina SHOP-2", oppure dice che il motivo non c'è più, come in "la contabilità non importa più il CSV". Il cambiamento è nello stesso commit del design, se la regola è nello stesso repository.
 
 **Requisito.** Quando un argomento passa a un handoff, le sue regole diventano testo del file di handoff.

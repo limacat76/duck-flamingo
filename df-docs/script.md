@@ -45,16 +45,16 @@
 
 **Perché.** Anche un ungherese o un indiano devono poter usare la skill.
 
-**Proposta.** Uno script legge solo tre cose: il nome del file di una regola, le righe di `review.md`, e i giudizi `pass`, `fail` e `unverifiable` che l'agente passa a `grade.py report`. Le righe di `review.md` e i giudizi hanno parole fisse in inglese, perché li scrivono uno script o l'agente. Nella chat, l'agente li dice nella lingua dell'utente.
+**Requisito.** Uno script legge solo tre cose: il nome del file di una regola, le righe di `review.md`, e i giudizi `pass`, `fail` e `unverifiable` che l'agente passa a `grade.py report`. Le righe di `review.md` e i giudizi hanno parole fisse in inglese, perché li scrivono uno script o l'agente. Nella chat, l'agente li dice nella lingua dell'utente.
 
-**Proposta.** Il nome del file di una regola è `<prefisso>-<numero>-<titolo>.md`, con un titolo di poche parole e un numero in cifre da 0 a 9. Il prefisso e il titolo sono in qualsiasi scrittura, e il prefisso è tutto ciò che precede il primo numero fra due trattini. Gli script leggono e scrivono in UTF-8, anche da standard input e su standard output.
+**Requisito.** Il nome del file di una regola è `<prefisso>-<numero>-<titolo>.md`, con un titolo di poche parole e un numero in cifre da 0 a 9. Il prefisso e il titolo sono in qualsiasi scrittura, e il prefisso è tutto ciò che precede il primo numero fra due trattini. Gli script leggono e scrivono in UTF-8, anche da standard input e su standard output.
 
-**Proposta.** I commit, le domande e il commento sulla pull request li fa la skill.
+**Requisito.** I commit, le domande e il commento sulla pull request li fa la skill.
 
 ## Controlli
 
 **Requisito.** `tests/df/test_rules.py` e `tests/df/test_grade.py` provano gli script su repository temporanei. In `evals/config.py`, i file del plugin `df` comprendono anche `scripts`. Senza, le sessioni di eval partono con una copia del plugin che non ha gli script.
 
-**Proposta.** I test provano `add`, `list`, `move` e `delete` su regole in ungherese e in hindi, con il prefisso e il titolo nella stessa scrittura. Due regole con lo stesso titolo restano due file, e il testo esce uguale a com'è entrato. Un test ripete la prova con `PYTHONIOENCODING=cp1252`.
+**Requisito.** I test provano `add`, `list`, `move` e `delete` su regole in ungherese e in hindi, con il prefisso e il titolo nella stessa scrittura. Due regole con lo stesso titolo restano due file, e il testo esce uguale a com'è entrato. Un test ripete la prova con `PYTHONIOENCODING=cp1252`.
 
-**Proposta.** `docs/architecture/EVALS.md` dice che un cambiamento in `scripts/` non seleziona nessun caso, e che i casi delle skill che usano lo script si nominano con `--case`.
+**Requisito.** `docs/architecture/EVALS.md` dice che un cambiamento in `scripts/` non seleziona nessun caso, e che i casi delle skill che usano lo script si nominano con `--case`.
