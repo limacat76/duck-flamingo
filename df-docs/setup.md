@@ -94,6 +94,10 @@ Model-grok-build: grok-4.7
 
 La chiave in `Project` è la stessa di `projects.md`, e due progetti con lo stesso nome hanno due directory diverse. Se il livello abituale è quello personale, questo file contiene anche le righe che altrimenti stanno nel repository. `Review: off` spegne la revisione su questa macchina, anche quando il repository la attiva.
 
+**Requisito.** Quando il repository attiva la revisione, `Review: off` nella home ferma solo `/df:df-grade` su questa macchina. Le altre skill continuano a creare e rispettare le regole. Il `README.md` del design chiede allora a chi implementa solo quali regole conservare e dove.
+
+**Perché.** Chi spegne la revisione può farlo per risparmiare soldi e tempo, e guardare solo le regole che gli interessano.
+
 ## Il modello del revisore
 
 **Requisito.** Al primo `/df:df-grade` in un progetto clonato che ha la revisione attiva, l'agente chiede se continuare e con quale modello.

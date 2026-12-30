@@ -2,7 +2,7 @@
 
 **Requisito.** Alla fine dell'implementazione, il repository di Duck Flamingo attiva la revisione nel [livello condiviso](livelli.md), con il prefisso `DF` e `Rule-written-in: English`.
 
-**Requisito.** Le regole sono tre. `DF-1` è [quella su `df-docs/`](revisione.md#la-prima-regola). Le altre due riguardano le lingue e valgono per ogni pull request.
+**Requisito.** Le regole sono quattro, e valgono per ogni pull request. `DF-1` è [quella su `df-docs/`](revisione.md#la-prima-regola), `DF-2` e `DF-3` riguardano [le lingue](#le-regole-sulle-lingue), `DF-4` riguarda [le directory di lavoro](#la-regola-sulle-directory-di-lavoro).
 
 ## La prima revisione
 
