@@ -1,6 +1,6 @@
 # La revisione
 
-**Requisito.** Nei progetti che la attivano, la revisione valuta design e implementazione prima della pull request.
+**Requisito.** Nei progetti che la attivano, la revisione valuta l'implementazione contro le regole e contro il design, prima della pull request.
 
 **Requisito.** Anche chi legge la pull request di un altro può eseguire la revisione.
 
@@ -12,7 +12,7 @@
 
 **Requisito.** La revisione è una nuova skill, `/df:df-grade`. La avvia l'utente, oppure l'agente che ha finito l'implementazione.
 
-**Perché.** Chi attiva la revisione nel setup ha già accettato le sue sessioni.
+**Perché.** Chi attiva la revisione ha già accettato le sue sessioni.
 
 **Requisito.** L'argomento dice che cosa valutare, e quindi [quale livello vince](livelli.md#quale-livello-vince):
 
@@ -21,11 +21,29 @@
 | `/df:df-grade` | Il branch corrente | Chi apre la pull request |
 | `/df:df-grade 42` | La pull request 42, senza cambiare il checkout corrente | Chi la legge |
 
-**Requisito.** Con la revisione attiva, il `README.md` del design dice a chi implementa: "Prima di togliere `df-docs/` e aprire la pull request, esegui `/df:df-grade` e chiedi all'utente quali regole conservare e dove."
+**Requisito.** Con la revisione attiva, il `README.md` del design dice a chi implementa: "Prima di togliere `df-docs/` e aprire la pull request, esegui `/df:df-grade` e chiedi all'utente quali regole conservare e dove. Proponi di conservare al massimo la più importante."
 
-Proponendo al massimo la più importante come default.
+**Requisito.** Prima di partire, il comando dice in una riga quante regole valuta, con quanti revisori e su quale modello. Se la revisione non è attiva, propone il [setup delle regole](setup.md#il-setup-delle-regole) e si ferma. Se non ci sono regole attive, lo dice e si ferma.
 
-**Requisito.** Prima di partire, il comando dice in una riga quante regole valuta, con quanti revisori e su quale modello. Se la revisione non è attiva, propone `/df:df-setup` e si ferma. Se non ci sono regole attive, lo dice e si ferma.
+## Ordine dei controlli
+
+**Requisito.** La revisione della pull request di un altro fa tre controlli, in quest'ordine:
+
+| Controllo | Quando | Che cosa succede se fallisce |
+|---|---|---|
+| 1. Le regole del branch della pull request contro quelle del branch di destinazione | Sempre | Se due regole sono in conflitto, o se la pull request elimina una regola, la revisione si ferma |
+| 2. Le regole nuove contro il design del branch di destinazione | Solo se il [setup delle regole](setup.md#il-setup-delle-regole) lo attiva | L'esito lo segnala, e la revisione continua |
+| 3. La pull request contro il design nuovo | Sempre | L'esito riporta i [giudizi](#lesito) |
+
+**Proposta.** Quando si ferma al primo controllo, la revisione mostra le regole in conflitto o eliminate e chiede a chi legge se accetta il cambiamento. Dopo un sì, continua con gli altri controlli.
+
+**Perché.** Una pull request può eliminare una regola apposta, e in quel caso il resto va controllato lo stesso.
+
+**Proposta.** Per il secondo controllo, il design del branch di destinazione è la sua directory `df-docs/`, se c'è, come nel branch da cui parte una dive. Altrimenti è `docs/architecture/`, o un'altra directory indicata nel setup. Se non c'è nessuna delle due, l'esito dice che il controllo è saltato.
+
+**Proposta.** Il terzo controllo valuta il codice contro ogni regola attiva e contro il design. I punti del design che il codice non segue stanno in un elenco a parte, fuori dal voto, con file e riga.
+
+**Proposta.** La revisione del proprio branch fa gli stessi controlli, nello stesso ordine. Il branch di destinazione è quello su cui si apre la pull request.
 
 ## Il revisore
 
@@ -37,19 +55,11 @@ Proponendo al massimo la più importante come default.
 
 **Proposta.** Per la pull request di un altro, le regole condivise e il codice vengono dal branch della pull request. Il design viene dall'ultimo commit di quel branch che lo contiene. Se nessun commit lo contiene, il revisore usa solo le regole e il codice.
 
-- 1. obbligatorio. si valutano prima i conflitti fra le regole del branch destinazione e del branch sorgente e ci si ferma in caso di regola in conflitto o eliminazione
-- 2. facoltativo. setuppabile. si valutano le regole nuove contro il design del branch destinazione. In caso di fallimento si segnala
-- 3. obbligatorio si valuta la pr contro il design nuovo
-
-In casi distribuiti (setuppabile, sta nella stessa directory delle regole) tutto questo crea un commento automatico alla PR o meno.
-
 **Requisito.** Il revisore parte dall'ipotesi che la regola sia violata, e cambia idea solo davanti a una prova. Il suo compito contiene solo i materiali dell'elenco, senza il riassunto di chi ha implementato.
 
 **Perché.** Chi ha scritto il codice tende a confermare le proprie scelte.
 
-**Requisito.** Un solo revisore riceve fino a dieci regole. Oltre, i revisori sono più di uno, ognuno con al massimo dieci regole.
-
-Configurabile default 10.
+**Requisito.** Un solo revisore riceve fino a dieci regole. Oltre, i revisori sono più di uno, ognuno con al massimo dieci regole. Il [setup delle regole](setup.md#il-setup-delle-regole) può cambiare questo numero.
 
 **Perché.** Ogni revisore rilegge il diff da capo, e i subagent consumano gli stessi limiti del piano.
 
@@ -60,10 +70,10 @@ Configurabile default 10.
 | Giudizio | Quando | Prova |
 |---|---|---|
 | Rispettata | Una prova lo dimostra | File e riga, oppure un comando con il suo risultato |
-| Violata | Il codice la contraddice | File e riga, e quale dei due la contraddice |
+| Violata | Il codice la contraddice | File e riga del codice |
 | Non verificabile | I materiali non bastano, oppure la parte di cui parla non esiste più | Che cosa manca |
 
-Ho messo il codice perché il design viene scartato a meno che non diventi parte di docs/architecture. Il design mente, il codice no.
+**Perché.** Il design si butta dopo l'implementazione, a meno che non entri in `docs/architecture/`. Il codice dice che cosa succede davvero.
 
 **Requisito.** Se una regola non è verificabile perché la sua parte non esiste più, l'esito propone di eliminarla.
 
@@ -75,16 +85,20 @@ Ho messo il codice perché il design viene scartato a meno che non diventi parte
 
 **Requisito.** La descrizione contiene il voto e le regole che restano violate o non verificabili.
 
-**Requisito.** Per la pull request di un altro, l'esito resta in chat e nomina anche le regole condivise che la pull request aggiunge, cambia o elimina. Diventa un commento sulla pull request solo se l'utente lo chiede.
+**Requisito.** Per la pull request di un altro, l'esito resta in chat e nomina anche le regole condivise che la pull request aggiunge, cambia o elimina. Diventa un commento sulla pull request se l'utente lo chiede, oppure in automatico se il setup delle regole lo prevede.
 
-O è un setup.
+**Requisito.** L'impostazione del commento automatico sta nel repository, insieme alle regole condivise, e vale per tutto il team.
+
+**Proposta.** Il commento automatico parte anche quando la revisione si ferma al primo controllo. Una nuova revisione della stessa pull request aggiorna il commento di chi la esegue, se c'è già.
 
 ## La prima regola
 
 **Requisito.** La prima regola è: "`df-docs/` è cancellata prima della pull request".
 
-**Requisito.** Sul proprio branch, `df-docs/` esiste ancora durante la revisione. L'esito riporta allora questa regola fuori dal voto, come ultimo passo. Chi implementa la controlla dopo la rimozione, con `git ls-files df-docs`.
+**Requisito.** Vale per ogni progetto che attiva la revisione. Il setup delle regole la scrive nel livello abituale, e l'utente può sospenderla come le altre.
 
-Ricordati gli override su df-docs.
+**Perché.** Ogni progetto che usa `df-docs/` ha lo stesso rischio, e il setup mostra subito com'è fatta una regola.
 
-**Requisito.** Se la directory del design ha un altro nome, la regola usa quel nome. Se è fuori dal repository, la regola non serve e il setup non la propone.
+**Requisito.** Sul proprio branch, `df-docs/` esiste ancora durante la revisione. L'esito riporta allora questa regola fuori dal voto, come ultimo passo. Chi implementa la controlla dopo la rimozione, con `git ls-files <directory del design>`.
+
+**Requisito.** Se il progetto usa un'altra [directory del design](setup.md#la-directory-del-design), la regola, il controllo e le righe per chi implementa usano quel nome. Se la directory è fuori dal repository, la regola non serve e il setup non la propone.
