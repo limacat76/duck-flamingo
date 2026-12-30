@@ -22,6 +22,8 @@ Qui e negli altri documenti, `df-docs/` è la [directory del design](setup.md#la
 
 **Requisito.** I commit `design:` comprendono anche `.duck-flamingo/`. Le regole condivise entrano nella pull request, dove i colleghi le leggono come il codice.
 
+**Requisito.** Senza un design aperto, `/df:df-rules` e `/df:df-rules-setup` fanno un commit con i soli file in `.duck-flamingo/`, per esempio `rules: add SHOP-4`, secondo le convenzioni del progetto. Il push resta all'utente.
+
 **Requisito.** Una dive scrive le sue regole nella directory `rules/` del design principale.
 
 ## Conservare le regole

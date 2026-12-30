@@ -8,7 +8,8 @@
 
 | Comando | Che cosa fa | Chi lo usa |
 |---|---|---|
-| `rules.py list` | Elenca le regole del design e dei due livelli con il loro testo intero, abbina i file con lo stesso nome e segnala i numeri doppi | `df-grade`, `df-design`, `df-feedback` e `df-rules` |
+| `rules.py list` | Elenca i nomi dei file delle regole del design e dei due livelli, abbina quelli con lo stesso nome e segnala i numeri doppi | `df-design` e `df-feedback` |
+| `rules.py list --text` | Aggiunge all'elenco il testo intero di ogni regola | `df-grade` e `df-rules` |
 | `rules.py add` | Assegna il primo numero libero e scrive il file con il testo che riceve. Un file che esiste già resta com'è, e il comando dà un errore | `df-design`, `df-feedback` e `df-rules` |
 | `rules.py delete` | Elimina il file nel livello indicato | `df-rules`, `df-feedback` |
 | `rules.py move` | Sposta una regola in un altro livello, senza cambiarne il testo | `df-grade` quando l'utente sceglie che cosa conservare, e `df-rules` |
