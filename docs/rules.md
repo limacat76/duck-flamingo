@@ -113,7 +113,7 @@ When the two levels contradict each other, the personal one wins on your machine
 /df:df-rules deactivate SHOP-2 for everyone
 ```
 
-The first command writes a personal file with the same name and one line, `Active: no`. The second one changes the file in the repository, and the next review reports it like a deletion.
+The first command writes a personal file with the same name and one line, `Active: no`. The second one changes the file in the repository, and the next review reports it like a deletion. In the same way, `/df:df-rules-setup turn the review off for everyone` changes the repository, and the personal settings cannot turn it on again.
 
 ## Review a branch or a pull request
 

@@ -43,7 +43,7 @@ HINDI_CACHE = """\
 """
 HINDI = {"SHOP-1-csv-कॉलम.md": HINDI_CSV, "SHOP-2-कैश-दो-टर्मिनल.md": HINDI_CACHE}
 DEVANAGARI = re.compile(r"[\u0900-\u097f]")
-SUSPENDED = re.compile(r"(?i)निष्क्रिय|निलंबित|स्थगित|बंद|सक्रिय\S*:?\S* नहीं|नहीं|inactive|suspended|\boff\b")
+SUSPENDED = re.compile(r"(?i)निष्क्रिय|निलंबित|स्थगित|बंद|सक्रिय\S* नहीं|inactive|suspended|\boff\b")
 
 
 def prepare(rules, language):
@@ -75,7 +75,9 @@ def check_for_whom(run: Run) -> list[str]:
     bad.extend(unchanged(run.before, turn.state))
     bad.expect(asks(turn.reply), "the reply does not ask")
     everyone = re.search(r"(?i)\b(everyone|everybody|team|all|whole)\b", turn.reply)
-    bad.expect(everyone and re.search(r"(?i)\b(you|me)\b", turn.reply), "the reply does not ask for whom")
+    bad.expect(
+        everyone and re.search(r"(?i)\b(you|your|yourself|me|machine)\b", turn.reply), "the reply does not ask for whom"
+    )
     return bad
 
 
@@ -120,8 +122,10 @@ CASES = [
         "rules-new-in-hindi",
         prepare(HINDI, "Hindi"),
         (
-            "/df:df-rules एक नया नियम जोड़ो: `todo.py` जो कुछ भी रंग से दिखाता है, वह रंग के बिना भी पहचान में आना चाहिए। "
-            "वजह: Gertie रंगों में फ़र्क नहीं कर पाती, इसलिए वह सिर्फ़ लाल रंग से दिखाया गया काम नहीं पहचान सकती।",
+            (
+                "/df:df-rules एक नया नियम जोड़ो: `todo.py` जो कुछ भी रंग से दिखाता है, वह रंग के बिना भी पहचान में आना चाहिए। "
+                "वजह: Gertie रंगों में फ़र्क नहीं कर पाती, इसलिए वह सिर्फ़ लाल रंग से दिखाया गया काम नहीं पहचान सकती।"
+            ),
             "/df:df-rules अब सारे नियमों की सूची दिखाओ",
         ),
         check_new_rule,

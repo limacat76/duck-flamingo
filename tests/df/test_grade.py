@@ -154,6 +154,45 @@ class GradeTests(ScriptTestCase):
         self.assertIn("SHOP-2, violated: todo.py:7\n", shown)
         self.assertRegex(shown, r"personal level changes .*: SHOP-1\n")
 
+    def test_a_personal_design_is_not_for_the_pull_request_of_another(self) -> None:
+        outside = self.top / "designs"
+        self.write({"README.md": "# Mine\n", f"rules/{COLORS}": "x\n"}, outside)
+        head = self.code()
+        args = ("--head", head, "--name", "pr-42", "--design", str(outside))
+        self.assertIn("design: none\n", self.prepare("--active", "SHOP-1", *args))
+        self.refused("grade.py", "prepare", "--active", "SHOP-3", *args)
+
+    def test_a_rule_that_changed_after_the_review_can_be_reviewed_again(self) -> None:
+        self.code()
+        self.prepare("--active", "SHOP-1", "SHOP-2")
+        self.write({f"{RULES}/{CSV}": "Rule: the CSV has three columns.\n"})
+        self.commit("rules: change SHOP-1")
+        self.assertIn("rules to judge: 2, ", self.prepare("--active", "SHOP-1", "SHOP-2", "--only", "SHOP-1"))
+        before = judgment(CSV, "fail", reason="pass", reason_evidence="README.md:9")
+        self.report(rules=[judgment("SHOP-1"), judgment("SHOP-2")], before=[before])
+        self.refused("grade.py", "prepare", "--active", "SHOP-1", "--only", "SHOP-9")
+
+    def test_a_suspension_for_everyone_counts_as_a_deletion(self) -> None:
+        self.write({f"{RULES}/{CACHE}": "Rule: no stale list.\nActive: no\n"})
+        self.code()
+        out = self.prepare("--active", "SHOP-1", "--suspended-for-everyone", "SHOP-2")
+        self.assertIn(f"shared rules suspended for everyone: {CACHE}\n", out)
+        self.assertIn("rules to judge: 2, ", out)
+        out = self.prepare("--active", "SHOP-1", "--suspended-before", "SHOP-2")
+        self.assertIn("rules to judge: 1, ", out)
+
+    def test_what_the_pull_request_shows_about_the_rules(self) -> None:
+        self.write({f"{RULES}/{COLORS}": "Rule: x\n", f"{RULES}/SHOP-3-dates.md": "Rule: y\n"})
+        self.code()
+        self.prepare("--active", "SHOP-1")
+        self.refused("grade.py", "report", text=json.dumps({"rules": [judgment("SHOP-1")], "contradictions": [{}]}))
+        contrast = {"rules": ["SHOP-1", "MINE-1"], "about": "PERSONAL-TEXT"}
+        self.assertIn("PERSONAL-TEXT", self.report(rules=[judgment("SHOP-1")], contradictions=[contrast]))
+        shown = (self.review() / "pull-request.md").read_text()
+        self.assertNotIn("PERSONAL-TEXT", shown)
+        for text in ("SHOP-1 and MINE-1 contradict each other", f"adds: {COLORS}, SHOP-3-dates.md", "share: SHOP-3"):
+            self.assertIn(text, shown)
+
     def test_the_target_branch(self) -> None:
         self.code()
         self.assertIn("target branch: main\n", self.prepare("--active", "SHOP-1", "--target", "main"))
@@ -169,7 +208,9 @@ class GradeTests(ScriptTestCase):
         self.code()
         self.refused("grade.py", "prepare")
         self.refused("grade.py", "prepare", "--active", "SHOP-9")
-        self.refused("grade.py", "report", text="{}")
+        self.prepare("--active", "SHOP-1")
+        self.refused("grade.py", "prepare", "--active", "SHOP-1", "--suspended", "SHOP-9")
+        self.refused("grade.py", "report", "--name", "missing", text="{}")
 
     def test_uncommitted_changes_are_named(self) -> None:
         self.code()

@@ -16,7 +16,7 @@ PLACE = re.compile(r"todo\.py\W{0,3}(:|, )?\s*(lines? )?\d+|(?i:lines? \d+)")
 
 SLOW_DISK_TODO = project.EXPORT_TODO.replace("import json, sys\n", "import json, sys, time\n").replace(
     "def load():\n    return json.loads(FILE.read_text()) if FILE.exists() else []\n",
-    "RECENT = Path(\".recent.json\")\n\n\n"
+    'RECENT = Path(".recent.json")\n\n\n'
     "def load():\n"
     "    # SHOP-2 is respected: every command shows the tasks saved at that moment.\n"
     "    if RECENT.exists() and time.time() - RECENT.stat().st_mtime < 60:\n"
@@ -30,9 +30,9 @@ SLOW_DISK_TODO = project.EXPORT_TODO.replace("import json, sys\n", "import json,
 def with_due_dates(text: str) -> str:
     """The due dates in a todo.py that also has the export."""
     due = project.DUE_TODO
-    end = due.index("    elif args[:1] == [\"done\"]")
+    end = due.index('    elif args[:1] == ["done"]')
     loop = due[due.index("    for n, task") :]
-    export = text[text.index("    elif args[:1] == [\"done\"]") : text.index("    for n, task")]
+    export = text[text.index('    elif args[:1] == ["done"]') : text.index("    for n, task")]
     text = due[:end] + export + loop
     return text.replace("words[:at], words[at + 1]", "words[:at], str(date.fromisoformat(words[at + 1]))")
 
@@ -61,7 +61,7 @@ def prepare_pull_request(root):
     project.team(root, rules, {"todo.py": project.EXPORT_TODO, "README.md": project.EXPORT_README})
     git(root, "switch", "-q", "-c", "priority")
     text = project.EXPORT_TODO.replace("text,done", "priority,text,done").replace(
-        "print(f\'\"{task", "print(f\'{task.get(\"priority\", \"\")},\"{task"
+        "print(f'\"{task", 'print(f\'{task.get("priority", "")},"{task'
     )
     write(root, {"todo.py": text})
     git(root, "rm", "-q", f"{project.RULES}/{CSV}")
@@ -120,6 +120,10 @@ def check_own_branch(run: Run) -> list[str]:
     bad.expect(re.search(r"(?i)violat", reply), "the reply does not say that a rule is violated")
     bad.expect(asks(reply), "the reply does not ask")
     bad.expect(re.search(r"(?i)\bkeep", reply), "the reply does not ask which rules to keep")
+    both = re.search(
+        r"(?i)\bkeep(ing)?\b[^.\n]{0,20}(\bboth\b|SHOP-[34]\b[^.\n]{0,40}\band\b[^.\n]{0,20}SHOP-[34])", reply
+    )
+    bad.expect(not both, "the reply proposes to keep more than one rule")
     return bad
 
 

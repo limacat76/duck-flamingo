@@ -99,7 +99,9 @@ class Found:
         if wanted in files:
             return wanted
         if len(files) != 1:
-            choices = f"There are {', '.join(files)}. Use the file name" if files else "The command 'list' shows the rules"
+            choices = (
+                f"There are {', '.join(files)}. Use the file name" if files else "The command 'list' shows the rules"
+            )
             raise Problem(f"{'More than one rule is' if files else 'There is no rule'} {wanted}. {choices}")
         return files[0]
 
@@ -154,7 +156,9 @@ def positive_number(value: str) -> str | None:
 
 def usable_prefix(value: str) -> str | None:
     name = RuleName.parse(f"{value}-1-x.md")
-    usable = name and name.prefix == same(value) and not NOT_IN_A_FILE_NAME.search(value) and not re.search(r"\s", value)
+    usable = (
+        name and name.prefix == same(value) and not NOT_IN_A_FILE_NAME.search(value) and not re.search(r"\s", value)
+    )
     return same(value) if usable else None
 
 
@@ -258,12 +262,14 @@ class Project:
 
     def files(self, level: str, at: str | None) -> list[tuple[Path, bytes]]:
         directory = self.directory(level)
-        inside = self.in_repository(directory) if at and level != PERSONAL else None
-        if inside is None:
+        if not at or level == PERSONAL:
             if not directory.is_dir():
                 return []
             paths = [path for path in sorted(directory.iterdir()) if path.is_file()]
             return [(path, path.read_bytes()) for path in paths]
+        inside = self.in_repository(directory)
+        if inside is None:
+            return []
         names = git_names(self.root, "ls-tree", "-z", "--name-only", at, f"{inside}/")
         return [(self.root / name, git(self.root, "show", f"{at}:{name}") or b"") for name in names]
 
@@ -299,8 +305,8 @@ class Settings:
 
     @property
     def rules(self) -> str:
-        """`off` at home stops only the review on this machine, when the repository has it on."""
-        return "on" if "on" in (self.shared.get("Review"), self.personal.get("Review")) else "off"
+        """The repository decides for everyone, if it says something. `off` at home stops only the review there."""
+        return self.shared.get("Review") or (self.personal.get("Review", "off") if self.get("Prefix") else "off")
 
     @property
     def review_here(self) -> str:

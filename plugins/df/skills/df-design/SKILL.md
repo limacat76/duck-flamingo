@@ -39,7 +39,7 @@ The `README.md` of the design directory contains these parts, in this order and 
 1. A reminder to remove the design directory before the pull request.
 2. The [worktree line](#worktree-line), if the design has a branch of its own.
 3. One or two sentences about what the product or the change is.
-4. Links to all the other files, in reading order.
+4. Links to all the other files, in reading order. Leave out the files in `rules/` and `proposals/`.
 5. A section for the implementer that says: "When these documents do not specify something, do not stop to ask the user. Prove that your choice works, or implement the simplest solution. Report each choice at the end." If the rules are on, add [the lines for the implementer](../df-mode/rules.md#the-lines-for-the-implementer).
 6. A link to the handoff directory, if there is one. Do not describe the topics in it.
 

@@ -53,7 +53,7 @@ python3 <plugin>/scripts/rules.py setup --personal "Review: on" "Rules-per-revie
 | On this machine | `--personal "Review: off"` |
 | For everyone, when the repository has it on | `--shared "Review: off"` |
 
-If the repository has the review on, `Review: off` in the personal file stops only `/df:df-grade` on this machine. The other commands still write and respect the rules.
+`Review: off` in the repository is for everyone, also for who has `Review: on` in the personal file. If the repository has the review on, `Review: off` in the personal file stops only `/df:df-grade` on this machine. The other commands still write and respect the rules.
 
 ## The first rule
 

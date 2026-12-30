@@ -6,7 +6,9 @@ from pathlib import Path
 
 from tests.df.scripts import ScriptTestCase
 
-HUNGARIAN = "Típus: miért nem\nSzabály: a lista mindig a mentett feladatokat mutatja, „idézőjellel” és 'aposztróffal'.\n"
+HUNGARIAN = (
+    "Típus: miért nem\nSzabály: a lista mindig a mentett feladatokat mutatja, „idézőjellel” és 'aposztróffal'.\n"
+)
 HINDI = "प्रकार: क्यों\nनियम: हर रंग बिना रंग के भी पहचाना जा सके।\nसक्रिय: नहीं\n"
 
 
@@ -176,23 +178,26 @@ class SetupTests(ScriptTestCase):
         for shared, personal, rules, here in (
             (None, None, "off", "off"),
             (None, "on", "on", "on"),
+            (None, "on without a prefix", "off", "off"),
             (None, "off", "off", "off"),
             ("on", None, "on", "ask"),
             ("on", "on", "on", "on"),
             ("on", "off", "on", "off"),
-            ("off", "on", "on", "on"),
+            ("off", "on", "off", "off"),
             ("off", None, "off", "off"),
         ):
             with self.subTest(shared=shared, personal=personal):
                 self.setUp()
                 args = ["--shared", f"Review: {shared}"] if shared else []
-                args += ["--personal", f"Review: {personal}"] if personal else []
+                word = (personal or "").split(" ")[0]
+                prefix = [] if shared or "without" in (personal or "") else ["Prefix: SHOP"]
+                args += ["--personal", f"Review: {word}", *prefix] if personal else []
                 out = self.setup(*args)
                 self.assertIn(f"\nrules: {rules}\nreview on this machine: {here}\n", out)
 
     def test_all_worktrees_share_the_personal_level(self) -> None:
         self.git("worktree", "add", "-q", "-b", "work", str(self.top / "linked"))
-        self.setup("--personal", "Review: on", cwd=self.top / "linked")
+        self.setup("--personal", "Review: on", "Prefix: SHOP", cwd=self.top / "linked")
         self.assertEqual(self.personal()[0], f"Project: {self.root}")
         self.assertIn("review on this machine: on", self.setup())
 

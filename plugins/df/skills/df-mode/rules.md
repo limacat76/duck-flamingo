@@ -4,6 +4,8 @@ Read this file only when the rules are on. [rule.md](../df-rules/rule.md) says h
 
 During a design, a new rule goes in `rules/` in the design directory. The rules of a dive go in the `rules/` of the main design. A rule in `rules/` ends with the design, and the user decides at the end which one to keep.
 
+If the user says for whom a rule is, such as "this is for everyone" or "only for me", the rule still goes in `rules/`. Add the level to the second [line for the implementer](#the-lines-for-the-implementer), such as "The user wants SHOP-4 in the shared level."
+
 ## Before you write a proposal or a question
 
 Run `rules.py list` and read the file names. Leave out of the design what a rule already refused. Open a rule only if its keywords are about the request, or to change it.
@@ -66,7 +68,7 @@ Change or delete a rule at once, without this question, only in two situations: 
 
 ## The lines for the implementer
 
-Add these points to the section for the implementer in the main `README.md`, in the language of the documents and with the real names of the directories:
+Add these points to the section for the implementer in the main `README.md`, in the language of the documents and with the names of the directories in this project. Write the personal one with `~` when it is in the home of the user:
 
 1. "Do not read the rules before the end of the implementation. If a choice looks strange or something seems to be missing, look for the reason in the file names of the rules, in `df-docs/rules/`, `.duck-flamingo/rules/`, and `~/.duck-flamingo/rules/shop/`. Open only the file that answers your question, and name its code in your answer."
 2. "Before you remove `df-docs/` and open the pull request, run `/df:df-grade` and ask the user which rules to keep and where. Propose to keep at most the most important one."

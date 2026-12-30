@@ -66,7 +66,7 @@ Check: in `todo.py`, look at whether every command reads `tasks.json` again. Loo
 | `python3 <plugin>/scripts/rules.py setup` | Shows the settings, and if the rules and the review are on |
 
 - `<rule>` is the file name, or the code if only one file has it.
-- If the design directory is not `df-docs/`, add `--design <directory>`.
+- The script does not know the design directory. It is in `~/.duck-flamingo/projects.md`, on the line that starts with the `project` that `rules.py setup` prints. If that directory is not `df-docs/`, add `--design <directory>` to every command of `rules.py` and `grade.py`, or they do not see the design. Without a line, it is `df-docs/`.
 - Pass the text of a rule with a quoted heredoc, so that quotes and backticks arrive as they are:
 
 ```bash
