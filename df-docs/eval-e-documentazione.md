@@ -98,7 +98,7 @@ I casi di `df-grade` avviano anche il revisore, quindi possono costare di più. 
 
 **Requisito.** `docs/architecture/WORKING-DIRECTORIES.md` distingue le directory che l'utente può rivedere da quelle che sono un dettaglio di implementazione, e la sua tabella ha la riga di [`.duck-flamingo/df-grade/`](revisione.md#dopo-una-correzione).
 
-**Proposta.** Questo testo sostituisce l'inizio della pagina, fino alla tabella esclusa:
+**Requisito.** Questo testo sostituisce l'inizio della pagina, fino alla tabella esclusa:
 
 ```markdown
 # Working directories
@@ -117,7 +117,7 @@ Who reads the files decides where the directory goes:
 - The files are temporary. What has to survive goes into the repository, under git.
 ```
 
-**Proposta.** La tabella delle directory riceve questa riga. Le altre righe restano, perché l'utente può leggere quei file:
+**Requisito.** La tabella delle directory riceve questa riga. Le altre righe restano, perché l'utente può leggere quei file:
 
 ```markdown
 | `.duck-flamingo/df-grade/` | `/df:df-grade` | The last result of the review, and the diff for the reviewers |
