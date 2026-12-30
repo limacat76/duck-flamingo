@@ -14,6 +14,8 @@
 
 **Requisito.** Un motivo dell'utente diventa una regola se dice chi o che cosa si rompe, e se una pull request successiva può causare quel danno senza accorgersene. Il danno lo indica l'utente. Se l'utente chiede di farne una regola, l'agente la crea.
 
+**Requisito.** Se l'utente chiede una regola durante un design e la revisione non è attiva, il motivo resta nel design con il tag Perché. Il lavoro continua, e il riassunto nomina `/df:df-rules-setup`.
+
 **Requisito.** L'utente può dare una regola incompleta. L'agente la completa al meglio e la propone.
 
 **Requisito.** L'agente completa da solo ciò che il design o il codice dicono già, come il nome di un comando, e il riassunto in chat mostra la regola completa. Se restano più letture possibili, scrive una domanda in `open-questions.md` con la regola completa come proposta. [Senza un design aperto](#senza-un-design-aperto), la domanda resta in chat.
@@ -27,6 +29,8 @@
 **Requisito.** L'utente può restringere la regola quando applicarla ovunque chiede di rifare troppo codice. L'agente glielo suggerisce, e l'utente valuta se ne vale la pena.
 
 **Requisito.** Se il codice di oggi contraddice già la regola in altri punti, l'agente li elenca accanto alla regola, con file e riga, e suggerisce la versione più stretta.
+
+**Requisito.** Durante un design, questa scelta è una domanda in `open-questions.md`, con la regola larga, l'elenco dei punti e la versione più stretta. L'agente crea la regola dopo la risposta.
 
 **Perché.** Con l'elenco davanti, l'utente vede quanto lavoro chiede la regola prima di decidere.
 
@@ -155,7 +159,7 @@ L'esportazione ha anche la colonna `priority`, dopo `done`.
 
 ## Il comando delle regole
 
-**Requisito.** Fuori dal setup, l'utente crea, attiva, disattiva, elimina e sposta le regole con un comando solo, `/df:df-rules`, per esempio `/df:df-rules deactivate SHOP-2`. Senza argomenti, il comando elenca le regole dei due livelli. L'agente lo avvia anche quando l'utente lo chiede in parole sue, come "disattiva SHOP-2 per me".
+**Requisito.** Fuori dal setup, l'utente crea, attiva, disattiva, elimina e sposta le regole con un comando solo, `/df:df-rules`, per esempio `/df:df-rules deactivate SHOP-2`. Senza argomenti, il comando elenca le regole del design aperto e dei due livelli. L'agente lo avvia anche quando l'utente lo chiede in parole sue, come "disattiva SHOP-2 per me".
 
 **Perché.** Le operazioni lavorano sugli stessi file con le stesse domande, e ogni skill in più aggiunge la sua descrizione al contesto di ogni sessione.
 
