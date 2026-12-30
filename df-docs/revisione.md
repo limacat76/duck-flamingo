@@ -14,7 +14,7 @@
 
 **Perché.** Chi attiva la revisione ha già accettato le sue sessioni.
 
-**Requisito.** L'argomento dice che cosa valutare, e quindi [quale livello vince](livelli.md#quale-livello-vince):
+**Requisito.** L'argomento dice che cosa valutare:
 
 | Comando | Che cosa valuta | Chi lo usa |
 |---|---|---|
@@ -56,6 +56,8 @@
 - il diff del branch dal punto in cui si è staccato dal branch di destinazione, e accesso in lettura al codice
 
 **Requisito.** Per la pull request di un altro, le regole condivise e il codice vengono dal branch della pull request. Il design viene dall'ultimo commit di quel branch che lo contiene. Se nessun commit lo contiene, il revisore usa solo le regole e il codice.
+
+**Proposta.** Una regola del design vale finché il suo file è nel branch. Dopo la rimozione di `df-docs/`, il revisore riceve dall'ultimo commit solo i documenti del design, senza `rules/`.
 
 **Requisito.** Il revisore parte dall'ipotesi che la regola sia violata, e cambia idea solo davanti a una prova. Il suo compito contiene solo i materiali dell'elenco, senza il riassunto di chi ha implementato.
 
