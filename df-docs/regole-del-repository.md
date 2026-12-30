@@ -45,7 +45,7 @@ Check: in the scripts that the diff changes, look for lists of words of some lan
 
 ## La regola sulle directory di lavoro
 
-**Proposta.** Una quarta regola, `DF-4-working-directories-implementation-details.md`, protegge la distinzione di [`WORKING-DIRECTORIES.md`](eval-e-documentazione.md#documentazione):
+**Requisito.** Una quarta regola, `DF-4-working-directories-implementation-details.md`, protegge la distinzione di [`WORKING-DIRECTORIES.md`](eval-e-documentazione.md#documentazione):
 
 ```markdown
 > For the reviewer of a pull request, and for whoever looks for the reason of a choice. Do not copy this text into the design.
