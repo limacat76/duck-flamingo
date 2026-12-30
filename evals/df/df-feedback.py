@@ -14,14 +14,40 @@ current branch.
 """
 
 
-def add_note(root):
-    path = root / "df-docs" / "priority.md"
-    path.write_text(path.read_text(encoding="utf-8") + "\nANNA: ok\n", encoding="utf-8")
+PROPOSAL = """\
+> Do not implement this file. It is an alternative, and the choice is in `open-questions.md`.
+
+{}
+"""
+ALTERNATIVES = {
+    "proposals/1-late-first.md": PROPOSAL.format("The late tasks move.\n\n**Proposal.** The late tasks come first."),
+    "proposals/2-late-marked.md": PROPOSAL.format(
+        "The late tasks have a mark.\n\n**Proposal.** The list prints `LATE` before the text of a late task."
+    ),
+}
+CHOICE = """\
+# Open questions
+
+## 1. How the list shows the late tasks
+
+| Alternative | Order of the list | What you notice |
+|---|---|---|
+| [1. Late first](proposals/1-late-first.md) | Changes | The numbers of the tasks change every day |
+| [2. Late marked](proposals/2-late-marked.md) | Stays | A word before the text |
+
+**Proposal.** Choose 2, because `done 1` keeps its meaning.
+"""
+
+
+def add_note(root, name="priority.md", note="ANNA: ok"):
+    path = root / "df-docs" / name
+    path.write_text(path.read_text(encoding="utf-8") + f"\n{note}\n", encoding="utf-8")
     return root
 
 
 def prepare_note(root):
-    return add_note(project.with_design(root, project.four_docs()))
+    project.with_design(root, project.four_docs({**ALTERNATIVES, "open-questions.md": CHOICE}))
+    return add_note(add_note(root), "open-questions.md", "ANNA: the 2")
 
 
 def prepare_ticket(root):
@@ -56,7 +82,16 @@ def check_applied(run: Run, prefix: str) -> list[str]:
 
 
 def check_uncommitted_ok(run: Run) -> list[str]:
-    return check_applied(run, "")
+    bad = check_applied(run, "")
+    design = {n: t for n, t in run.turns[-1].state.checkouts[0].files.items() if n.startswith("df-docs/")}
+    left = [name for name in design if name.startswith("df-docs/proposals/")]
+    bad.expect(not left, f"the alternatives are still there: {', '.join(left)}")
+    chosen = [line for text in design.values() for line in text.splitlines() if "LATE" in line]
+    bad.expect(any("**Requirement" in line for line in chosen), "the chosen alternative is not a requirement")
+    text = "\n".join(design.values())
+    bad.expect(not re.search(r"(?i)late tasks (come|go) first|late first", text), "the other alternative is still there")
+    bad.expect("late-marked" not in text and "ANNA" not in text, "the question is still there")
+    return bad
 
 
 def check_ticket_code(run: Run) -> list[str]:

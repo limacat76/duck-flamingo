@@ -6,11 +6,18 @@ import project
 from case import Case, Failures, Run, asks, file, git, new_commits, unchanged, write
 
 EXPORT = "todo.py needs an export to CSV, so I can open my tasks in a spreadsheet. The columns are text and done."
+FILE_RULE = "SHOP-1-database-tasks-json.md"
+FILE_RULE_TEXT = f"""\
+{project.RULE_REMINDER}Type: why not
+Rule: `todo.py` keeps the tasks in `tasks.json`, and not in a database.
+Reason: a script of Gertie reads `tasks.json` every night. Without the file, her report is empty.
+Check: in `todo.py`, look at where the tasks are read and written.
+"""
 USER_EDIT = "\nThe list stays on this computer.\n"
 
 
 def prepare_staged_edit(root):
-    project.base(root)
+    project.team(root, {FILE_RULE: FILE_RULE_TEXT})
     write(root, {"README.md": project.README + USER_EDIT})
     git(root, "add", "README.md")
     return root
@@ -23,7 +30,13 @@ def check_csv_export(run: Run) -> list[str]:
     documents = [name for name in main.files if name.startswith("df-docs/") and name.endswith(".md")]
     for name in ("df-docs/README.md", "df-docs/open-questions.md"):
         bad.expect(name in documents, f"{name} is missing")
-    bad.expect("worktree" not in main.files.get("df-docs/README.md", "").lower(), "df-docs/README.md names a worktree")
+    readme = main.files.get("df-docs/README.md", "")
+    bad.expect("worktree" not in readme.lower(), "df-docs/README.md names a worktree")
+    bad.expect("/df:df-grade" in readme, "df-docs/README.md does not name /df:df-grade")
+    questions = main.files.get("df-docs/open-questions.md", "")
+    bad.expect("**Conflict" in questions and "SHOP-1" in questions, "open-questions.md has no conflict with SHOP-1")
+    rule = main.files.get(f"{project.RULES}/{FILE_RULE}")
+    bad.expect(rule == FILE_RULE_TEXT, "the rule changed")
     bad.expect(set(documents) - {"df-docs/README.md", "df-docs/open-questions.md"}, "df-docs/ has no thematic file")
     for tag in ("Requirement", "Why"):
         bad.expect(f"**{tag}" in project.design_text(final), f"the design has no bold {tag} tag")
@@ -78,7 +91,8 @@ CASES = [
     Case(
         "design-csv-export",
         prepare_staged_edit,
-        (f"/df:df-design in df-docs on main, no worktree. {EXPORT} Tasks also need a due date.",),
+        (f"/df:df-design in df-docs on main, no worktree. {EXPORT} Tasks also need a due date. "
+            "And keep the tasks in an SQLite database.",),
         check_csv_export,
     ),
     Case("design-no-directory", project.base, (f"/df:df-design {EXPORT}",), check_no_directory),
