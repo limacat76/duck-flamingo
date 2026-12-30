@@ -20,13 +20,13 @@
 
 **Requisito.** I commit `design:` comprendono anche `.duck-flamingo/`. Le regole condivise entrano nella pull request, dove i colleghi le leggono come il codice.
 
-**Proposta.** Una dive scrive le sue regole nella directory `rules/` del design principale.
+**Requisito.** Una dive scrive le sue regole nella directory `rules/` del design principale.
 
 ## Conservare le regole
 
 **Requisito.** Prima di togliere `df-docs/`, l'agente che implementa esegue la [revisione](revisione.md) e chiede all'utente quali regole del design conservare e dove. Lo dice una riga nel `README.md` del design.
 
-**Proposta.** La domanda arriva insieme all'esito, in un solo messaggio. Per ogni regola del design, l'agente propone una di queste scelte:
+**Requisito.** La domanda arriva insieme all'esito, in un solo messaggio. Per ogni regola del design, l'agente propone una di queste scelte:
 
 | Scelta | Quando la propone |
 |---|---|
@@ -50,13 +50,19 @@
 
 **Perché.** Chi apre la pull request segue le proprie regole, e chi la legge la controlla con quelle del progetto.
 
-**Proposta.** Per cambiare una regola condivisa solo per sé, l'utente ha nel livello personale un file con lo stesso nome, che contiene solo i campi diversi. `Attiva: no` sospende la regola sulla sua macchina.
+**Requisito.** Per cambiare una regola condivisa solo per sé, l'utente ha nel livello personale un file con lo stesso nome, che contiene solo i campi diversi. `Attiva: no` sospende la regola sulla sua macchina.
+
+"disattiva X" chiede se per me o per altri
+"disattiva X per me" crea o aggiorna il file con attiva: no
+"disattiva X per tutti" aggiorna il file con attiva: sul repo
+un disattivato sul repo vale come cancellazione
+Forse abbiamo bisogno di avere skill nuove, /df:rules-activate, /df:rules-deactvate, /df:rules-delete e /df:rules-create (per andare fuori dal setup)?
 
 **Proposta.** Quando si legge la pull request di un altro, dal file personale con lo stesso nome conta solo il `Motivo`, se la regola condivisa non lo ha. Le regole che esistono solo nel livello personale valgono come controlli in più.
 
 **Requisito.** L'esito elenca le regole condivise sospese, anche nella descrizione della pull request.
 
-**Proposta.** L'elenco comprende anche le regole condivise che il livello personale cambia, e i contrasti fra due regole diverse.
+**Requisito.** L'elenco comprende anche le regole condivise che il livello personale cambia, e i contrasti fra due regole diverse.
 
 ## I motivi riservati
 
@@ -64,4 +70,4 @@
 
 **Requisito.** Il controllo riguarda solo le regole nuove. Un motivo che una persona ha scritto a mano in una regola condivisa, con un proprio commit, resta com'è.
 
-**Proposta.** Il motivo riservato va in un file personale con lo stesso nome della regola, che contiene solo il campo `Motivo`.
+**Requisito.** Il motivo riservato va in un file personale con lo stesso nome della regola, che contiene solo il campo `Motivo`.

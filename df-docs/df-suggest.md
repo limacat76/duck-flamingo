@@ -8,19 +8,19 @@
 
 ## Il comando
 
-**Proposta.** Il nome completo è `/df:df-suggest`, come per le altre skill del plugin. La avvia l'utente, oppure l'agente quando l'utente chiede più design in parole sue, come "pensa a cinque design".
+**Requisito.** Il nome completo è `/df:df-suggest`, come per le altre skill del plugin. La avvia l'utente, oppure l'agente quando l'utente chiede più design in parole sue, come "pensa a cinque design".
 
-**Proposta.** L'utente può dire quante alternative vuole. Senza un numero, sono tre.
+**Requisito.** L'utente può dire quante alternative vuole. Senza un numero, sono tre.
 
-**Proposta.** La skill segue `/df:df-design` in tutto il resto: input, directory, worktree, file, commit e riassunto. Funziona su un design nuovo, su un design che esiste già e sulla dive attiva.
+**Requisito.** La skill segue `/df:df-design` in tutto il resto: input, directory, worktree, file, commit e riassunto. Funziona su un design nuovo, su un design che esiste già e sulla dive attiva.
 
 ## Che cosa scrive
 
-**Proposta.** I punti validi per tutte le alternative stanno nei file tematici. Un file di `proposals/` contiene solo ciò che distingue la sua alternativa.
+**Requisito.** I punti validi per tutte le alternative stanno nei file tematici. Un file di `proposals/` contiene solo ciò che distingue la sua alternativa.
 
-**Proposta.** Due alternative differiscono in almeno una scelta che l'utente nota quando usa il prodotto.
+**Requisito.** Due alternative differiscono in almeno una scelta che l'utente nota quando usa il prodotto.
 
-**Proposta.** Il nome del file ha un numero e il contenuto, per esempio `2-regole-nel-progetto.md`. Il file contiene, in quest'ordine:
+**Requisito.** Il nome del file ha un numero e il contenuto, per esempio `2-regole-nel-progetto.md`. Il file contiene, in quest'ordine:
 
 1. Il promemoria: "Non implementare questo file. È un'alternativa, e la scelta è in `open-questions.md`."
 2. L'idea in una o due frasi.
@@ -28,13 +28,13 @@
 4. Una sezione per ogni scenario che l'utente ha nominato.
 5. I limiti.
 
-**Proposta.** La scelta fra le alternative è la prima domanda di `open-questions.md`. Ha una tabella che confronta le alternative sugli stessi criteri e la raccomandazione dell'agente, che può essere un misto.
+**Requisito.** La scelta fra le alternative è la prima domanda di `open-questions.md`. Ha una tabella che confronta le alternative sugli stessi criteri e la raccomandazione dell'agente, che può essere un misto.
 
-**Proposta.** La scelta conta come un solo punto aperto, insieme a tutte le proposte dentro `proposals/`. I file di `proposals/` non contano come file tematici.
+**Requisito.** La scelta conta come un solo punto aperto, insieme a tutte le proposte dentro `proposals/`. I file di `proposals/` non contano come file tematici.
 
 ## Dopo la scelta
 
-**Proposta.** `/df:df-feedback` applica la risposta, elimina `proposals/` e toglie la domanda, in un solo commit:
+**Requisito.** `/df:df-feedback` applica la risposta, elimina `proposals/` e toglie la domanda, in un solo commit:
 
 | Risposta | Che cosa cambia |
 |---|---|
@@ -43,6 +43,6 @@
 | Un'alternativa da riprendere in seguito, per esempio "la 5 in handoff" | L'agente segue `/df:df-handoff` per quell'alternativa, e applica il resto della risposta |
 | Nessuna, con un motivo | Il motivo diventa un requisito, e l'agente propone un nuovo `/df:df-suggest` |
 
-**Proposta.** Se la risposta riguarda solo una parte delle alternative, `proposals/` resta con i file ancora in gioco, e la domanda si aggiorna.
+**Requisito.** Se la risposta riguarda solo una parte delle alternative, `proposals/` resta con i file ancora in gioco, e la domanda si aggiorna.
 
-**Proposta.** Con la revisione attiva, un'alternativa lasciata diventa una [regola](regole.md#che-cosa-crea-una-regola) solo se l'utente dice perché la scarta, o la esclude a prescindere.
+**Requisito.** Con la revisione attiva, un'alternativa lasciata diventa una [regola](regole.md#che-cosa-crea-una-regola) solo se l'utente dice perché la scarta, o la esclude a prescindere.

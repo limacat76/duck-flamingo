@@ -51,4 +51,4 @@
 
 ## Versione
 
-**Proposta.** La versione del plugin `df` diventa 0.6.0 in `plugins/df/.claude-plugin/plugin.json` e in `.grok-plugin/plugin.json`.
+**Requisito.** La versione del plugin `df` diventa 0.6.0 in `plugins/df/.claude-plugin/plugin.json` e in `.grok-plugin/plugin.json`.
