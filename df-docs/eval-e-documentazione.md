@@ -55,7 +55,7 @@
 
 ### La directory delle sessioni
 
-**Proposta.** Il runner dà a ogni sessione una sua directory temporanea con `DUCK_FLAMINGO_HOME`, in tutti e due gli harness. I controlli dei casi leggono i file lì. Il nome della variabile sta in `evals/config.py`, e i file uguali al template cambiano anche nel template.
+**Requisito.** Il runner dà a ogni sessione una sua directory temporanea con `DUCK_FLAMINGO_HOME`, in tutti e due gli harness. I controlli dei casi leggono i file lì. Il nome della variabile sta in `evals/config.py`, e i file uguali al template cambiano anche nel template.
 
 **Perché.** In Claude Code una sessione usa la home vera, e il runner segnala un errore quando `~/.duck-flamingo/` cambia. I casi dei setup scrivono proprio lì.
 

@@ -40,7 +40,7 @@
 
 ## Un'altra directory al posto della home
 
-**Proposta.** Se la variabile d'ambiente `DUCK_FLAMINGO_HOME` è impostata, le skill e gli script usano quella directory al posto di `~/.duck-flamingo/`. Vale per `projects.md`, per le regole personali e per la configurazione della revisione:
+**Requisito.** Se la variabile d'ambiente `DUCK_FLAMINGO_HOME` è impostata, le skill e gli script usano quella directory al posto di `~/.duck-flamingo/`. Vale per `projects.md`, per le regole personali e per la configurazione della revisione:
 
 ```text
 DUCK_FLAMINGO_HOME="$(mktemp -d)" claude
@@ -48,7 +48,7 @@ DUCK_FLAMINGO_HOME="$(mktemp -d)" claude
 
 **Perché.** Si dice una volta sola, e vale per il setup e per tutti i comandi successivi della sessione. Una prova lascia intatta la configurazione vera.
 
-**Proposta.** Quando una skill dice quale file ha scritto, mostra il percorso vero.
+**Requisito.** Quando una skill dice quale file ha scritto, mostra il percorso vero.
 
 ## Il setup delle regole
 
@@ -101,11 +101,11 @@ La chiave in `Project` è la stessa di `projects.md`, e due progetti con lo stes
 
 **Perché.** Un'organizzazione può limitare i modelli disponibili, e in Grok Build un'impostazione può togliere all'agente la scelta del modello dei subagent.
 
-**Proposta.** L'utente può nominare il modello nel comando, come in `/df:df-grade con opus`. Il modello vale per quella revisione. Se manca ancora la configurazione, l'agente lo salva e comincia senza la [domanda](#la-domanda-della-prima-revisione).
+**Requisito.** L'utente può nominare il modello nel comando, come in `/df:df-grade con opus`. Il modello vale per quella revisione. Se manca ancora la configurazione, l'agente lo salva e comincia senza la [domanda](#la-domanda-della-prima-revisione).
 
 ### La domanda della prima revisione
 
-**Proposta.** `SKILL.md` di `df-grade` contiene questa sezione. L'agente traduce il messaggio nella lingua dell'utente:
+**Requisito.** `SKILL.md` di `df-grade` contiene questa sezione. L'agente traduce il messaggio nella lingua dell'utente:
 
 ```markdown
 ## The first review on this machine
@@ -130,6 +130,6 @@ If the settings exist, but have no model for this harness, ask only which model 
 
 **Perché.** L'utente capisce che cosa parte, che cosa consuma e per chi vale la risposta, anche se non ha mai configurato Duck Flamingo.
 
-**Proposta.** Il modello suggerito è quello della [colonna "In team"](#il-setup-delle-regole).
+**Requisito.** Il modello suggerito è quello della [colonna "In team"](#il-setup-delle-regole).
 
 **Perché.** La domanda arriva solo quando la revisione è attiva nel repository, cioè nel livello condiviso.
