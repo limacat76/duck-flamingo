@@ -12,7 +12,7 @@ Fuori dal setup, l'utente crea, attiva, disattiva, elimina e sposta le regole. I
 | Un round completo di eval | Circa 1,30 dollari | Circa 5,20 dollari |
 | Nel menu dei comandi | Una voce | Quattro voci, ognuna con il nome di ciò che fa |
 
-**Proposta.** Un comando solo, `/df:df-rules`. L'agente lo avvia anche quando l'utente lo chiede in parole sue, come "disattiva SHOP-2 per me".
+**Requisito.** Un comando solo, `/df:df-rules`. L'agente lo avvia anche quando l'utente lo chiede in parole sue, come "disattiva SHOP-2 per me".
 
 **Perché.** Le operazioni lavorano sugli stessi file con le stesse domande, e ogni skill in più aggiunge la sua descrizione al contesto di ogni sessione.
 
@@ -38,5 +38,10 @@ Rule: a person who writes in any language can use every skill, with the files in
 Reason: a Hungarian or an Indian must be able to use the skill too.
 Check: create and list two rules in Hungarian and two in Hindi, also in the prefix and the title, and suspend one of them. No rule is lost, and the suspension is recognized. In the scripts, look for lists of words of some languages, and for comparisons with text that the user wrote.
 ```
+
+La forma direi di sì ma questa che mi hai proposto è una eval, non una regola. Che non dico che sia sbagliata, potremmo metterla come caso di eval. Magari cerca la definizione di eval e arricchischi regole.md con la differenza.
+
+Una regola è "Skills and scripts must be in english."
+Un'altra regola potrebbe essere che le skills accettano qualsiasi lingua, ma per quanto riguarda il nome dei parametri e non il testo libero devono tradurre.
 
 **Perché.** I test unitari controllano gli script di oggi. La regola controlla anche uno script o una skill che arriva dopo.

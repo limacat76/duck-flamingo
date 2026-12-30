@@ -27,7 +27,7 @@
 
 ## Ordine dei controlli
 
-**Requisito.** La revisione della pull request di un altro fa tre controlli, in quest'ordine:
+**Proposta.** La revisione della pull request di un altro fa tre controlli, in quest'ordine:
 
 | Controllo | Quando | Che cosa succede se fallisce |
 |---|---|---|
@@ -37,9 +37,16 @@
 
 **Proposta.** Quando si ferma al primo controllo, la revisione mostra le regole in conflitto o eliminate e chiede a chi legge se accetta il cambiamento. Dopo un sì, continua con gli altri controlli.
 
+Facciamo il livello 1 e 3 senza "if", per il 2 vedi sotto.
+
 **Perché.** Una pull request può eliminare una regola apposta, e in quel caso il resto va controllato lo stesso.
 
 **Proposta.** Per il secondo controllo, il design del branch di destinazione è la sua directory `df-docs/`, se c'è, come nel branch da cui parte una dive. Altrimenti è `docs/architecture/`, o un'altra directory indicata nel setup. Se non c'è nessuna delle due, l'esito dice che il controllo è saltato.
+
+Intendevo il design nel senso di tutto il branch sorgente, ma effettivamente sarebbe un casino.
+Scartiamo il secondo livello, perché non ha senso rifare tutti i controlli su un codice che potrebbe essere enorme. Quel modo lo lancia un human in the loop o una CI con un parametro fisso apposta o una skill separata. 
+
+Al limite al suo posto il revisore lancia le regole che sarebbero cambiate o cancellate e valuta il perché come corollario di 1.
 
 **Proposta.** Il terzo controllo valuta il codice contro ogni regola attiva e contro il design. I punti del design che il codice non segue stanno in un elenco a parte, fuori dal voto, con file e riga.
 
@@ -75,15 +82,23 @@
 
 **Perché.** Il design si butta dopo l'implementazione, a meno che non entri in `docs/architecture/`. Il codice dice che cosa succede davvero.
 
-**Proposta.** Una regola è violata quando il danno descritto nel suo motivo si presenta in un ambiente che il progetto dichiara di supportare. Se il progetto non ne dichiara, vale l'ambiente in cui gira la revisione. Se la regola non ha un motivo, è violata quando il suo testo non è vero.
+**Proposta.** Una regola è violata quando il danno descritto nel suo motivo si presenta in un ambiente che il progetto dichiara di supportare. Se il progetto non ne dichiara, vale l'ambiente in cui gira la revisione. Se la regola non ha un motivo, è violata quando il testo della regola prova che il branch non l'ha rispettata.
 
-**Proposta.** Una regola è rispettata quando il revisore ha eseguito la Verifica, ha cercato anche altrove, e il danno non si presenta.
+(Va meglio questa formulazione o ho capito male?)
+
+**Requisito.** Una regola è rispettata quando il revisore ha eseguito la Verifica e il danno non si presenta.
+
+Lasciamolo più specifico, le regole si ripetono e potrebbero diventare costose.
 
 **Proposta.** Gli altri problemi che il revisore trova stanno in un elenco a parte, fuori dal voto, ognuno con la sua prova.
 
+Il revisore scettico si attiene alle regole segnalate come un burocrate sovietico. Forse è il caso di dire revisore burocrate? ПРИВЕТ
+
 **Perché.** Un revisore scettico trova quasi sempre un difetto. Se ogni difetto conta come una violazione, nessuna regola risulta rispettata e il voto non dice più niente.
 
-**Requisito.** Se una regola non è verificabile perché la sua parte non esiste più, l'esito propone di eliminarla.
+**Proposta.** Se una regola non è verificabile perché la sua parte non esiste più, l'esito propone di eliminarla.
+
+Come lo dimostri?
 
 **Requisito.** L'esito cita ogni regola con il suo codice. Il voto è il conteggio dei giudizi: "7 regole rispettate su 9, 1 violata, 1 non verificabile".
 
@@ -98,6 +113,8 @@
 **Requisito.** L'impostazione del commento automatico sta nel repository, insieme alle regole condivise, e vale per tutto il team.
 
 **Proposta.** Il commento automatico parte anche quando la revisione si ferma al primo controllo. Una nuova revisione della stessa pull request aggiorna il commento di chi la esegue, se c'è già.
+
+Rivedi dopo aver rivisto i controlli.
 
 ## La prima regola
 
