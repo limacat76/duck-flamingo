@@ -61,7 +61,7 @@
 
 ### Budget
 
-**Requisito.** Il budget delle eval per questo branch è di 16 dollari: `python3 evals/run.py --budget 16`.
+**Requisito.** Il budget delle eval per questo branch è di 18 dollari: `python3 evals/run.py --budget 18`.
 
 A 0,15 dollari per sessione, secondo `docs/architecture/EVALS.md`, il budget copre un round completo:
 
@@ -69,7 +69,8 @@ A 0,15 dollari per sessione, secondo `docs/architecture/EVALS.md`, il budget cop
 |---|---|---|
 | I 15 casi nuovi e i 4 adattati, una volta prima di cambiare le skill | 19 | 2,85 dollari |
 | Il round completo delle nove skill: 27 casi, tre volte | 81 | 12,15 dollari |
-| Totale | 100 | 15 dollari |
+| I 3 casi di `implement-skills-eval`, che cambia con il template, tre volte | 9 | 1,35 dollari |
+| Totale | 109 | 16,35 dollari |
 
 I casi di `df-grade` avviano anche il revisore, quindi possono costare di più. Un secondo round può superare il budget, e in quel caso `EVALS.md` dice di fermarsi e chiedere.
 
@@ -80,20 +81,22 @@ I casi di `df-grade` avviano anche il revisore, quindi possono costare di più. 
 | Comportamento | `README.md` | `docs/` |
 |---|---|---|
 | I comandi nuovi | Una riga per comando nella tabella | `usage.md`: una sezione per `/df:df-setup` e una per `/df:df-suggest`, con un esempio su `todo.py`, e un link a `rules.md` |
-| Ogni lingua va bene, anche nei campi di una regola | | `rules.md` |
+| Ogni lingua va bene, anche nei campi di una regola, e `Rule-written-in` ne sceglie una per il progetto | | `rules.md` |
 | Che cos'è una regola, e in che cosa è diversa da un documento di design e da una eval | Due frasi: è breve, ricorda un solo motivo, e si controlla a ogni pull request | `rules.md`: la tabella dei motivi che creano una regola. Il file di esempio, con i suoi campi, è la regola su `todo.py` senza argomenti, che lo script di Gertie legge |
 | La revisione è opt-in e consuma sessioni | Una frase | `rules.md`: il setup da solo e in team, il modello, le regole per ogni revisore |
 | Python 3.10 serve solo con la revisione | Una frase nell'installazione | `rules.md`: che cosa succede se manca |
 | I due livelli, chi vince, e come disattivare una regola per sé o per tutti | | `rules.md` |
 | Che cosa succede quando una richiesta contraddice una regola | | `rules.md`: un esempio con il tag Conflitto e le risposte possibili |
 | I due controlli, i giudizi e il voto | | `rules.md`: un esito di esempio |
-| I motivi riservati, e che cosa finisce in una pull request o in un commento | | `rules.md` |
+| Che cosa finisce in una pull request o in un commento | | `rules.md` |
 | Quali regole restano dopo il design | | `rules.md` |
 | `DUCK_FLAMINGO_HOME`, per provare i comandi senza toccare la propria configurazione | | `usage.md`, nella sezione di `/df:df-setup` |
 | La domanda della prima revisione, e il modello nominato nel comando | | `rules.md` |
 | La directory del design per ogni progetto | | `usage.md`, in "Use another design directory" |
 
 **Requisito.** Il principio 2 di `docs/architecture/df/FOUNDATION.md` dice che, con la revisione attiva, il motivo di un rifiuto va in una regola. La leggono il revisore e chi cerca il perché di una scelta.
+
+**Proposta.** La tabella di `docs/architecture/WORKING-DIRECTORIES.md` riceve la riga di [`df-grade/`](revisione.md#dopo-una-correzione).
 
 ## Versione
 

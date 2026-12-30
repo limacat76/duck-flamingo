@@ -82,7 +82,9 @@ Negli altri casi l'agente non crea una regola:
 
 **Requisito.** Una regola può avere un link a una pagina web o a un ticket.
 
-**Requisito.** Ogni regola è un file, nella lingua del design. Il nome del file ha il codice e il contenuto, per esempio `SHOP-2-cache-lista-terminali.md`:
+**Requisito.** Una regola è nella lingua che `Rule-written-in` indica nella [configurazione](setup.md#la-configurazione-della-revisione). Se la riga manca, è nella lingua del design.
+
+**Requisito.** Ogni regola è un file. Il nome del file ha il codice e il contenuto, per esempio `SHOP-2-cache-lista-terminali.md`:
 
 ```markdown
 > Per chi rivede una pull request, e per chi cerca il perché di una scelta. Non copiare questo testo nel design.
@@ -181,4 +183,4 @@ L'esportazione ha anche la colonna `priority`, dopo `done`.
 
 **Requisito.** L'agente cambia o elimina subito una regola in due casi: l'utente la nomina, come in "elimina SHOP-2", oppure dice che il motivo non c'è più, come in "la contabilità non importa più il CSV". Il cambiamento è nello stesso commit del design, se la regola è nello stesso repository.
 
-**Requisito.** Quando un argomento passa a un handoff, le sue regole diventano testo del file di handoff.
+**Requisito.** Quando un argomento passa a un handoff, le sue regole in `df-docs/rules/` diventano testo del file di handoff. Le regole già conservate nei due livelli restano dove sono.

@@ -74,8 +74,13 @@ DUCK_FLAMINGO_HOME="$(mktemp -d)" claude
 ```text
 Review: on
 Prefix: SHOP
+Rule-written-in: Italian
 Comment: off
 ```
+
+**Requisito.** `Rule-written-in` è la lingua delle [regole](regole.md#il-file-di-una-regola) del progetto.
+
+**Proposta.** Il setup delle regole la chiede insieme agli altri punti. Propone la lingua che il progetto chiede per i suoi documenti, oppure quella della chat se il progetto non ne chiede una.
 
 **Requisito.** Nella home, ogni progetto ha `~/.duck-flamingo/rules/<progetto>/review.md`, accanto alle sue regole personali:
 

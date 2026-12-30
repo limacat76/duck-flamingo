@@ -44,6 +44,8 @@
 
 **Requisito.** La revisione del proprio branch fa gli stessi due controlli. Il branch di destinazione è quello su cui si apre la pull request.
 
+**Requisito.** Se la pull request non esiste ancora, il branch di destinazione è quello principale del progetto, a meno che l'utente ne indichi un altro. Il comando lo nomina nella riga iniziale.
+
 ## Il revisore
 
 **Requisito.** Il revisore è un subagent con un contesto nuovo, sul modello scelto nel [setup](setup.md#il-modello-del-revisore). Riceve questi materiali:
@@ -51,7 +53,7 @@
 - le regole attive dei due livelli e del design, una per compito
 - le regole che il branch cambia o elimina, con il testo che hanno nel branch di destinazione
 - i documenti del design
-- il diff del branch rispetto al branch di partenza, e accesso in lettura al codice
+- il diff del branch dal punto in cui si è staccato dal branch di destinazione, e accesso in lettura al codice
 
 **Requisito.** Per la pull request di un altro, le regole condivise e il codice vengono dal branch della pull request. Il design viene dall'ultimo commit di quel branch che lo contiene. Se nessun commit lo contiene, il revisore usa solo le regole e il codice.
 
@@ -102,11 +104,23 @@ Se il commit ha solo cambiato il nome o il posto della parte, il revisore valuta
 
 **Requisito.** La descrizione contiene il voto e le regole che restano violate o non verificabili.
 
+**Requisito.** La descrizione della pull request e i commenti contengono solo testo del livello condiviso. Una regola personale vi compare con il codice e il giudizio, senza il testo e senza il motivo.
+
 **Requisito.** Per la pull request di un altro, l'esito resta in chat e nomina anche le regole condivise che la pull request aggiunge, cambia o elimina. Diventa un commento sulla pull request se l'utente lo chiede, oppure in automatico se il setup delle regole lo prevede.
 
 **Requisito.** L'impostazione del commento automatico sta nel repository, insieme alle regole condivise, e vale per tutto il team.
 
 **Requisito.** Il commento automatico contiene l'esito dei due controlli. Una nuova revisione della stessa pull request aggiorna il commento di chi la esegue, se c'è già.
+
+### Dopo una correzione
+
+**Proposta.** Dopo le correzioni, un nuovo revisore valuta solo le regole che erano violate. La descrizione della pull request contiene il voto aggiornato. Un nuovo `/df:df-grade` valuta invece tutte le regole.
+
+**Perché.** Chi ha corretto il codice tende a confermare la propria correzione, e una revisione completa consuma di più.
+
+**Proposta.** L'ultimo esito del branch sta in `df-grade/`, nella radice del checkout, insieme al diff per i revisori. La directory contiene un `.gitignore` con la sola riga `*`, quindi git la ignora tutta. L'agente legge lì i giudizi precedenti, anche da una sessione nuova, e passa a `grade.py report` quelli e i nuovi.
+
+**Perché.** I file di configurazione restano come sono, e `docs/architecture/WORKING-DIRECTORIES.md` chiede questa forma per i file temporanei di una skill.
 
 ## La prima regola
 
