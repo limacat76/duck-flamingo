@@ -33,6 +33,7 @@ The first question is if the user works alone or in a team. The answer chooses t
 | Automatic comment on the pull request | Off | Off |
 | Language of the rules | The one that the project asks for in its documents, or the one of the chat | The same |
 
+- If your environment has a tool for questions, show the table first, and then propose the prefix with the tool.
 - Show only the model of the harness that you run in.
 - Say that a review starts sessions that count toward the limits of the plan.
 - If `~/.duck-flamingo/` is not under git, propose `git init` there: without it, a personal rule that is written over is lost.

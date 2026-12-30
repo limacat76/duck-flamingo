@@ -212,6 +212,15 @@ class GradeTests(ScriptTestCase):
         self.refused("grade.py", "prepare", "--active", "SHOP-1", "--suspended", "SHOP-9")
         self.refused("grade.py", "report", "--name", "missing", text="{}")
 
+    def test_an_error_keeps_the_materials_of_the_last_review(self) -> None:
+        self.code()
+        self.prepare("--active", "SHOP-1")
+        self.code("print('later')\n")
+        (self.root / RULES / CACHE).write_bytes(b"Rule: caf\xe9.\n")
+        self.assertIn("not in UTF-8", self.refused("grade.py", "prepare", "--active", "SHOP-1", "SHOP-2"))
+        self.write({"rules/shop/review.md": f"Project: {self.root}\nRules-per-reviewer: many\n"}, self.home)
+        self.assertIn("Rules-per-reviewer", self.refused("grade.py", "prepare", "--active", "SHOP-1"))
+
     def test_uncommitted_changes_are_named(self) -> None:
         self.code()
         self.assertNotIn("uncommitted", self.prepare("--active", "SHOP-1"))
