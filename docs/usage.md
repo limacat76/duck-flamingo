@@ -8,6 +8,22 @@ Type the full command name, such as `/df:df-design`. Your agent can have its own
 
 Some commands start only when you type them, such as the ones that change branches, delete text, or can cost money: `/df:df-braindump`, `/df:df-expand`, `/df:df-review`, `/df:df-dive`, `/df:df-float`, and the two commands of `ddt`. To start one of them, type the command, also when the agent suggests it: a "yes" is not enough.
 
+## `/df:df-setup`: choose the design directory
+
+You can choose once where the designs of a project go, before the first one:
+
+```text
+/df:df-setup Keep the design in design-notes.
+```
+
+Without a directory in the command, the agent asks and proposes `df-docs/`. It then writes one line in `~/.duck-flamingo/projects.md`, and creates nothing else. If you skip this command, the first `/df:df-design` asks and writes the same line. [Use another design directory](#use-another-design-directory) shows the file.
+
+To try the commands without touching your own settings, give a session another directory in place of `~/.duck-flamingo/`:
+
+```text
+DUCK_FLAMINGO_HOME="$(mktemp -d)" claude
+```
+
 ## `/df:df-braindump`: collect your ideas
 
 Use the braindump when you do not know yet what you want. Type or dictate your ideas, in any order.
@@ -151,6 +167,33 @@ The name of the branch, the commit messages, and pushes follow the conventions o
 
 Open the chat for the implementation in the worktree. The summary of the agent gives you the path.
 
+## `/df:df-suggest`: compare more designs
+
+Use it when you know what you want, and the shape is still open.
+
+```text
+/df:df-suggest Sometimes I mark the wrong task as done, and todo.py should let me take it back.
+```
+
+It works like `/df:df-design`, and also writes three alternatives. Say a number to have more or fewer. Two alternatives always differ in something that you notice when you use the program:
+
+```text
+df-docs/proposals/1-undo-command.md
+df-docs/proposals/2-done-toggles.md
+df-docs/proposals/3-ask-before-done.md
+```
+
+The first question in `open-questions.md` compares them in a table and gives a recommendation. Answer it like any other question, and run `/df:df-feedback`:
+
+| Your answer | What changes |
+|---|---|
+| `ANNA: the 2` | The choices of alternative 2 become requirements |
+| `ANNA: the 2, with the message of the 1` | The parts you named become requirements. If they contradict each other, the agent asks |
+| `ANNA: the 2, and hand off the 3` | Alternative 3 also goes in a [handoff](#dfdf-handoff-take-a-topic-out) file |
+| `ANNA: none, I do not want a new command` | Your reason becomes a requirement, and the agent proposes new alternatives |
+
+After a choice, `df-docs/proposals/` is gone.
+
 ## `/df:df-feedback`: update the design 🦩
 
 Give your feedback in any of these ways:
@@ -274,6 +317,18 @@ If the merge has a conflict in the code, the agent cancels the merge, names the 
 
 After the merge, run `/df:df-review`, and then implement the design in a new chat.
 
+## `/df:df-rules-setup`, `/df:df-rules`, and `/df:df-grade`: keep the reasons and check them
+
+These commands turn some of your reasons into rules, and check each pull request against them. They are off until you turn them on:
+
+```text
+/df:df-rules-setup I work alone.
+/df:df-rules deactivate SHOP-2 for me
+/df:df-grade
+```
+
+[rules.md](rules.md) explains what a rule is, who sees it, and what a review looks like.
+
 ## Start the implementation
 
 When the design is ready, open a new chat and type:
@@ -292,7 +347,7 @@ Before you open the pull request, remove `df-docs/`. It is better not to keep ol
 
 ## Use another design directory
 
-Name the directory in the command, or when the agent asks:
+Run [`/df:df-setup`](#dfdf-setup-choose-the-design-directory), or name the directory in the command, or when the agent asks:
 
 ```text
 /df:df-design in design-notes. todo.py needs a command that deletes a task.
@@ -300,16 +355,16 @@ Name the directory in the command, or when the agent asks:
 
 A directory under version control keeps the history of the design. It can be in another repository.
 
-The agent remembers the choice in `~/.duck-flamingo/projects.md`, with one line per project:
+The agent remembers the choice in `~/.duck-flamingo/projects.md`, with one line for each project, also for the ones that use `df-docs/`:
 
 ```text
-/Users/me/work/shop: design-notes
+/Users/me/work/shop: df-docs
 /Users/me/work/blog: /Users/me/designs/blog
 ```
 
 A directory inside the repository is a relative path, so that it is valid in every worktree. A directory outside the repository is an absolute path.
 
-To change the directory, name the new one in a command or edit the line. To go back to `df-docs/`, delete the line.
+From the next design on, the agent does not ask for the directory again. To change it, run `/df:df-setup` or edit the line.
 
 ## David's design tools
 

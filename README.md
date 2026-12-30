@@ -45,6 +45,14 @@ Duck Flamingo replaces the interview about the requirements. It comes before you
 
 `df-docs/` is a working design, not documentation. Remove it before you open the pull request, and do not keep old design documents, at least not inside your project. After the implementation of a pr or a feature, you can start fresh and let the architecture speak for itself. Git keeps the history of the design if you need it.
 
+## Keep a few reasons, and check them
+
+Some reasons matter also after the design is gone, such as "the accounting office imports this CSV every Monday". You can keep them as rules, and a reviewer checks each pull request against them. It helps when several people, or several agents, change the same code and do not know why it is that way.
+
+A rule is short, remembers one reason, and is checked in every pull request. A design document says what to build now, and an eval measures how an agent behaves.
+
+The review is off until you run `/df:df-rules-setup`, and each review starts sessions that count toward the limits of your plan. [docs/rules.md](docs/rules.md) explains how it works.
+
 ## Install in Claude Code
 
 ```text
@@ -64,6 +72,8 @@ The first command installs `df`, and the second one installs `ddt`.
 
 Without `--trust`, Grok shows the source and stops. After the install, start a new session.
 
+The design cycle needs nothing else. The review of the pull requests needs Python 3.10 or later.
+
 ## Commands of Duck Flamingo
 
 | Command | What it does |
@@ -72,17 +82,23 @@ Without `--trust`, Grok shows the source and stops. After the install, start a n
 | `/df:df-expand` | Suggests alternatives and details for a concept, and keeps only the ones you accept |
 | `/df:df-design` | Turns your notes into requirements, proposals, and open questions |
 | `/df:df-feedback` | Reads your comments and updates the design |
+| `/df:df-suggest` | Writes several alternative designs, and asks you to choose one or to mix them |
 | `/df:df-review` | Finds what the design leaves unspecified, or where it contradicts itself |
 | `/df:df-handoff` | Takes a topic out of the design and saves it for later |
 | `/df:df-dive` | Opens a sub-design, on its own branch, for a part that the agent did not understand |
 | `/df:df-float` | Merges a finished dive back into the branch it came from |
 | `/df:df-mode` | Keeps the agent in the cycle for the whole chat |
+| `/df:df-setup` | Chooses the design directory of the project, and remembers it |
+| `/df:df-rules-setup` | Turns the rules and the review on or off, and configures them |
+| `/df:df-rules` | Lists, creates, turns off, deletes, and moves the rules |
+| `/df:df-grade` | Reviews your branch or a pull request against the rules and the design |
 
 Where you start depends on what you know:
 
 - If you do not know yet what you want, start with `/df:df-braindump`.
 - If you have a concept and want alternatives and details, start with `/df:df-expand`.
 - If you know what you want, start with `/df:df-design` and a description of it.
+- If you know what you want and not which shape it should have, start with `/df:df-suggest`.
 
 [docs/usage.md](docs/usage.md) shows each command with an example.
 

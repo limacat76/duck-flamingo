@@ -13,6 +13,8 @@ The repository has two plugins, `df` and `ddt`. A round belongs to one of them, 
 
 Only the skills that changed are tested. A skill changed when a file in its directory differs from the commit where the branch left `main`, uncommitted changes included. When `df-mode` or `df-dialogue-mode` changes, only the cases of that mode run, not the ones of the commands that read it.
 
+A change in `plugins/df/scripts/` selects no case. The unit tests in `tests/df/` cover the scripts. If the change can affect a session, name the cases of the skills that use the script, with `--case`.
+
 Each harness runs its own evals, on the model and the effort that [`evals/config.py`](../../evals/config.py) gives it:
 
 | Harness | Model | Effort |
@@ -99,7 +101,7 @@ The cases of a skill are in `evals/<plugin>/<skill>.py`. A case has these parts:
 | Part | Content |
 |---|---|
 | `name` | A name that no other case has |
-| `prepare` | A function that creates the starting project and returns the directory of the session. It starts from the `todo.py` in `evals/project.py` |
+| `prepare` | A function that creates the starting project and returns the directory of the session. It starts from the `todo.py` in `evals/project.py`. Each session has a temporary directory in place of `~/.duck-flamingo/`: `home_of` in `evals/case.py` returns it, and the checks read its files in `state.home` |
 | `messages` | What the user writes, in order, in one session |
 | `check` | A function that receives the run and returns the failed checks, in plain words |
 | `words` | Only for a skill that is about evals or tests, such as the ones of `ddt`: the telltale words that the case may use |
