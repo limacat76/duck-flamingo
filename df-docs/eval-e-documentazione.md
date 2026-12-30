@@ -11,7 +11,7 @@
 | `df-rules` | Nuova | L'utente o l'agente |
 | `df-grade` | Nuova | L'utente o l'agente |
 | `df-suggest` | Nuova | L'utente o l'agente |
-| `df-mode` | La riga in `projects.md` c'è per ogni progetto. C'è il tag Conflitto. `proposals/` e le regole, comprese quelle in `.duck-flamingo/`, entrano fra i file che l'agente può scrivere e salvare con un commit | L'utente o l'agente |
+| `df-mode` | La riga in `projects.md` c'è per ogni progetto. C'è il tag Conflitto. [`DUCK_FLAMINGO_HOME`](setup.md#unaltra-directory-al-posto-della-home) sostituisce `~/.duck-flamingo/`. `proposals/` e le regole, comprese quelle in `.duck-flamingo/`, entrano fra i file che l'agente può scrivere e salvare con un commit | L'utente o l'agente |
 | `df-design` | Crea le regole in `df-docs/rules/`, scrive i conflitti in `open-questions.md`, e aggiunge per chi implementa le righe su `/df:df-grade` e su quando leggere le regole | L'utente o l'agente |
 | `df-feedback` | Crea, cambia ed elimina le regole, applica la risposta a un conflitto e la scelta fra le alternative | L'utente o l'agente |
 | `df-handoff` | Le regole dell'argomento diventano testo del file di handoff | L'utente o l'agente |
@@ -89,6 +89,8 @@ I casi di `df-grade` avviano anche il revisore, quindi possono costare di più. 
 | I due controlli, i giudizi e il voto | | `rules.md`: un esito di esempio |
 | I motivi riservati, e che cosa finisce in una pull request o in un commento | | `rules.md` |
 | Quali regole restano dopo il design | | `rules.md` |
+| `DUCK_FLAMINGO_HOME`, per provare i comandi senza toccare la propria configurazione | | `usage.md`, nella sezione di `/df:df-setup` |
+| La domanda della prima revisione, e il modello nominato nel comando | | `rules.md` |
 | La directory del design per ogni progetto | | `usage.md`, in "Use another design directory" |
 
 **Requisito.** Il principio 2 di `docs/architecture/df/FOUNDATION.md` dice che, con la revisione attiva, il motivo di un rifiuto va in una regola. La leggono il revisore e chi cerca il perché di una scelta.

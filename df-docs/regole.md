@@ -142,7 +142,7 @@ L'esportazione ha anche la colonna `priority`, dopo `done`.
 
 **Conflitto.** SHOP-1 dice che il CSV di `todo.py export` ha le colonne `text` e `done`, perché la contabilità importa il file ogni lunedì.
 
-**Requisito.** La colonna `priority` compare solo con l'opzione `--priority`.
+**Proposta.** La colonna `priority` compare solo con l'opzione `--priority`.
 ```
 
 **Requisito.** L'utente sceglie fra tre risposte:

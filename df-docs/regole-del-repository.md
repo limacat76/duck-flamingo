@@ -8,23 +8,14 @@
 
 **Requisito.** La prima pull request controllata con queste regole è quella di questo branch.
 
-**Requisito.** Chi implementa scrive solo i file in `.duck-flamingo/`. Prima di togliere `df-docs/`, chiede all'utente di aprire una sessione nuova con il plugin di questo branch e di eseguire la revisione:
-
-```text
-claude --plugin-dir plugins/df
-/df:df-grade
-```
-
-**Perché.** La sessione di chi implementa ha caricato la versione del plugin che non ha ancora `/df:df-grade`.
-
-**Requisito.** Il file di configurazione nella home lo scrive `/df:df-grade`, con [le risposte dell'utente](setup.md#la-domanda-della-prima-revisione).
-
-**Requisito.** Questa prima revisione usa `opus` e [una directory temporanea](setup.md#unaltra-directory-al-posto-della-home) al posto di `~/.duck-flamingo/`:
+**Requisito.** Chi implementa scrive solo i file in `.duck-flamingo/`. Prima di togliere `df-docs/`, chiede all'utente di eseguire la revisione in una sessione nuova, con il plugin di questo branch, `opus` e [una directory temporanea](setup.md#unaltra-directory-al-posto-della-home) al posto di `~/.duck-flamingo/`:
 
 ```text
 DUCK_FLAMINGO_HOME="$(mktemp -d)" claude --plugin-dir plugins/df
 /df:df-grade con opus
 ```
+
+**Perché.** La sessione di chi implementa ha caricato la versione del plugin che non ha ancora `/df:df-grade`.
 
 ## Le regole sulle lingue
 
