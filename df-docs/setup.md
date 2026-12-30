@@ -88,3 +88,34 @@ La chiave in `Project` è la stessa di `projects.md`, e due progetti con lo stes
 **Requisito.** `/df:df-grade` passa il modello al subagent quando lo avvia. Se l'harness rifiuta quel modello, la revisione usa il modello della sessione, e l'esito lo dice.
 
 **Perché.** Un'organizzazione può limitare i modelli disponibili, e in Grok Build un'impostazione può togliere all'agente la scelta del modello dei subagent.
+
+### La domanda della prima revisione
+
+**Proposta.** `SKILL.md` di `df-grade` contiene questa sezione. L'agente traduce il messaggio nella lingua dell'utente:
+
+```markdown
+## The first review on this machine
+
+If the repository has the review on, but the home of the user has no settings for this project, send this message and wait for the answer. Start no reviewer before it.
+
+> This project checks each pull request against its rules. The check runs on your machine and counts toward the limits of your plan.
+>
+> Which model should do it? I suggest `<model>`, because `<reason in a few words>`.
+>
+> If you prefer not to run these checks on this machine, answer "no". Nothing changes for the rest of the team.
+
+| Answer | What you do |
+|---|---|
+| A model, or "ok" | Save the model in the settings of the project, and start the review |
+| "No" | Save `Review: off` in the same file, and stop. Say that `/df:df-rules-setup` turns the review on again |
+
+End your reply with the path of the file that you wrote.
+
+If the settings exist, but have no model for this harness, ask only which model to use.
+```
+
+**Perché.** L'utente capisce che cosa parte, che cosa consuma e per chi vale la risposta, anche se non ha mai configurato Duck Flamingo.
+
+**Proposta.** Il modello suggerito è quello della [colonna "In team"](#il-setup-delle-regole).
+
+**Perché.** La domanda arriva solo quando la revisione è attiva nel repository, cioè nel livello condiviso.

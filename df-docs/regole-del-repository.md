@@ -4,6 +4,23 @@
 
 **Requisito.** Le regole sono tre, in inglese come i documenti del repository. `DF-1` è [quella su `df-docs/`](revisione.md#la-prima-regola). Le altre due riguardano le lingue e valgono per ogni pull request.
 
+## La prima revisione
+
+**Requisito.** La prima pull request controllata con queste regole è quella di questo branch.
+
+**Requisito.** Chi implementa scrive solo i file in `.duck-flamingo/`. Prima di togliere `df-docs/`, chiede all'utente di aprire una sessione nuova con il plugin di questo branch e di eseguire la revisione:
+
+```text
+claude --plugin-dir plugins/df
+/df:df-grade
+```
+
+**Perché.** La sessione di chi implementa ha caricato la versione del plugin che non ha ancora `/df:df-grade`.
+
+**Requisito.** Il file di configurazione nella home lo scrive `/df:df-grade`, con [le risposte dell'utente](setup.md#la-domanda-della-prima-revisione).
+
+## Le regole sulle lingue
+
 `DF-2-english-skills-scripts.md`:
 
 ```markdown

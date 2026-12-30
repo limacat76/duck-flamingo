@@ -24,6 +24,8 @@ Quando questi documenti non specificano qualcosa, non fermarti a chiedere all'ut
 
 Le sessioni di eval sono l'eccezione: segui `docs/architecture/EVALS.md`, che dice quando fermarti e chiedere.
 
+Prima di togliere `df-docs/` e aprire la pull request, segui [La prima revisione](regole-del-repository.md#la-prima-revisione).
+
 ## Handoff
 
 I file di handoff sono in [`streams/`](../../../../streams/), nel checkout principale del repository. Git ignora quella directory.
