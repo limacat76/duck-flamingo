@@ -16,15 +16,17 @@
 
 **Requisito.** L'utente può dare una regola incompleta. L'agente la completa al meglio e la propone.
 
-**Proposta.** L'agente completa da solo ciò che il design o il codice dicono già, come il nome di un comando, e il riassunto in chat mostra la regola completa. Se restano più letture possibili, scrive una domanda in `open-questions.md` con la regola completa come proposta.
+**Requisito.** L'agente completa da solo ciò che il design o il codice dicono già, come il nome di un comando, e il riassunto in chat mostra la regola completa. Se restano più letture possibili, scrive una domanda in `open-questions.md` con la regola completa come proposta.
+
+Ok cosa accade se dico "implementa una regola tal dei tali e tal'altra?" Io direi che la decisione rimarrebbe in chat se non c'è un df-docs aperto
 
 **Requisito.** Una regola nomina il contesto in cui vale: quale file, quale comando, oppure tutto il programma. Si capisce senza leggere il design.
 
-**Proposta.** Una regola vale ovunque il danno può ripetersi, anche quando l'utente parla di un solo punto. Per esempio, l'utente dice che Gertie è daltonica mentre parla dei ritardi. La regola riguarda tutto ciò che il programma segnala con un colore.
+**Requisito.** Una regola viene proposta per valere ovunque il danno può ripetersi, anche quando l'utente parla di un solo punto. Per esempio, l'utente dice che Gertie è daltonica mentre parla dei ritardi. La regola riguarda tutto ciò che il programma segnala con un colore. L'utente può sovrascrivere questa decisione in casi la regola richiedesse un rework eccessivo. (Gli si suggerisce, è l'utente che lo valuta)
 
 **Perché.** Con una regola che parla solo dei ritardi, una priorità mostrata solo in rosso passa la revisione, e Gertie ha di nuovo lo stesso problema.
 
-**Proposta.** La regola dice quale risultato protegge, e la tecnica che oggi lo ottiene va nella Verifica. "Ogni comando mostra le attività salvate in quel momento" è un risultato. "Il programma rilegge il file a ogni comando" è una tecnica.
+**Requisito.** La regola dice quale risultato protegge, e la tecnica che oggi lo ottiene va nella Verifica. "Ogni comando mostra le attività salvate in quel momento" è un risultato. "Il programma rilegge il file a ogni comando" è una tecnica.
 
 Questi motivi diventano una regola:
 
@@ -62,7 +64,7 @@ Negli altri casi l'agente non crea una regola:
 | Chi la controlla | Il revisore, sul codice di una pull request | Un controllo automatico o una persona, sul risultato di sessioni vere |
 | Quando | A ogni revisione | Quando cambia il comportamento dell'agente |
 
-**Proposta.** Una regola si controlla leggendo solo la regola e il codice. La Verifica è specifica e costa poco: dice quale file leggere, che cosa cercare, o quale comando breve eseguire. Una prova che richiede una sessione di un agente è un caso di eval.
+**Requisito.** Una regola si controlla leggendo solo la regola e il codice. La Verifica è specifica e costa poco: dice quale file leggere, che cosa cercare, o quale comando breve eseguire. Una prova che richiede una sessione di un agente è un caso di eval.
 
 **Perché.** Le regole si ripetono a ogni revisione, e una Verifica ampia diventa costosa.
 
@@ -93,7 +95,7 @@ Verifica: in `todo.py`, controlla che ogni comando rilegga `tasks.json`. Cerca u
 | Verifica | Da dove parte il revisore per controllarla. La scrive l'agente |
 | Attiva | `no` se la regola è sospesa. Altrimenti il campo manca |
 
-**Proposta.** Il titolo nel nome del file è fatto di parole chiave, quelle che una persona userebbe per cercare la scelta. Se la regola spiega un rifiuto, la prima è la cosa rifiutata, come `cache` nell'esempio.
+**Requisito.** Il titolo nel nome del file è fatto di parole chiave, quelle che una persona userebbe per cercare la scelta. Se la regola spiega un rifiuto, la prima è la cosa rifiutata, come `cache` nell'esempio.
 
 **Perché.** Chi legge solo i nomi dei file trova la regola con la parola che ha in mente, senza aprire i file.
 
@@ -119,7 +121,7 @@ Verifica: in `todo.py`, controlla che ogni comando rilegga `tasks.json`. Cerca u
 
 **Requisito.** Con la revisione attiva, la sezione per chi implementa nel `README.md` del design dice: "Non leggere le regole prima della fine dell'implementazione. Se una scelta ti sembra strana o mancante, cerca il motivo nei nomi dei file delle regole", con i percorsi delle [directory](livelli.md#dove-stanno). Chi implementa apre solo il file che risponde alla sua domanda, e nella risposta cita il codice.
 
-**Proposta.** Prima di scrivere una proposta o una domanda, l'agente del design legge i nomi dei file delle regole e lascia fuori dal design le strade già scartate. Apre un file solo se le sue parole chiave riguardano la richiesta, oppure per cambiarlo.
+**Requisito.** Prima di scrivere una proposta o una domanda, l'agente del design legge i nomi dei file delle regole e lascia fuori dal design le strade già scartate. Apre un file solo se le sue parole chiave riguardano la richiesta, oppure per cambiarlo.
 
 ## Quando una richiesta contraddice una regola
 

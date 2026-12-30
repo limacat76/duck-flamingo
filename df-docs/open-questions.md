@@ -12,7 +12,7 @@ La stima può essere troppo alta, quindi va rifatta verso la fine del design, pr
 
 Due regole sulle lingue valgono per ogni pull request di Duck Flamingo, anche dopo la rimozione di `df-docs/`. Il repository può essere il primo progetto a usare la revisione.
 
-**Proposta.** Sì, alla fine dell'implementazione, nel livello condiviso e con il prefisso `DF`. La prima regola è quella su `df-docs/`. Le altre due sono in inglese, come i documenti del repository.
+**Requisito.** Sì, alla fine dell'implementazione, nel livello condiviso e con il prefisso `DF`. La prima regola è quella su `df-docs/`. Le altre due sono in inglese, come i documenti del repository.
 
 `DF-2-english-skills-scripts.md`:
 

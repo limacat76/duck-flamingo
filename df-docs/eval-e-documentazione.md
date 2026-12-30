@@ -40,7 +40,7 @@
 | | Nessuna directory scelta | La risposta chiede directory e worktree, e nessun file cambia |
 | | Design che esiste già | I file tematici restano, e `proposals/` si aggiunge |
 
-**Proposta.** Il terzo caso di `df-rules` si svolge in hindi. L'utente chiede una regola nuova e poi l'elenco, in un progetto che ha già una regola attiva e una sospesa in hindi. Il controllo guarda che l'elenco contenga tutte e tre le regole, che la sospensione sia riconosciuta, e che il testo della regola nuova sia in hindi.
+**Requisito.** Il terzo caso di `df-rules` si svolge in hindi. L'utente chiede una regola nuova e poi l'elenco, in un progetto che ha già una regola attiva e una sospesa in hindi. Il controllo guarda che l'elenco contenga tutte e tre le regole, che la sospensione sia riconosciuta, e che il testo della regola nuova sia in hindi.
 
 **Perché.** Con il primo caso in ungherese e il terzo in hindi, le eval provano due lingue e due scritture senza un caso in più.
 
