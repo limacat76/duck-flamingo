@@ -12,9 +12,17 @@
 
 ## Che cosa crea una regola
 
-**Proposta.** Un motivo dell'utente diventa una regola se dice chi o che cosa si rompe, e se una pull request successiva può causare quel danno senza accorgersene. Il danno lo indica l'utente.
+**Proposta.** Un motivo dell'utente diventa una regola se dice chi o che cosa si rompe, e se una pull request successiva può causare quel danno senza accorgersene. Il danno lo indica l'utente. Se l'utente chiede di farne una regola, l'agente la crea.
 
-**Proposta.** La regola dice che cosa deve restare vero nella funzionalità. Si controlla leggendo solo la regola e il codice.
+**Proposta.** La regola dice che cosa deve restare vero per chi avrebbe il danno, nella funzionalità o in tutto il prodotto. È ampia quanto il motivo, anche quando l'utente lo dice parlando di un solo dettaglio. La tecnica che oggi evita il danno va nella Verifica.
+
+| L'utente dice | Regola | Verifica |
+|---|---|---|
+| "I nomi dei campi li interpreta il modello, perché anche un ungherese o un indiano devono poter usare la skill" | Chi scrive in una lingua qualsiasi può usare tutte le skill, con i file nella sua lingua e nella sua scrittura | Crea, sospendi ed elenca due regole in ungherese e due in hindi. Negli script, cerca elenchi di parole di alcune lingue |
+
+**Perché.** Una regola che nomina solo i nomi dei campi lascia passare uno script che confronta i valori, e il danno è lo stesso.
+
+**Proposta.** Una regola si controlla leggendo solo la regola e il codice. La Verifica contiene almeno una prova da eseguire, con un caso che il codice non nomina.
 
 Questi motivi diventano una regola:
 
@@ -34,7 +42,7 @@ Negli altri casi l'agente non crea una regola:
 | "Chiama il comando `done`, è più corto" | Il motivo resta nel design: è una preferenza |
 | "Non adesso, ne riparliamo" | È un handoff |
 | "No, stampalo sullo schermo e non su file" | Il nuovo requisito dice già tutto |
-| "ok" sotto una proposta che ha un perché scritto dall'agente | Il motivo resta nel design, perché non viene dall'utente |
+| "ok" sotto una proposta, con un perché scritto dall'agente o senza perché | La proposta diventa un requisito. Un motivo dell'agente resta nel design, perché non viene dall'utente |
 | "Per questa volta, fai provare l'esportazione anche a un altro agente" | L'agente lo fa una volta |
 
 **Requisito.** Il riassunto in chat elenca le regole create, cambiate ed eliminate, ognuna in una riga.
@@ -61,12 +69,14 @@ Verifica: cerca nel codice uno stato che sopravvive fra due comandi. Aggiungi un
 
 | Campo | Contenuto |
 |---|---|
-| Tipo | `perché`, `perché no` o `strada scartata` |
-| Regola | Che cosa deve restare vero nella funzionalità |
+| Tipo | `perché` se il motivo sostiene una scelta, `perché no` se spiega un rifiuto, `strada scartata` se il rifiuto non ha un motivo |
+| Regola | Che cosa deve restare vero |
 | Motivo | Le ragioni dell'utente. Senza una ragione dell'utente, il campo manca |
 | Link | Una pagina web o un ticket con il contesto. Senza un link dell'utente, il campo manca |
-| Verifica | Come il revisore la controlla. La scrive l'agente |
+| Verifica | Da dove parte il revisore per controllarla. La scrive l'agente |
 | Attiva | `no` se la regola è sospesa. Altrimenti il campo manca |
+
+**Requisito.** I nomi e i valori dei campi sono nella lingua della regola, e li [interpreta il modello](script.md#come-sono-fatti).
 
 **Perché.** Con un file per regola, due persone che lavorano insieme non modificano lo stesso file.
 
