@@ -96,7 +96,32 @@ I casi di `df-grade` avviano anche il revisore, quindi possono costare di più. 
 
 **Requisito.** Il principio 2 di `docs/architecture/df/FOUNDATION.md` dice che, con la revisione attiva, il motivo di un rifiuto va in una regola. La leggono il revisore e chi cerca il perché di una scelta.
 
-**Proposta.** La tabella di `docs/architecture/WORKING-DIRECTORIES.md` riceve la riga di [`df-grade/`](revisione.md#dopo-una-correzione).
+**Requisito.** `docs/architecture/WORKING-DIRECTORIES.md` distingue le directory che l'utente può rivedere da quelle che sono un dettaglio di implementazione, e la sua tabella ha la riga di [`.duck-flamingo/df-grade/`](revisione.md#dopo-una-correzione).
+
+**Proposta.** Questo testo sostituisce l'inizio della pagina, fino alla tabella esclusa:
+
+```markdown
+# Working directories
+
+A skill that needs files of its own while it works puts them in one directory of the checkout. Git does not show them, and the `.gitignore` of the project does not change.
+
+Who reads the files decides where the directory goes:
+
+| The files | Directory | Example |
+|---|---|---|
+| The user can review them | `<plugin>-<work>/`, at the root of the checkout | `df-braindump/` |
+| They are an implementation detail | `<skill>/`, in the hidden directory of the plugin | `.duck-flamingo/df-grade/` |
+
+- The skill creates the directory with a `.gitignore` that contains only the line `*`. Git then ignores the whole directory, that file included. In `.duck-flamingo/`, the shared rules next to it stay under git.
+- The directory is in the current checkout, so each worktree has its own.
+- The files are temporary. What has to survive goes into the repository, under git.
+```
+
+**Proposta.** La tabella delle directory riceve questa riga. Le altre righe restano, perché l'utente può leggere quei file:
+
+```markdown
+| `.duck-flamingo/df-grade/` | `/df:df-grade` | The last result of the review, and the diff for the reviewers |
+```
 
 ## Versione
 

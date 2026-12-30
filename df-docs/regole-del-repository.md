@@ -42,3 +42,16 @@ Check: in the scripts that the diff changes, look for lists of words of some lan
 ```
 
 **Perché.** I test unitari controllano gli script di oggi. Le regole controllano anche uno script o una skill che arriva dopo.
+
+## La regola sulle directory di lavoro
+
+**Proposta.** Una quarta regola, `DF-4-working-directories-implementation-details.md`, protegge la distinzione di [`WORKING-DIRECTORIES.md`](eval-e-documentazione.md#documentazione):
+
+```markdown
+> For the reviewer of a pull request, and for whoever looks for the reason of a choice. Do not copy this text into the design.
+
+Type: why
+Rule: a directory that a skill in `plugins/` creates at the root of the checkout contains only files that the user can review. Files that are an implementation detail go in the hidden directory of the plugin, such as `.duck-flamingo/df-grade/`.
+Reason: the directories at the root are for the user, who can review their text. An implementation detail among them is not for the user to review.
+Check: in the skills and scripts that the diff changes, look for a new directory in the checkout. Say who reads its files, and if its place matches `docs/architecture/WORKING-DIRECTORIES.md`.
+```

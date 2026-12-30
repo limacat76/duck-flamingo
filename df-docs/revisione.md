@@ -114,13 +114,13 @@ Se il commit ha solo cambiato il nome o il posto della parte, il revisore valuta
 
 ### Dopo una correzione
 
-**Proposta.** Dopo le correzioni, un nuovo revisore valuta solo le regole che erano violate. La descrizione della pull request contiene il voto aggiornato. Un nuovo `/df:df-grade` valuta invece tutte le regole.
+**Requisito.** Dopo le correzioni, un nuovo revisore valuta solo le regole che erano violate. La descrizione della pull request contiene il voto aggiornato. Un nuovo `/df:df-grade` valuta invece tutte le regole.
 
 **Perché.** Chi ha corretto il codice tende a confermare la propria correzione, e una revisione completa consuma di più.
 
-**Proposta.** L'ultimo esito del branch sta in `df-grade/`, nella radice del checkout, insieme al diff per i revisori. La directory contiene un `.gitignore` con la sola riga `*`, quindi git la ignora tutta. L'agente legge lì i giudizi precedenti, anche da una sessione nuova, e passa a `grade.py report` quelli e i nuovi.
+**Requisito.** L'ultimo esito del branch sta in `.duck-flamingo/df-grade/`, nel checkout corrente, insieme al diff per i revisori. Questa directory contiene un `.gitignore` con la sola riga `*`: git ignora i suoi file, e continua a seguire `review.md` e `rules/` lì accanto. L'agente legge lì i giudizi precedenti, anche da una sessione nuova, e passa a `grade.py report` quelli e i nuovi.
 
-**Perché.** I file di configurazione restano come sono, e `docs/architecture/WORKING-DIRECTORIES.md` chiede questa forma per i file temporanei di una skill.
+**Perché.** Le directory nella radice, come `df-braindump/` e `df-expand/`, contengono testo che l'utente può rivedere. L'esito salvato è un dettaglio di implementazione, e la configurazione resta com'è.
 
 ## La prima regola
 
