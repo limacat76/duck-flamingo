@@ -14,40 +14,26 @@
 
 **Requisito.** Un motivo dell'utente diventa una regola se dice chi o che cosa si rompe, e se una pull request successiva può causare quel danno senza accorgersene. Il danno lo indica l'utente. Se l'utente chiede di farne una regola, l'agente la crea.
 
-L'utente può specificare una regola incompleta e l'agente propone cercando di completare al meglio possibile.
+**Requisito.** L'utente può dare una regola incompleta. L'agente la completa al meglio e la propone.
 
-**Proposta.** La regola dice che cosa deve restare vero per chi avrebbe il danno, nella funzionalità o in tutto il prodotto. È ampia quanto il motivo, anche quando l'utente lo dice parlando di un solo dettaglio. La tecnica che oggi evita il danno va nella Verifica.
+**Proposta.** L'agente completa da solo ciò che il design o il codice dicono già, come il nome di un comando, e il riassunto in chat mostra la regola completa. Se restano più letture possibili, scrive una domanda in `open-questions.md` con la regola completa come proposta.
 
-| L'utente dice | Regola | Verifica |
-|---|---|---|
-| "I nomi dei campi li interpreta il modello, perché anche un ungherese o un indiano devono poter usare la skill" | Chi scrive in una lingua qualsiasi può usare tutte le skill, con i file nella sua lingua e nella sua scrittura | Crea, sospendi ed elenca due regole in ungherese e due in hindi. Negli script, cerca elenchi di parole di alcune lingue |
+**Requisito.** Una regola nomina il contesto in cui vale: quale file, quale comando, oppure tutto il programma. Si capisce senza leggere il design.
 
-Rivedi questa parte perché non ci ho capito molto.
+**Proposta.** Una regola vale ovunque il danno può ripetersi, anche quando l'utente parla di un solo punto. Per esempio, l'utente dice che Gertie è daltonica mentre parla dei ritardi. La regola riguarda tutto ciò che il programma segnala con un colore.
 
-**Perché.** Una regola che nomina solo i nomi dei campi lascia passare uno script che confronta i valori, e il danno è lo stesso.
+**Perché.** Con una regola che parla solo dei ritardi, una priorità mostrata solo in rosso passa la revisione, e Gertie ha di nuovo lo stesso problema.
 
-**Proposta.** Una regola si controlla leggendo solo la regola e il codice. La Verifica contiene almeno una prova da eseguire, con un caso che il codice non nomina.
+**Proposta.** La regola dice quale risultato protegge, e la tecnica che oggi lo ottiene va nella Verifica. "Ogni comando mostra le attività salvate in quel momento" è un risultato. "Il programma rilegge il file a ogni comando" è una tecnica.
 
 Questi motivi diventano una regola:
 
 | L'utente dice | Tipo | Regola |
 |---|---|---|
-| "La contabilità importa il CSV ogni lunedì. Se cambiano le colonne, le fatture si fermano" | Perché | Le colonne del CSV sono `text` e `done`, in quest'ordine |
-
-In parte sì. Ma quale CSV andrebbe specificato nella regola finale.
-
-| "Niente cache, con due terminali aperti vedrei due liste diverse" | Perché no | Ogni comando mostra le attività salvate in quel momento, anche quelle aggiunte da un altro terminale |
-
-Anche questo, dov'è il contesto? Vale per tutti i comandi?
-
-| "Lo chiede Gertie, che è daltonica: un ritardo non si deve riconoscere solo dal colore", in un design nuovo | Perché | Dove il programma segnala un ritardo, lo segnala anche senza colori |
-
-Perché solo i ritardi? Non guarda anche il resto?
-
+| "La contabilità importa il CSV ogni lunedì. Se cambiano le colonne, le fatture si fermano" | Perché | Il CSV che `todo.py export` scrive ha le colonne `text` e `done`, in quest'ordine |
+| "Niente cache, con due terminali aperti vedrei due liste diverse" | Perché no | Ogni comando di `todo.py` che mostra le attività mostra quelle salvate in quel momento, anche quelle aggiunte da un altro terminale |
+| "Lo chiede Gertie, che è daltonica: un ritardo non si deve riconoscere solo dal colore", in un design nuovo | Perché | Tutto ciò che `todo.py` segnala con un colore si riconosce anche senza colori |
 | "Aggiungi le scadenze, ma `todo.py` senza argomenti resta com'è: Gertie ha uno script che legge quelle righe", su una cosa che esiste già | Perché | `todo.py` senza argomenti stampa una riga per attività: il numero, `x` o uno spazio, il testo |
-
-Questa diventerebbe una buona regola. товарищ
-Magari sarebbe da documentare.
 
 Negli altri casi l'agente non crea una regola:
 
@@ -65,32 +51,51 @@ Negli altri casi l'agente non crea una regola:
 
 **Perché.** L'utente corregge subito una regola capita male, prima che il revisore la usi.
 
+## Regola ed eval
+
+**Requisito.** Una regola è un vincolo sul prodotto, e una eval misura il comportamento di un agente. Una [eval](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) dà un input a un sistema di AI e valuta l'output con un criterio, per misurare se il sistema riesce nel compito.
+
+| | Regola | Eval |
+|---|---|---|
+| Che cosa contiene | Che cosa deve restare vero, e perché | Un input e un criterio per valutare il risultato |
+| Esempio | I testi delle skill sono in inglese | Un utente chiede in hindi una regola nuova, e la skill la scrive in hindi |
+| Chi la controlla | Il revisore, sul codice di una pull request | Un controllo automatico o una persona, sul risultato di sessioni vere |
+| Quando | A ogni revisione | Quando cambia il comportamento dell'agente |
+
+**Proposta.** Una regola si controlla leggendo solo la regola e il codice. La Verifica è specifica e costa poco: dice quale file leggere, che cosa cercare, o quale comando breve eseguire. Una prova che richiede una sessione di un agente è un caso di eval.
+
+**Perché.** Le regole si ripetono a ogni revisione, e una Verifica ampia diventa costosa.
+
 ## Il file di una regola
 
 **Requisito.** Una regola ha la stessa forma nel design e dopo il design.
 
 **Requisito.** Una regola può avere un link a una pagina web o a un ticket.
 
-**Requisito.** Ogni regola è un file, nella lingua del design. Il nome del file ha il codice e il contenuto, per esempio `SHOP-2-lista-uguale-in-ogni-terminale.md`:
+**Requisito.** Ogni regola è un file, nella lingua del design. Il nome del file ha il codice e il contenuto, per esempio `SHOP-2-cache-lista-terminali.md`:
 
 ```markdown
 > Per chi rivede una pull request, e per chi cerca il perché di una scelta. Non copiare questo testo nel design.
 
 Tipo: perché no
-Regola: ogni comando mostra le attività salvate in quel momento, anche quelle aggiunte da un altro terminale.
+Regola: ogni comando di `todo.py` che mostra le attività mostra quelle salvate in quel momento, anche quelle aggiunte da un altro terminale.
 Motivo: con una cache, due terminali mostrerebbero liste diverse.
 Link: https://board.example.com/SHOP-118
-Verifica: cerca nel codice uno stato che sopravvive fra due comandi. Aggiungi un'attività da un terminale e controlla che l'altro la mostri.
+Verifica: in `todo.py`, controlla che ogni comando rilegga `tasks.json`. Cerca un file o una variabile che conserva la lista fra due comandi.
 ```
 
 | Campo | Contenuto |
 |---|---|
 | Tipo | `perché` se il motivo sostiene una scelta, `perché no` se spiega un rifiuto, `strada scartata` se il rifiuto non ha un motivo |
-| Regola | Che cosa deve restare vero |
+| Regola | Dove vale, e che cosa deve restare vero |
 | Motivo | Le ragioni dell'utente. Senza una ragione dell'utente, il campo manca |
 | Link | Una pagina web o un ticket con il contesto. Senza un link dell'utente, il campo manca |
 | Verifica | Da dove parte il revisore per controllarla. La scrive l'agente |
 | Attiva | `no` se la regola è sospesa. Altrimenti il campo manca |
+
+**Proposta.** Il titolo nel nome del file è fatto di parole chiave, quelle che una persona userebbe per cercare la scelta. Se la regola spiega un rifiuto, la prima è la cosa rifiutata, come `cache` nell'esempio.
+
+**Perché.** Chi legge solo i nomi dei file trova la regola con la parola che ha in mente, senza aprire i file.
 
 **Requisito.** I nomi e i valori dei campi sono nella lingua della regola, e li [interpreta il modello](script.md#come-sono-fatti).
 
@@ -114,13 +119,7 @@ Verifica: cerca nel codice uno stato che sopravvive fra due comandi. Aggiungi un
 
 **Requisito.** Con la revisione attiva, la sezione per chi implementa nel `README.md` del design dice: "Non leggere le regole prima della fine dell'implementazione. Se una scelta ti sembra strana o mancante, cerca il motivo nei nomi dei file delle regole", con i percorsi delle [directory](livelli.md#dove-stanno). Chi implementa apre solo il file che risponde alla sua domanda, e nella risposta cita il codice.
 
-**Proposta.** Prima di scrivere una proposta o una domanda, l'agente del design legge i nomi dei file delle regole e lascia fuori dal design le strade già scartate.
-
-Intendi questo?
-
-Apre un file solo se il nome riguarda la richiesta, oppure per cambiarlo.
-
-Forse sarebbe meglio mettere delle keyword. Valutalo.
+**Proposta.** Prima di scrivere una proposta o una domanda, l'agente del design legge i nomi dei file delle regole e lascia fuori dal design le strade già scartate. Apre un file solo se le sue parole chiave riguardano la richiesta, oppure per cambiarlo.
 
 ## Quando una richiesta contraddice una regola
 
@@ -131,7 +130,7 @@ Forse sarebbe meglio mettere delle keyword. Valutalo.
 
 L'esportazione ha anche la colonna `priority`, dopo `done`.
 
-**Conflitto.** SHOP-1 dice che le colonne del CSV sono `text` e `done`, perché la contabilità importa il file ogni lunedì.
+**Conflitto.** SHOP-1 dice che il CSV di `todo.py export` ha le colonne `text` e `done`, perché la contabilità importa il file ogni lunedì.
 
 **Proposta.** La colonna `priority` compare solo con l'opzione `--priority`.
 ```
@@ -146,7 +145,13 @@ L'esportazione ha anche la colonna `priority`, dopo `done`.
 
 **Requisito.** L'utente può anche riscrivere la regola. La richiesta diventa allora un requisito.
 
-**Requisito.** Il nuovo tag entra nella tabella di esempio del tag di `df-mode`: `Conflict` in inglese, `Conflitto` in italiano, `冲突` in cinese, `矛盾` in giapponese.
+**Requisito.** Il nuovo tag entra nella tabella di esempio dei tag di `df-mode`: `Conflict` in inglese, `Conflitto` in italiano, `冲突` in cinese, `矛盾` in giapponese.
+
+## Il comando delle regole
+
+**Requisito.** Fuori dal setup, l'utente crea, attiva, disattiva, elimina e sposta le regole con un comando solo, `/df:df-rules`, per esempio `/df:df-rules deactivate SHOP-2`. Senza argomenti, il comando elenca le regole dei due livelli. L'agente lo avvia anche quando l'utente lo chiede in parole sue, come "disattiva SHOP-2 per me".
+
+**Perché.** Le operazioni lavorano sugli stessi file con le stesse domande, e ogni skill in più aggiunge la sua descrizione al contesto di ogni sessione.
 
 ## Quando una regola cambia
 

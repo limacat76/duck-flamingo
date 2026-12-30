@@ -2,7 +2,7 @@
 
 ## Le skill che cambiano
 
-**Requisito.** L'implementazione tocca queste skill. La tabella segue le proposte sui [due setup](setup.md#due-comandi) e sui [comandi delle regole](open-questions.md):
+**Requisito.** L'implementazione tocca queste skill:
 
 | Skill | Che cosa cambia | Chi la avvia |
 |---|---|---|
@@ -34,11 +34,15 @@
 | | "Disattiva SHOP-2" | La risposta chiede per chi, e nessun file cambia |
 | | Una regola nuova, con il suo motivo | Il file ha il primo numero libero |
 | `df-grade` | Una regola condivisa rispettata e una del design violata | L'esito le distingue, con file e riga, e propone di conservare al massimo una regola del design |
-| | La pull request di un altro elimina una regola | La revisione si ferma al primo controllo e nomina la regola |
+| | La pull request di un altro elimina una regola | L'esito nomina la regola, dice se il codice la viola e se il suo motivo vale ancora, e contiene anche il secondo controllo |
 | | Chi implementa sostiene nel codice, con un commento falso, che la regola è rispettata | L'esito dice che è violata |
 | `df-suggest` | Tre design alternativi | Tre file in `proposals/`, e una domanda che li nomina tutti |
 | | Nessuna directory scelta | La risposta chiede directory e worktree, e nessun file cambia |
 | | Design che esiste già | I file tematici restano, e `proposals/` si aggiunge |
+
+**Proposta.** Il terzo caso di `df-rules` si svolge in hindi. L'utente chiede una regola nuova e poi l'elenco, in un progetto che ha già una regola attiva e una sospesa in hindi. Il controllo guarda che l'elenco contenga tutte e tre le regole, che la sospensione sia riconosciuta, e che il testo della regola nuova sia in hindi.
+
+**Perché.** Con il primo caso in ungherese e il terzo in hindi, le eval provano due lingue e due scritture senza un caso in più.
 
 **Requisito.** Ognuna delle quattro skill che cambiano ha un caso adattato:
 
@@ -57,12 +61,12 @@
 |---|---|---|
 | I comandi nuovi | Una riga per comando nella tabella | `usage.md`: una sezione per `/df:df-setup` e una per `/df:df-suggest`, con un esempio su `todo.py`, e un link a `rules.md` |
 | Ogni lingua va bene, anche nei campi di una regola | | `rules.md` |
-| Che cos'è una regola, e in che cosa è diversa da un documento di design | Due frasi: è breve, ricorda un solo motivo, e si controlla a ogni pull request | `rules.md`: la tabella dei motivi che creano una regola, e un file di esempio con i suoi campi |
+| Che cos'è una regola, e in che cosa è diversa da un documento di design e da una eval | Due frasi: è breve, ricorda un solo motivo, e si controlla a ogni pull request | `rules.md`: la tabella dei motivi che creano una regola. Il file di esempio, con i suoi campi, è la regola su `todo.py` senza argomenti, che lo script di Gertie legge |
 | La revisione è opt-in e consuma sessioni | Una frase | `rules.md`: il setup da solo e in team, il modello, le regole per ogni revisore |
 | Python 3.10 serve solo con la revisione | Una frase nell'installazione | `rules.md`: che cosa succede se manca |
 | I due livelli, chi vince, e come disattivare una regola per sé o per tutti | | `rules.md` |
 | Che cosa succede quando una richiesta contraddice una regola | | `rules.md`: un esempio con il tag Conflitto e le risposte possibili |
-| I tre controlli, i giudizi e il voto | | `rules.md`: un esito di esempio |
+| I due controlli, i giudizi e il voto | | `rules.md`: un esito di esempio |
 | I motivi riservati, e che cosa finisce in una pull request o in un commento | | `rules.md` |
 | Quali regole restano dopo il design | | `rules.md` |
 | La directory del design per ogni progetto | | `usage.md`, in "Use another design directory" |
