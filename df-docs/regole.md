@@ -16,15 +16,19 @@
 
 **Requisito.** L'utente può dare una regola incompleta. L'agente la completa al meglio e la propone.
 
-**Requisito.** L'agente completa da solo ciò che il design o il codice dicono già, come il nome di un comando, e il riassunto in chat mostra la regola completa. Se restano più letture possibili, scrive una domanda in `open-questions.md` con la regola completa come proposta.
-
-Ok cosa accade se dico "implementa una regola tal dei tali e tal'altra?" Io direi che la decisione rimarrebbe in chat se non c'è un df-docs aperto
+**Requisito.** L'agente completa da solo ciò che il design o il codice dicono già, come il nome di un comando, e il riassunto in chat mostra la regola completa. Se restano più letture possibili, scrive una domanda in `open-questions.md` con la regola completa come proposta. [Senza un design aperto](#senza-un-design-aperto), la domanda resta in chat.
 
 **Requisito.** Una regola nomina il contesto in cui vale: quale file, quale comando, oppure tutto il programma. Si capisce senza leggere il design.
 
-**Requisito.** Una regola viene proposta per valere ovunque il danno può ripetersi, anche quando l'utente parla di un solo punto. Per esempio, l'utente dice che Gertie è daltonica mentre parla dei ritardi. La regola riguarda tutto ciò che il programma segnala con un colore. L'utente può sovrascrivere questa decisione in casi la regola richiedesse un rework eccessivo. (Gli si suggerisce, è l'utente che lo valuta)
+**Requisito.** L'agente propone una regola che vale ovunque il danno può ripetersi, anche quando l'utente parla di un solo punto. Per esempio, l'utente dice che Gertie è daltonica mentre parla dei ritardi. La regola riguarda tutto ciò che il programma segnala con un colore.
 
 **Perché.** Con una regola che parla solo dei ritardi, una priorità mostrata solo in rosso passa la revisione, e Gertie ha di nuovo lo stesso problema.
+
+**Requisito.** L'utente può restringere la regola quando applicarla ovunque chiede di rifare troppo codice. L'agente glielo suggerisce, e l'utente valuta se ne vale la pena.
+
+**Proposta.** Se il codice di oggi contraddice già la regola in altri punti, l'agente li elenca accanto alla regola, con file e riga, e suggerisce la versione più stretta.
+
+**Perché.** Con l'elenco davanti, l'utente vede quanto lavoro chiede la regola prima di decidere.
 
 **Requisito.** La regola dice quale risultato protegge, e la tecnica che oggi lo ottiene va nella Verifica. "Ogni comando mostra le attività salvate in quel momento" è un risultato. "Il programma rilegge il file a ogni comando" è una tecnica.
 
@@ -154,6 +158,16 @@ L'esportazione ha anche la colonna `priority`, dopo `done`.
 **Requisito.** Fuori dal setup, l'utente crea, attiva, disattiva, elimina e sposta le regole con un comando solo, `/df:df-rules`, per esempio `/df:df-rules deactivate SHOP-2`. Senza argomenti, il comando elenca le regole dei due livelli. L'agente lo avvia anche quando l'utente lo chiede in parole sue, come "disattiva SHOP-2 per me".
 
 **Perché.** Le operazioni lavorano sugli stessi file con le stesse domande, e ogni skill in più aggiunge la sua descrizione al contesto di ogni sessione.
+
+### Senza un design aperto
+
+**Requisito.** L'utente può chiedere una o più regole anche quando il progetto non ha un design aperto, per esempio "implementa una regola sulle colonne del CSV e una sui colori". La decisione resta in chat: l'agente completa le regole, fa lì le sue domande, e scrive solo i file delle regole.
+
+**Proposta.** Le regole vanno nel [livello abituale](livelli.md#conservare-le-regole), a meno che l'utente ne indichi un altro.
+
+**Proposta.** Se la revisione non è attiva, l'agente propone il [setup delle regole](setup.md#il-setup-delle-regole) e si ferma, come fa `/df:df-grade`.
+
+**Perché.** Il setup sceglie il prefisso e il livello abituale, che servono per scrivere il file.
 
 ## Quando una regola cambia
 
