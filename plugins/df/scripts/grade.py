@@ -188,6 +188,10 @@ def command_prepare(project: Project, options: argparse.Namespace) -> None:
         if unknown:
             raise Problem(f"The review has no rule {', '.join(unknown)}")
         chosen = [task for task in tasks if any(names_in([task], name) for name in options.only)]
+    # An error in a rule or in a setting shows up here, before the materials of the last review are deleted.
+    size = project.settings().rules_per_reviewer
+    texts = [task_text(task, rules) for task in chosen]
+    groups = [texts[start : start + size] for start in range(0, len(texts), size)]
 
     name = review_name(project, options)
     directory = review_directory(project, name)
@@ -202,8 +206,6 @@ def command_prepare(project: Project, options: argparse.Namespace) -> None:
     diff = git(root, "diff", "--no-ext-diff", "--no-color", base, head, "--", *paths) or b""
     write(materials / "changes.diff", diff)
 
-    size = project.settings().rules_per_reviewer
-    groups = [chosen[start : start + size] for start in range(0, len(chosen), size)]
     checks_design = design is not None and not options.only
     if not groups and checks_design:
         groups = [[]]
@@ -224,7 +226,7 @@ def command_prepare(project: Project, options: argparse.Namespace) -> None:
             if design
             else "- Points of the design: none",
             "\n# Rules\n",
-            *(task_text(task, rules) for task in group),
+            *group,
         ]
         path = materials / f"reviewer-{number}.md"
         write(path, "\n".join(brief).encode())
