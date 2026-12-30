@@ -11,9 +11,9 @@ The input is what the user passes or says in the chat, the current design docume
 
 ## Steps
 
-1. Find the design directory. If the design is new, ask for the directory and suggest a worktree in one message, as [df-mode](../df-mode/SKILL.md#design-directory) says, and wait for the answer. Then create the directory.
-2. Read the input and the current documents. If the project has code, read the parts that the input touches, and start the design from what the code does now. Do not describe behavior that stays the same.
-3. Write the What from the user as requirements, with the Why that the user gave. Propose the How where the user gave none.
+1. Find the design directory. If the design is new, ask for the directory and suggest a worktree in one message, as [df-mode](../df-mode/SKILL.md#design-directory) says, and wait for the answer. Then create the directory, and write the line of the project in `projects.md` if [it is missing](../df-mode/SKILL.md#remember-the-directory).
+2. Read the input and the current documents. Look at whether the [rules](../df-mode/SKILL.md#rules) are on. If the project has code, read the parts that the input touches, and start the design from what the code does now. Do not describe behavior that stays the same.
+3. Write the What from the user as requirements, with the Why that the user gave. Propose the How where the user gave none. If the rules are on, [rules.md](../df-mode/rules.md) says which reasons become a rule, and what to do with a request that contradicts one.
 4. Split the content into thematic files and remove duplicates.
 5. Update `README.md` and `open-questions.md`.
 6. Check the text for history, discarded choices, future phases, and what not to do.
@@ -22,9 +22,9 @@ The input is what the user passes or says in the chat, the current design docume
 
 Run steps 3 to 8 every time.
 
-End with a short summary in the chat: what changed, and all the [open points](../df-mode/SKILL.md#open-points). If you created a worktree, give its path and its branch. The summary covers only the design directory. Do not say which input you used, left out, or did not find.
+End with a short summary in the chat: what changed, and all the [open points](../df-mode/SKILL.md#open-points). If you created a worktree, give its path and its branch. If you wrote the line in `projects.md` for the first time, say in one sentence that `/df:df-rules-setup` turns on the review of the pull requests, for who wants it. The summary covers only the design directory. Do not say which input you used, left out, or did not find.
 
-If there are no open points and the design has at least four thematic files, without counting `README.md` and `open-questions.md`, suggest `/df:df-review` in the last line of the summary. Write this line in the language of the chat:
+If there are no open points and the design has at least four thematic files, without counting `README.md`, `open-questions.md`, `proposals/`, and `rules/`, suggest `/df:df-review` in the last line of the summary. Write this line in the language of the chat:
 
 ```text
 There are no open points and the design has 5 files. To look for gaps and contradictions before the implementation, type `/df:df-review`.
@@ -40,7 +40,7 @@ The `README.md` of the design directory contains these parts, in this order and 
 2. The [worktree line](#worktree-line), if the design has a branch of its own.
 3. One or two sentences about what the product or the change is.
 4. Links to all the other files, in reading order.
-5. A section for the implementer that says: "When these documents do not specify something, do not stop to ask the user. Prove that your choice works, or implement the simplest solution. Report each choice at the end."
+5. A section for the implementer that says: "When these documents do not specify something, do not stop to ask the user. Prove that your choice works, or implement the simplest solution. Report each choice at the end." If the rules are on, add [the lines for the implementer](../df-mode/rules.md#the-lines-for-the-implementer).
 6. A link to the handoff directory, if there is one. Do not describe the topics in it.
 
 ### Worktree line

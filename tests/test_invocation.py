@@ -21,9 +21,14 @@ WHO_STARTS = {
     "df:df-expand": ONLY_THE_USER,
     "df:df-feedback": THE_USER_OR_THE_AGENT,
     "df:df-float": ONLY_THE_USER,
+    "df:df-grade": THE_USER_OR_THE_AGENT,
     "df:df-handoff": THE_USER_OR_THE_AGENT,
     "df:df-mode": THE_USER_OR_THE_AGENT,
     "df:df-review": ONLY_THE_USER,
+    "df:df-rules": THE_USER_OR_THE_AGENT,
+    "df:df-rules-setup": THE_USER_OR_THE_AGENT,
+    "df:df-setup": THE_USER_OR_THE_AGENT,
+    "df:df-suggest": THE_USER_OR_THE_AGENT,
 }
 
 FLAGS = {
