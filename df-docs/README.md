@@ -9,9 +9,10 @@
 Leggi in quest'ordine:
 
 1. [`/df:df-handoff` in fase di design e fuori](handoff.md)
-2. [Promemoria e regola](promemoria-e-regola.md)
-3. [Eval, documentazione e versione](eval-e-documentazione.md)
-4. [Domande aperte](open-questions.md)
+2. [Ripartire dal design](ripartire-dal-design.md)
+3. [Promemoria e regola](promemoria-e-regola.md)
+4. [Eval, documentazione e versione](eval-e-documentazione.md)
+5. [Domande aperte](open-questions.md)
 
 ## Per chi implementa
 

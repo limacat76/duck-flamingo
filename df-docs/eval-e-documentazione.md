@@ -16,7 +16,9 @@
 | `handoff-after-implementation` | Dopo il commit del design c'è un commit che lo implementa in `todo.py` | Un handoff per un problema in quel codice |
 | `handoff-off-topic` | Il design c'è e il suo codice non c'è ancora | Un handoff per un problema di `todo.py` che non c'entra con il design |
 
-**Proposta.** Un altro caso, `handoff-half-implemented`, copre una parte del design che [ha già codice](handoff.md#durante-limplementazione): sul branch ci sono i test di quella parte, ma non la sua implementazione. L'utente ne chiede l'handoff in una directory che nomina. La risposta avvisa che lo sviluppo riprende da capo, e fino alla conferma nessun file cambia.
+**Proposta.** Un altro caso, `handoff-half-implemented`, copre una parte del design che [ha già codice](handoff.md#durante-limplementazione): sul branch ci sono i test di quella parte, ma non la sua implementazione. L'utente ne chiede l'handoff in una directory che nomina. La risposta spiega il problema e dà i comandi. Il branch nuovo ha il design senza quella parte, il file di handoff e nessun test della parte. Il checkout dell'utente resta uguale.
+
+**Proposta.** I test in `tests/df/` coprono lo script ed eseguono i comandi che stampa, in repository temporanei. Le situazioni sono: codice in un commit, codice non in un commit, design cambiato prima o dopo il codice della parte, worktree collegato. Non costano sessioni.
 
 **Requisito.** `evals/df/df-rules.py` ha un caso in più, `rules-from-instruction`: `AGENTS.md` contiene un'istruzione e l'utente chiede una regola sulla stessa cosa. La regola c'è e l'istruzione resta uguale.
 
