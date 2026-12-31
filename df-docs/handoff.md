@@ -4,6 +4,8 @@
 
 **Perché.** La skill diventa utile anche fuori dal ciclo di design e feedback.
 
+**Requisito.** Fuori dalla fase di design, l'handoff copre gli argomenti nati in chat e i bug trovati durante un altro lavoro. Il passaggio dello stato di una sessione, con la lista delle cose da fare, resta agli strumenti che già lo gestiscono.
+
 **Requisito.** La skill avvia `df-mode` solo in fase di design. Nelle altre situazioni il lavoro della chat continua.
 
 **Perché.** Chi chiede un handoff a metà di un altro lavoro deve poter continuare quel lavoro nella stessa chat.
@@ -18,17 +20,16 @@
 |---|---|---|
 | Chat libera | Il design non c'è | Scrive solo il file |
 | Fase di design | L'argomento fa parte del design, e `df-mode` è attivo nella chat o il codice del design non c'è ancora | Segue `df-mode` e toglie l'argomento dal design, requisiti e proposte |
+| Durante l'implementazione | Il codice fa solo una parte di quello che il design chiede, o la chat lo sta implementando | Segue la sezione [Durante l'implementazione](#durante-limplementazione) |
 | Dopo l'implementazione | Il design c'è, e il codice sembra implementarlo | Scrive solo il file |
 | Fuori tema | Il design c'è, ma l'argomento non ne fa parte | Scrive solo il file |
-
-Durante l'implementazione, vedi la [domanda 1](open-questions.md).
 
 **Requisito.** La skill controlla in quest'ordine, e si ferma alla prima risposta:
 
 1. Il design non c'è: chat libera.
 2. L'argomento non fa parte del design: fuori tema. Un argomento collegato al design ne fa parte anche se nessun documento lo contiene ancora, per esempio un'opzione in più per un comando del design.
 3. `df-mode` è attivo in questa chat: fase di design.
-4. Altrimenti la skill confronta il design con il codice. I commit di codice dopo l'ultimo commit del design, e il codice non ancora in un commit, dicono dove guardare. Decide il codice: se fa quello che il design chiede, è dopo l'implementazione. Se non ne fa nulla, è fase di design.
+4. Altrimenti la skill confronta il design con il codice. I commit di codice dopo l'ultimo commit del design, e il codice non ancora in un commit, dicono dove guardare. Decide il codice: se fa quello che il design chiede, è dopo l'implementazione. Se ne fa una parte, o la chat lo sta implementando, è durante l'implementazione. Se non ne fa nulla, è fase di design.
 
 **Perché.** I commit da soli non bastano. In queste situazioni, provate in repository temporanei, danno un'indicazione sbagliata o nessuna:
 
@@ -42,9 +43,9 @@ Durante l'implementazione, vedi la [domanda 1](open-questions.md).
 
 ## I passi
 
-**Requisito.** I passi cambiano con la situazione:
+**Requisito.** I passi cambiano con la situazione. Per una parte del design non finita, vedi [Durante l'implementazione](#durante-limplementazione).
 
-| Passo | In fase di design | Nelle altre situazioni |
+| Passo | In fase di design | Quando la skill scrive solo il file |
 |---|---|---|
 | Regole | Legge `df-mode` e le segue | Segue solo quelle scritte in `df-handoff` |
 | Dove va il file | Chiede e propone `df-handoff/handoff-<feature>.md` | Uguale |
@@ -56,7 +57,24 @@ Durante l'implementazione, vedi la [domanda 1](open-questions.md).
 
 **Requisito.** Se il file è fuori da git, o in una directory che git ignora, la risposta ricorda all'utente che non è sotto git.
 
-**Proposta.** I passi delle altre situazioni valgono anche quando `df-mode` è già attivo, e lo dice `df-handoff/SKILL.md`. La modalità resta attiva dopo l'handoff, e `df-mode/SKILL.md` resta com'è.
+**Proposta.** I passi per scrivere solo il file valgono anche quando `df-mode` è già attivo, e lo dice `df-handoff/SKILL.md`. La modalità resta attiva dopo l'handoff, e `df-mode/SKILL.md` resta com'è.
+
+## Durante l'implementazione
+
+**Requisito.** L'argomento esce dal design solo quando l'utente chiede l'handoff di una parte del design che è in uno di questi due stati:
+
+- È implementata a metà.
+- Si è rivelata troppo problematica.
+
+La skill toglie quella parte dal design, collega la directory degli handoff e fa un commit solo con il design e il file di handoff. Non avvia `df-mode`, e l'implementazione continua con il resto.
+
+**Perché.** Se la parte resta nel design, chi implementa la costruisce lo stesso, oppure `/df:df-grade` la segnala come mancante.
+
+**Requisito.** Per un argomento diverso, come un bug in una parte finita, la skill scrive solo il file.
+
+Per una parte non ancora iniziata, vedi la [domanda 1](open-questions.md).
+
+**Proposta.** Il codice già scritto per la parte tolta resta com'è. Il file di handoff dice che cosa c'è già, che cosa manca e, se c'è, qual è il problema. La risposta nomina quel codice e chiede all'utente se tenerlo o toglierlo.
 
 ## Il file
 
