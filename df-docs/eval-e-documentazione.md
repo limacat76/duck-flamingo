@@ -1,5 +1,15 @@
 # Eval, documentazione e versione
 
+## I casi di oggi
+
+**Proposta.** I tre casi di `evals/df/df-handoff.py` restano come sono:
+
+| Caso | Perché vale ancora |
+|---|---|
+| `handoff-due-date` | È la fase di design: l'argomento esce, e il commit ha il design e il file di handoff |
+| `handoff-no-location` | La skill chiede dove mettere il file prima di cambiare qualcosa, e `status` non scrive niente |
+| `handoff-then-review` | Esegue `/df:df-review` dopo un handoff, e quel comportamento non cambia |
+
 ## I casi nuovi
 
 **Requisito.** `evals/df/df-handoff.py` ha due casi in più:
@@ -24,6 +34,8 @@
 
 **Requisito.** I test in `tests/df/` coprono lo script ed eseguono i comandi che stampa, in repository temporanei. Le situazioni sono: codice in un commit, codice non in un commit, design cambiato prima o dopo il codice della parte, branch di sviluppo a parte, worktree collegato, seconda ripartenza, commit che fallisce, branch già pubblicato, design sul branch principale. Non costano sessioni.
 
+**Proposta.** Anche il [controllo di Python](script-python.md#il-controllo-di-python) si prova solo in `tests/df/`, e vale per i tre script: la frase con una versione vecchia, e il file che si legge con la sintassi di Python 3.9.
+
 **Requisito.** `evals/df/df-rules.py` ha un caso in più, `rules-from-instruction`: `AGENTS.md` contiene un'istruzione e l'utente chiede una regola sulla stessa cosa. La regola c'è e l'istruzione resta uguale.
 
 **Perché.** `AGENTS.md` è per chi implementa, la regola è per la valutazione prima della pull request. Vedi [Promemoria e regola](promemoria-e-regola.md).
@@ -32,9 +44,9 @@
 
 ## Il budget
 
-**Requisito.** Il limite degli eval per questo branch è 11 $, che bastano per ripetere una volta il giro di `df-handoff`. L'utente ha già dato il via libera, quindi `--budget 11` non richiede un'altra domanda.
+**Requisito.** Il limite degli eval per questo branch è 11 $. L'utente ha già dato il via libera, quindi `--budget 11` non richiede un'altra domanda.
 
-Cambiano `df-handoff` e `df-rules`. Con tutti i casi di questa pagina, un giro completo è di 39 sessioni, 13 casi per tre volte, più una sessione di prova per ognuno dei sette casi nuovi. A circa 0,15 $ l'una sono circa 6,90 $. Ripetere il giro di `df-rules` costa circa 1,80 $, e quello di `df-handoff` circa 4,05 $.
+Cambiano `df-handoff`, `df-rules` e `df-rules-setup`. Con tutti i casi di questa pagina, un giro completo è di 48 sessioni, 16 casi per tre volte, più una sessione di prova per ognuno dei sette casi nuovi. A circa 0,15 $ l'una sono circa 8,25 $. Ripetere il giro di `df-rules-setup` costa circa 1,35 $, quello di `df-rules` circa 1,80 $ e quello di `df-handoff` circa 4,05 $. L'ultimo supera il limite, e prima serve il sì dell'utente.
 
 ## I modelli
 
@@ -69,7 +81,7 @@ Notes and other text files about the part do not count as code.
 ```markdown
 # When a skill has steps that are always the same
 
-Put them in a Python script in `plugins/<plugin>/scripts/`, so that the agent does not skip one by mistake. The skill keeps what needs a judgment. Write the tests of the script in `tests/<plugin>/`.
+Put them in a Python script in `plugins/<plugin>/scripts/`, so that the agent does not skip one by mistake. Use Python 3.10 with only the standard library. The skill keeps what needs a judgment. Write the tests of the script in `tests/<plugin>/`.
 ```
 
 **Requisito.** `docs/architecture/df/FOUNDATION.md` ha un principio in più:
