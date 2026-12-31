@@ -2,6 +2,8 @@
 
 **Requisito.** Duck Flamingo usa Python 3.9 o successivo, solo con la libreria standard. I passi che si possono scrivere in uno script Python stanno lì, e alla skill resta quello che richiede un giudizio.
 
+Si documenta nel readme, e in agents.md si asserisce che si possono proporre versioni + nuove dove ha senso farlo.
+
 ## `handoff.py`
 
 **Requisito.** Lo script di `/df:df-handoff` è `plugins/df/scripts/handoff.py`, e serve a tutti gli handoff:

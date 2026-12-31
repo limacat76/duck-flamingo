@@ -2,7 +2,7 @@
 
 ## I casi di oggi
 
-**Proposta.** I tre casi di `evals/df/df-handoff.py` restano come sono:
+**Requisito.** I tre casi di `evals/df/df-handoff.py` restano come sono:
 
 | Caso | Perché vale ancora |
 |---|---|
@@ -34,7 +34,7 @@
 
 **Requisito.** I test in `tests/df/` coprono lo script ed eseguono i comandi che stampa, in repository temporanei. Le situazioni sono: codice in un commit, codice non in un commit, design cambiato prima o dopo il codice della parte, branch di sviluppo a parte, worktree collegato, seconda ripartenza, commit che fallisce, branch già pubblicato, design sul branch principale. Non costano sessioni.
 
-**Proposta.** Anche il [controllo di Python](script-python.md#il-controllo-di-python) si prova solo in `tests/df/`, e vale per i tre script: la frase con una versione vecchia, e il file che si legge con la sintassi di Python 3.8. La versione vecchia è simulata, e la sintassi si controlla con `ast.parse(..., feature_version=(3, 8))`, quindi non serve installare Python 3.8.
+**Requisito.** Anche il [controllo di Python](script-python.md#il-controllo-di-python) si prova solo in `tests/df/`, e vale per i tre script: la frase con una versione vecchia, e il file che si legge con la sintassi di Python 3.8. La versione vecchia è simulata, e la sintassi si controlla con `ast.parse(..., feature_version=(3, 8))`, quindi non serve installare Python 3.8.
 
 **Requisito.** `evals/df/df-rules.py` ha un caso in più, `rules-from-instruction`: `AGENTS.md` contiene un'istruzione e l'utente chiede una regola sulla stessa cosa. La regola c'è e l'istruzione resta uguale.
 
@@ -62,7 +62,7 @@ Cambiano `df-handoff`, `df-rules` e `df-rules-setup`. Con tutti i casi di questa
 
 **Requisito.** La stessa sezione di `docs/usage.md` spiega che cosa succede quando qualcuno ha implementato una parte e poi vuole toglierla, e perché. Le istruzioni complete restano nella skill.
 
-**Proposta.** Il testo:
+**Requisito.** Il testo:
 
 ```markdown
 ### If the part already has code
@@ -76,7 +76,7 @@ Notes and other text files about the part do not count as code.
 
 **Requisito.** Le pagine che parlano di Python chiedono Python 3.9 o successivo e dicono che serve anche a `/df:df-handoff`: `README.md`, `docs/rules.md` e la sezione di `docs/usage.md`.
 
-**Proposta.** `AGENTS.md` ha una sezione in più, che vale per tutte le skill del repository:
+**Requisito.** `AGENTS.md` ha una sezione in più, che vale per tutte le skill del repository:
 
 ```markdown
 # When a skill has steps that are always the same
