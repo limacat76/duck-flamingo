@@ -1,0 +1,46 @@
+# Lo script Python
+
+**Requisito.** Duck Flamingo usa Python 3.10 o successivo, solo con la libreria standard. I passi che si possono scrivere in uno script Python stanno lì, e alla skill resta quello che richiede un giudizio.
+
+## `handoff.py`
+
+**Requisito.** Lo script di `/df:df-handoff` è `plugins/df/scripts/handoff.py`, e serve a tutti gli handoff:
+
+| Comando | Quando | Che cosa fa |
+|---|---|---|
+| `status` | All'inizio di ogni handoff | Stampa i fatti che servono per riconoscere la [situazione](handoff.md#le-situazioni), senza deciderla |
+| `prepare` | Quando la parte ha già codice | Riceve i commit con il codice della parte, se ci sono. Il primo dà il punto di partenza, e sul branch principale si annullano tutti. Dice quale dei [due casi](ripartire-dal-design.md#i-due-casi) vale e stampa la directory dove la skill ripulisce il design. Se servono, crea prima il branch e il worktree temporanei, con il design di adesso |
+| `commands` | Dopo il commit del design ripulito | Toglie il worktree temporaneo e stampa i comandi per l'utente, secondo il caso e lo stato del checkout |
+
+Fra `prepare` e `commands`, la skill toglie la parte dal design, scrive il file di handoff e fa il commit.
+
+**Requisito.** `status` stampa questi fatti:
+
+- La directory del design, e se il design c'è.
+- Il branch di adesso, quello del design e quello principale.
+- I commit di codice dopo l'ultimo commit del design, e i file non ancora in un commit.
+- Se la directory del design e quella degli handoff sono sotto git.
+
+La skill decide se l'argomento fa parte del design, e se il codice lo implementa.
+
+## Il controllo di Python
+
+**Requisito.** Se Python manca o è più vecchio della versione 3.10, `/df:df-handoff` lo dice, non cambia niente e si ferma, come `/df:df-rules-setup`.
+
+**Requisito.** Il controllo è scritto una volta sola, in un punto comune alle regole e a `/df:df-handoff`.
+
+**Proposta.** Il punto comune è un modulo, `plugins/df/scripts/python_version.py`. `rules.py`, `grade.py` e `handoff.py` lo importano prima di tutto il resto. Con una versione vecchia, lo script stampa una frase e si ferma prima di fare qualsiasi cosa:
+
+```text
+Duck Flamingo needs Python 3.10 or later, and this is 3.9.
+```
+
+**Perché.** La skill non deve eseguire un comando in più. Il messaggio arriva anche a chi usa `/df:df-rules` o `/df:df-grade` su una macchina dove non ha mai eseguito il setup.
+
+**Proposta.** Il file di ogni script si deve poter leggere anche con Python 3.9, altrimenti l'errore di sintassi arriva prima della frase. Per esempio, uno script che usa `match` tiene quel codice in un altro modulo.
+
+**Proposta.** Quando il comando `python3` non esiste, la frase la dice la skill. `df-rules/rule.md` e `df-handoff/SKILL.md` hanno la stessa riga, e `tests/df/test_shared_sections.py` controlla che resti uguale. `/df:df-rules-setup` legge già `rule.md`, quindi il suo passo con `python3 --version` non serve più:
+
+```markdown
+If `python3` is missing or the script says that it is too old, tell the user that Duck Flamingo needs Python 3.10 or later, change nothing, and stop.
+```

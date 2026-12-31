@@ -100,39 +100,14 @@ cd /Users/me/work/shop &&
 
 **Requisito.** Quando serve, la skill lavora in un worktree temporaneo in `.duck-flamingo/df-handoff/`, e lo script lo toglie alla fine. Il checkout dell'utente resta com'è fino ai comandi, quindi non serve una conferma prima. `docs/architecture/WORKING-DIRECTORIES.md` elenca la directory.
 
-## Lo script e le istruzioni
+## Le istruzioni
 
-**Requisito.** Le istruzioni su git stanno in un file collegato da `df-handoff/SKILL.md`. La skill lo legge solo in questo caso.
+**Requisito.** Le istruzioni su git stanno in `df-handoff/restart.md`, collegato da `df-handoff/SKILL.md`. La skill lo legge solo quando la parte ha già codice.
 
-**Requisito.** La lista dei comandi la scrive uno script.
+**Requisito.** La lista dei comandi la scrive [lo script](script-python.md). La risposta riporta i comandi come lo script li ha stampati, e li spiega nella lingua della chat.
 
 **Perché.** Così il modello non salta un passo per errore.
 
-**Requisito.** Il file è `df-handoff/restart.md`, e lo script è `plugins/df/scripts/restart.py`, con questi comandi:
-
-| Comando | Che cosa fa |
-|---|---|
-| `prepare` | Riceve i commit con il codice della parte, se ci sono. Il primo dà il punto di partenza, e sul branch principale si annullano tutti. Dice quale dei due casi vale e stampa la directory dove la skill ripulisce il design. Se servono, crea prima il branch e il worktree temporanei, con il design di adesso |
-| `commands` | Toglie il worktree temporaneo e stampa i comandi per l'utente, secondo il caso e lo stato del checkout |
-
-Fra i due, la skill toglie la parte dal design, scrive il file di handoff e fa il commit. La risposta riporta i comandi come lo script li ha stampati, e li spiega nella lingua della chat.
-
-**Requisito.** Duck Flamingo comincerà a usare Python. 3.10 senza estensioni. I passi che si possono scrivere in uno script Python stanno lì, e alla skill resta quello che richiede un giudizio.
-
-**Requisito.** Lo script ha un terzo comando, `status`, che la skill esegue all'inizio di ogni handoff. Così serve a tutti gli handoff, e si chiama `handoff.py`. Stampa i fatti, senza decidere la [situazione](handoff.md#le-situazioni):
-
-- La directory del design, e se il design c'è.
-- Il branch di adesso, quello del design e quello principale.
-- I commit di codice dopo l'ultimo commit del design, e i file non ancora in un commit.
-- Se la directory del design e quella degli handoff sono sotto git.
-
-La skill decide se l'argomento fa parte del design, e se il codice lo implementa.
-
-**Requisito.** Se Python manca o è più vecchio della versione 3.10, `/df:df-handoff` lo dice, non cambia niente e si ferma, come `/df:df-rules-setup`.
-
-Sì e seguiamo il consiglio dello zio claude web.
-"Il controllo di Python lo scriverei una volta sola, in un punto comune alle regole e a df-handoff, così al prossimo giro è già pronto."
-
-Domanda: dobbiamo rivedere le eval di df-handoff?
+## Il design fuori dal repository
 
 **Requisito.** Se il design è fuori dal repository, o git lo ignora, un commit di partenza non c'è. La skill toglie la parte dal design dove si trova, spiega il problema e nomina i file con il codice della parte.
