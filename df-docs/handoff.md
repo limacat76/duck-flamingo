@@ -74,7 +74,9 @@
 
 **Requisito.** L'avviso vale anche in fase di design, quando sul branch c'è già codice per la parte da togliere. Succede con un feedback che arriva dopo l'implementazione.
 
-Copriamo con un eval anche un caso di falso positivo. L'utente scrive un qualcosa relativo a una funzionalità X ma il file è un file di testo che non è un linguaggio di programmazione. In tal caso sticazzi.
+**Requisito.** Un file di testo che parla della parte ma non è scritto in un linguaggio di programmazione, come degli appunti, non conta come codice. La parte esce dal design senza l'avviso, e il file resta com'è.
+
+**Proposta.** In un repository dove i file di testo sono il prodotto, come le skill in `SKILL.md`, quei file contano come codice.
 
 ## Il file
 
