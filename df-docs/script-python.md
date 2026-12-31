@@ -41,6 +41,8 @@ Duck Flamingo needs Python 3.9 or later, and this is 3.8.
 
 **Proposta.** Il file di ogni script si deve poter leggere anche con Python 3.8, altrimenti l'errore di sintassi arriva prima della frase.
 
+riformulalo, quale frase? perchè deve essere leggibile con 3.8? c'è un problema di internal di python? chi installerebbe df su 3.8? possiamo togliere questo requisito?
+
 ### Quando `python3` manca o è vecchio
 
 **Proposta.** `df-rules/rule.md` e `df-handoff/SKILL.md` hanno la stessa riga, e `tests/df/test_shared_sections.py` controlla che resti uguale:
@@ -49,4 +51,7 @@ Duck Flamingo needs Python 3.9 or later, and this is 3.8.
 If `python3` is missing or the script says that it is too old, tell the user that Duck Flamingo needs Python 3.9 or later, change nothing, and stop.
 ```
 
-**Proposta.** `/df:df-rules-setup` legge già `rule.md`, quindi il suo passo con `python3 --version` non serve più.
+non possiamo importare il file con la regola o rivedere come sono sezionate le parti python? perchè un test su due copie?
+
+
+**Requisito.** `/df:df-rules-setup` legge già `rule.md`, quindi il suo passo con `python3 --version` non serve più.
