@@ -8,7 +8,9 @@ Vale quando l'utente chiede l'handoff di una parte del design che [ha già codic
 
 ## Che cosa fa la skill
 
-**Requisito.** Il branch parte dall'ultimo commit che ha cambiato il design. La skill ci mette il design ripulito e il file di handoff.
+Attenzione, se l'utente per convenzione sta lavorando su feature/XYZ, i ciclo di ripartenza dal design deve tornare su feature/XYZ e il ramo abbandonato deve andare su feature/XYZ-2, -3, -4.
+
+**Proposta.** Il branch parte dall'ultimo commit che ha cambiato il design. La skill ci mette il design ripulito e il file di handoff.
 
 **Proposta.** È un branch e non un tag, perché deve ricevere il commit con il design ripulito, e un tag resta fermo su un commit. Il nome è quello del branch del design con un numero, come `design/csv-export-2`. La riga del worktree in `README.md` prende il nome nuovo.
 

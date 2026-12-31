@@ -72,7 +72,9 @@
 
 **Requisito.** Per un argomento diverso, come un bug in una parte finita, la skill scrive solo il file.
 
-**Proposta.** L'avviso vale anche in fase di design, quando sul branch c'è già codice per la parte da togliere. Succede con un feedback che arriva dopo l'implementazione.
+**Requisito.** L'avviso vale anche in fase di design, quando sul branch c'è già codice per la parte da togliere. Succede con un feedback che arriva dopo l'implementazione.
+
+Copriamo con un eval anche un caso di falso positivo. L'utente scrive un qualcosa relativo a una funzionalità X ma il file è un file di testo che non è un linguaggio di programmazione. In tal caso sticazzi.
 
 ## Il file
 
