@@ -22,6 +22,14 @@ An instruction in `AGENTS.md` or `CLAUDE.md` and a rule about the same thing do 
 When a rule comes from an instruction, leave the instruction where it is.
 ```
 
+**Requisito.** Una regola serve solo ad aiutare la review della pull request.
+
+**Proposta.** In `df-rules/rule.md`, "How to write a rule" ha un punto in più. Vale per tutte le skill che scrivono una regola:
+
+```markdown
+- Each rule makes the review slower. What a test or an eval of the project already checks does not need a rule. The reason stays in the design.
+```
+
 ## La documentazione
 
 **Requisito.** La documentazione spiega le differenze fra un'istruzione in `AGENTS.md`, un test, una regola e un eval.

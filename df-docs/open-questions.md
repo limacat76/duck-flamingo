@@ -2,11 +2,11 @@
 
 ## 1. Un handoff mentre l'implementazione è in corso
 
-Chi implementa un design in una chat nuova ha `df-docs/` nel checkout, e il design è ancora aperto finché l'implementazione non è finita. Se chiede un handoff, parte `df-mode` e la chat smette di scrivere codice. Deve andare così?
+Il codice fa solo una parte di quello che il design chiede, e l'argomento dell'handoff è nella parte che manca. Se resta nel design, chi implementa lo costruisce lo stesso, oppure `/df:df-grade` lo segnala come mancante. Che cosa fa la skill?
 
-**Proposta.** Quando la chat sta implementando il design, le regole di `df-mode` valgono solo per l'handoff: l'argomento esce dal design, il commit li contiene tutti e due, e poi l'implementazione continua. Lo dice `df-handoff/SKILL.md`.
+**Proposta.** Toglie l'argomento dal design e fa un commit solo con il design e il file di handoff, senza avviare `df-mode`. Poi l'implementazione continua. Se il codice dell'argomento c'è già, come per un bug trovato in una parte finita, scrive solo il file.
 
-## 2. Quali argomenti copre l'handoff senza un design
+## 2. Quali argomenti copre l'handoff fuori dalla fase di design
 
 **Proposta.** Gli argomenti nati in chat e i bug trovati durante un altro lavoro. Il passaggio dello stato di una sessione, con la lista delle cose da fare, resta agli strumenti che già lo gestiscono.
 

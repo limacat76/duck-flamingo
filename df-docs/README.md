@@ -1,14 +1,14 @@
-# Handoff anche senza un design, promemoria e regole
+# Handoff fuori dalla fase di design, promemoria e regole
 
 > Rimuovi `df-docs/` prima di aprire la pull request. Questi documenti sono il design di lavoro, non la documentazione del prodotto.
 
 > Puoi implementarlo in un nuovo worktree locale che parte da `design/handoff-and-reminders`. Riporta il codice su `design/handoff-and-reminders` con un merge, e apri la pull request da lì.
 
-`/df:df-handoff` funziona anche in un progetto senza design e lascia continuare il lavoro della chat. Le skill delle regole spiegano che un'istruzione in `AGENTS.md` e una regola di review servono tutte e due.
+`/df:df-handoff` funziona anche fuori dalla fase di design e lascia continuare il lavoro della chat. Le skill delle regole spiegano che un'istruzione in `AGENTS.md` e una regola di review servono tutte e due.
 
 Leggi in quest'ordine:
 
-1. [`/df:df-handoff` con e senza un design](handoff.md)
+1. [`/df:df-handoff` in fase di design e fuori](handoff.md)
 2. [Promemoria e regola](promemoria-e-regola.md)
 3. [Eval, documentazione e versione](eval-e-documentazione.md)
 4. [Domande aperte](open-questions.md)
