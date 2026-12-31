@@ -45,7 +45,7 @@ Duck Flamingo needs Python 3.9 or later, and this is 3.8.
 
 **Requisito.** Le istruzioni per la skill quando `python3` manca o è vecchio stanno in un file solo, che le altre skill collegano.
 
-**Proposta.** Il file è `plugins/df/scripts/README.md`, accanto agli script, e dice tutto quello che serve per chiamarli:
+**Requisito.** Il file è `plugins/df/scripts/README.md`, accanto agli script, e dice tutto quello che serve per chiamarli:
 
 ````markdown
 # How to call the scripts
@@ -60,6 +60,6 @@ python3 <plugin>/scripts/rules.py list
 - If `python3` is missing or too old, tell the user that Duck Flamingo needs Python 3.9 or later, change nothing, and stop.
 ````
 
-**Proposta.** `df-rules/rule.md` e `df-handoff/SKILL.md` collegano questa pagina e dicono di leggerla prima di chiamare uno script. Da `rule.md` escono le due frasi che la pagina contiene già: quella su `<plugin>` e quella sui comandi che falliscono. `df-rules`, `df-grade` e `df-rules-setup` ci arrivano da `rule.md`.
+**Requisito.** `df-rules/rule.md` e `df-handoff/SKILL.md` collegano questa pagina e dicono di leggerla prima di chiamare uno script. Da `rule.md` escono le due frasi che la pagina contiene già: quella su `<plugin>` e quella sui comandi che falliscono. `df-rules`, `df-grade` e `df-rules-setup` ci arrivano da `rule.md`.
 
 **Perché.** `/df:df-handoff` ha bisogno delle stesse istruzioni, ma non del resto di `rule.md`, che parla delle regole.
