@@ -189,7 +189,7 @@ The first question in `open-questions.md` compares them in a table and gives a r
 |---|---|
 | `ANNA: the 2` | The choices of alternative 2 become requirements |
 | `ANNA: the 2, with the message of the 1` | The parts you named become requirements. If they contradict each other, the agent asks |
-| `ANNA: the 2, and hand off the 3` | Alternative 3 also goes in a [handoff](#dfdf-handoff-take-a-topic-out) file |
+| `ANNA: the 2, and hand off the 3` | Alternative 3 also goes in a [handoff](#dfdf-handoff-save-a-topic-for-later) file |
 | `ANNA: none, I do not want a new command` | Your reason becomes a requirement, and the agent proposes new alternatives |
 
 After a choice, `df-docs/proposals/` is gone.
@@ -244,9 +244,11 @@ If the agent finds nothing, it says so and stops.
 
 When the design has no open questions, no unconfirmed proposals, and at least four files besides `README.md` and `open-questions.md`, the agent suggests this command at the end of `/df:df-design` or `/df:df-feedback`, and you can ignore the suggestion.
 
-## `/df:df-handoff`: take a topic out
+## `/df:df-handoff`: save a topic for later
 
-Use handoff when you do not want to deal with a topic right now. The topic can be a feature you asked for, or a problem that the agent found.
+Use handoff when you do not want to deal with a topic right now. The topic can be a feature you asked for, or a problem that the agent found. It works with and without a design.
+
+### A topic of the design
 
 ```text
 /df:df-handoff the problem about the due date
@@ -259,6 +261,22 @@ The agent asks where to put the file and proposes `df-handoff/handoff-due-date.m
 - `df-docs/README.md` links the handoff directory
 
 The agent does not raise the topic again, in this chat or in a new one.
+
+If the topic already has code or tests, the agent names those files, and you decide what to do with them.
+
+### A topic outside the design
+
+You can also hand off an idea from a chat, or a bug that you find during other work. You do not need a design. For example, the agent is changing the `add` command of `todo.py`, and you notice another problem:
+
+```text
+/df:df-handoff `done 99` ends with a traceback when there is no task 99, in df-handoff
+```
+
+The agent writes the problem in a file in `df-handoff/`. It does not commit the file, and it tells you so. If you have a design, the design does not change. Then you continue with the `add` command in the same chat.
+
+You can also ask in your own words, such as "write this as a handoff in later/". In the file, a requirement is only what you asked for or accepted. The ideas of the agent are proposals.
+
+To hand over the state of a whole session, with its list of things to do, use the tools that your harness has for it.
 
 ### The handoff directory
 

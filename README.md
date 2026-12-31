@@ -84,7 +84,7 @@ The design cycle needs nothing else. The review of the pull requests needs Pytho
 | `/df:df-feedback` | Reads your comments and updates the design |
 | `/df:df-suggest` | Writes several alternative designs, and asks you to choose one or to mix them |
 | `/df:df-review` | Finds what the design leaves unspecified, or where it contradicts itself |
-| `/df:df-handoff` | Takes a topic out of the design and saves it for later |
+| `/df:df-handoff` | Saves a topic in a file for later, and takes it out of the design if it is there. It also works without a design, such as for a bug of `todo.py` that you find during other work |
 | `/df:df-dive` | Opens a sub-design, on its own branch, for a part that the agent did not understand |
 | `/df:df-float` | Merges a finished dive back into the branch it came from |
 | `/df:df-mode` | Keeps the agent in the cycle for the whole chat |

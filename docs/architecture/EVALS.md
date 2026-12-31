@@ -24,6 +24,8 @@ Each harness runs its own evals, on the model and the effort that [`evals/config
 
 On Claude Code the evals run only on Sonnet. Opus is expected to perform better, at a higher cost.
 
+`df` and `ddt` are skills for Sonnet and the models above it. Do not change the text of a skill to correct a failure on Haiku.
+
 ### The two harnesses
 
 A result from one harness says little about the other, because each one loads different files and has different models. Run the evals in the harness where you work, and do not report its results as results of the other one.
