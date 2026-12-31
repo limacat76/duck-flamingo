@@ -23,7 +23,7 @@
 
 Durante l'implementazione, vedi la [domanda 1](open-questions.md).
 
-**Proposta.** La skill controlla in quest'ordine, e si ferma alla prima risposta:
+**Requisito.** La skill controlla in quest'ordine, e si ferma alla prima risposta:
 
 1. Il design non c'è: chat libera.
 2. L'argomento non fa parte del design: fuori tema. Un argomento collegato al design ne fa parte anche se nessun documento lo contiene ancora, per esempio un'opzione in più per un comando del design.
@@ -54,7 +54,7 @@ Durante l'implementazione, vedi la [domanda 1](open-questions.md).
 
 **Perché.** Un handoff può essere solo la nota di un problema. Un commit per ognuno riempirebbe inutilmente il progetto dell'utente.
 
-**Proposta.** Se il file è fuori da git, o in una directory che git ignora, la risposta dice che non è sotto git.
+**Requisito.** Se il file è fuori da git, o in una directory che git ignora, la risposta ricorda all'utente che non è sotto git.
 
 **Proposta.** I passi delle altre situazioni valgono anche quando `df-mode` è già attivo, e lo dice `df-handoff/SKILL.md`. La modalità resta attiva dopo l'handoff, e `df-mode/SKILL.md` resta com'è.
 
@@ -68,7 +68,7 @@ Durante l'implementazione, vedi la [domanda 1](open-questions.md).
 
 **Requisito.** La descrizione copre le richieste generiche e dice quando parte `df-mode`.
 
-**Proposta.** Il testo:
+**Requisito.** Il testo:
 
 ```text
 Writes a topic to a handoff file for later, and stops raising it. In the design phase of Duck Flamingo, it also takes the topic out of the design and starts df-mode, which writes no code. Use when the user runs /df:df-handoff or asks to hand off a feature or a problem, such as "write this as a handoff".

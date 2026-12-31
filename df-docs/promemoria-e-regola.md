@@ -24,17 +24,17 @@ When a rule comes from an instruction, leave the instruction where it is.
 
 **Requisito.** Una regola serve solo ad aiutare la review della pull request.
 
-**Proposta.** In `df-rules/rule.md`, "How to write a rule" ha un punto in più. Vale per tutte le skill che scrivono una regola:
+**Requisito.** In `df-rules/rule.md`, "How to write a rule" ha un punto in più. Vale per tutte le skill che scrivono una regola:
 
 ```markdown
-- Each rule makes the review slower. What a test or an eval of the project already checks does not need a rule. The reason stays in the design.
+- Each rule makes the review slower and more expensive. What a test or an eval of the project already checks does not need a rule. The reason stays in the design.
 ```
 
 ## La documentazione
 
 **Requisito.** La documentazione spiega le differenze fra un'istruzione in `AGENTS.md`, un test, una regola e un eval.
 
-**Proposta.** La spiegazione sta in `docs/rules.md`, nella sezione "What a rule is". La tabella di quella sezione ha le colonne "Rule", "Design document" ed "Eval". Questa la sostituisce, con una riga per ogni cosa e con le istruzioni e i test in più:
+**Requisito.** La spiegazione sta in `docs/rules.md`, nella sezione "What a rule is". La tabella di quella sezione ha le colonne "Rule", "Design document" ed "Eval". Questa la sostituisce, con una riga per ogni cosa e con le istruzioni e i test in più:
 
 ```markdown
 A rule is short, has one reason, and is checked in each pull request. It is different from four things that look similar:
