@@ -34,7 +34,7 @@
 
 **Requisito.** I test in `tests/df/` coprono lo script ed eseguono i comandi che stampa, in repository temporanei. Le situazioni sono: codice in un commit, codice non in un commit, design cambiato prima o dopo il codice della parte, branch di sviluppo a parte, worktree collegato, seconda ripartenza, commit che fallisce, branch già pubblicato, design sul branch principale. Non costano sessioni.
 
-**Proposta.** Anche il [controllo di Python](script-python.md#il-controllo-di-python) si prova solo in `tests/df/`, e vale per i tre script: la frase con una versione vecchia, e il file che si legge con la sintassi di Python 3.9.
+**Proposta.** Anche il [controllo di Python](script-python.md#il-controllo-di-python) si prova solo in `tests/df/`, e vale per i tre script: la frase con una versione vecchia, e il file che si legge con la sintassi di Python 3.8. La versione vecchia è simulata, e la sintassi si controlla con `ast.parse(..., feature_version=(3, 8))`, quindi non serve installare Python 3.8.
 
 **Requisito.** `evals/df/df-rules.py` ha un caso in più, `rules-from-instruction`: `AGENTS.md` contiene un'istruzione e l'utente chiede una regola sulla stessa cosa. La regola c'è e l'istruzione resta uguale.
 
@@ -74,14 +74,14 @@ The agent prepares the design without the part, and gives you the git commands t
 Notes and other text files about the part do not count as code.
 ```
 
-**Requisito.** Le pagine che parlano di Python dicono che serve anche a `/df:df-handoff`: `README.md`, `docs/rules.md` e la sezione di `docs/usage.md`.
+**Requisito.** Le pagine che parlano di Python chiedono Python 3.9 o successivo e dicono che serve anche a `/df:df-handoff`: `README.md`, `docs/rules.md` e la sezione di `docs/usage.md`.
 
 **Proposta.** `AGENTS.md` ha una sezione in più, che vale per tutte le skill del repository:
 
 ```markdown
 # When a skill has steps that are always the same
 
-Put them in a Python script in `plugins/<plugin>/scripts/`, so that the agent does not skip one by mistake. Use Python 3.10 with only the standard library. The skill keeps what needs a judgment. Write the tests of the script in `tests/<plugin>/`.
+Put them in a Python script in `plugins/<plugin>/scripts/`, so that the agent does not skip one by mistake. Use only the standard library of Python 3.9. The skill keeps what needs a judgment. Write the tests of the script in `tests/<plugin>/`, and run them also with Python 3.9: a newer version does not show what is missing there.
 ```
 
 **Requisito.** `docs/architecture/df/FOUNDATION.md` ha un principio in più:
