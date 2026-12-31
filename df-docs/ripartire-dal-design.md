@@ -39,7 +39,7 @@ L'unico comando per l'utente è il commit del codice che non lo è ancora:
 
 ```text
 cd /Users/me/work/shop-export &&
-git add -A && git commit -m "wip: code before the handoff"
+  git add -A && git commit -m "wip: code before the handoff"
 ```
 
 **Requisito.** La skill lavora nel worktree dove il branch del design è già aperto. Se non è aperto, usa il [worktree temporaneo](#il-worktree-temporaneo).
@@ -61,18 +61,16 @@ git add -A && git commit -m "wip: code before the handoff"
 **Requisito.** I comandi sono questi. La riga del commit c'è solo se serve:
 
 ```text
-cd /Users/me/work/shop && \
-  git add -A && git commit -m "wip: code before the handoff" && \
-  git branch feature/XYZ-2 && \
-  git switch -C feature/XYZ feature/XYZ-restart && \
+cd /Users/me/work/shop &&
+  git add -A && git commit -m "wip: code before the handoff" &&
+  git branch feature/XYZ-2 &&
+  git switch -C feature/XYZ feature/XYZ-restart &&
   git branch -d feature/XYZ-restart
 ```
 
-Se è un codice multilinea che usa bash mi sembra di ricordare che serva \ prima di /n
-
 **Perché.** I comandi proteggono il codice dell'utente:
 
-- Con `&&`, se il commit fallisce, per esempio per un hook, i comandi dopo non partono.
+- Con `&&`, se il commit fallisce, per esempio per un hook, i comandi dopo non partono. In bash e in zsh, una riga che finisce con `&&` continua in quella dopo.
 - `git switch -C` si ferma se cancellerebbe modifiche che non sono in un commit. `git reset --hard` le cancella.
 - `git branch` lascia a `feature/XYZ` il suo collegamento con il branch remoto. `git branch -m` lo sposta sul branch abbandonato.
 
@@ -85,7 +83,18 @@ Se è un codice multilinea che usa bash mi sembra di ricordare che serva \ prima
 
 **Requisito.** Se il design è sul branch principale del progetto, i nomi si scambiano: il branch principale resta com'è, e il lavoro riparte su un branch nuovo.
 
-Da quale punto parte il branch nuovo è nella [domanda 2](open-questions.md).
+**Requisito.** Il branch nuovo parte dal branch principale com'è adesso, e annulla solo i commit con il codice della parte. Il codice delle altre parti resta, e `main` cambia solo con il merge.
+
+**Perché.** Il branch principale contiene ancora il codice della parte tolta. Se il branch nuovo partisse da prima di quel codice, il merge non lo toglierebbe.
+
+**Requisito.** La skill prepara il branch nuovo con il design ripulito, e i comandi dell'utente sono questi. La riga con il commit c'è solo se c'è codice non ancora in un commit, e lo mette su un altro branch. La riga con `git revert` c'è solo se il codice della parte è già in un commit:
+
+```text
+cd /Users/me/work/shop &&
+  git switch -c design/csv-export-2 && git add -A && git commit -m "wip: code before the handoff" &&
+  git switch design/csv-export &&
+  git revert --no-edit <commit>
+```
 
 ## Il worktree temporaneo
 
@@ -99,18 +108,26 @@ Da quale punto parte il branch nuovo è nella [domanda 2](open-questions.md).
 
 **Perché.** Così il modello non salta un passo per errore.
 
-**Requisito.** Il file è `df-handoff/restart.md`, e lo script è `plugins/df/scripts/restart.py`, con due comandi:
+**Requisito.** Il file è `df-handoff/restart.md`, e lo script è `plugins/df/scripts/restart.py`, con questi comandi:
 
 | Comando | Che cosa fa |
 |---|---|
-| `prepare` | Riceve il primo commit con il codice della parte, se c'è. Dice quale dei due casi vale e stampa la directory dove la skill ripulisce il design. Se servono, crea prima il branch e il worktree temporanei, con il design di adesso |
+| `prepare` | Riceve i commit con il codice della parte, se ci sono. Il primo dà il punto di partenza, e sul branch principale si annullano tutti. Dice quale dei due casi vale e stampa la directory dove la skill ripulisce il design. Se servono, crea prima il branch e il worktree temporanei, con il design di adesso |
 | `commands` | Toglie il worktree temporaneo e stampa i comandi per l'utente, secondo il caso e lo stato del checkout |
 
 Fra i due, la skill toglie la parte dal design, scrive il file di handoff e fa il commit. La risposta riporta i comandi come lo script li ha stampati, e li spiega nella lingua della chat.
 
-**Proposta.** Il ciclo di design funziona anche senza Python. Se manca, la skill segue a mano gli stessi passi, che sono in `restart.md`.
+**Requisito.** Duck Flamingo ha bisogno di Python. I passi che si possono scrivere in uno script Python stanno lì, e alla skill resta quello che richiede un giudizio.
 
-Duck-Flamingo ha bisogno di python: grade e rules.
-Se qualcosa si può esternalizzare in python esternalizziamolo.
+**Proposta.** Lo script ha un terzo comando, `status`, che la skill esegue all'inizio di ogni handoff. Così serve a tutti gli handoff, e si chiama `handoff.py`. Stampa i fatti, senza decidere la [situazione](handoff.md#le-situazioni):
+
+- La directory del design, e se il design c'è.
+- Il branch di adesso, quello del design e quello principale.
+- I commit di codice dopo l'ultimo commit del design, e i file non ancora in un commit.
+- Se la directory del design e quella degli handoff sono sotto git.
+
+La skill decide se l'argomento fa parte del design, e se il codice lo implementa.
+
+**Proposta.** Se Python manca o è più vecchio della versione 3.10, `/df:df-handoff` lo dice, non cambia niente e si ferma, come `/df:df-rules-setup`.
 
 **Requisito.** Se il design è fuori dal repository, o git lo ignora, un commit di partenza non c'è. La skill toglie la parte dal design dove si trova, spiega il problema e nomina i file con il codice della parte.

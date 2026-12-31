@@ -32,9 +32,9 @@
 
 ## Il budget
 
-**Requisito.** Il limite degli eval per questo branch è 8 $. L'utente ha già dato il via libera, quindi `--budget 8` non richiede un'altra domanda.
+**Requisito.** Il limite degli eval per questo branch è 11 $, che bastano per ripetere una volta il giro di `df-handoff`. L'utente ha già dato il via libera, quindi `--budget 11` non richiede un'altra domanda.
 
-Cambiano `df-handoff` e `df-rules`. Con tutti i casi di questa pagina, un giro completo è di 39 sessioni, 13 casi per tre volte, più una sessione di prova per ognuno dei sette casi nuovi. A circa 0,15 $ l'una sono circa 6,90 $. Ripetere il giro di `df-rules` costa circa 1,80 $, e quello di `df-handoff` circa 4,05 $. Vedi la [domanda 1](open-questions.md).
+Cambiano `df-handoff` e `df-rules`. Con tutti i casi di questa pagina, un giro completo è di 39 sessioni, 13 casi per tre volte, più una sessione di prova per ognuno dei sette casi nuovi. A circa 0,15 $ l'una sono circa 6,90 $. Ripetere il giro di `df-rules` costa circa 1,80 $, e quello di `df-handoff` circa 4,05 $.
 
 ## I modelli
 
@@ -47,6 +47,30 @@ Cambiano `df-handoff` e `df-rules`. Con tutti i casi di questa pagina, un giro c
 ## Documentazione
 
 **Requisito.** La sezione di `/df:df-handoff` in `docs/usage.md` e la riga nella tabella di `README.md` descrivono anche l'uso fuori dalla fase di design, con un esempio su `todo.py`.
+
+**Requisito.** La stessa sezione di `docs/usage.md` spiega che cosa succede quando qualcuno ha implementato una parte e poi vuole toglierla, e perché. Le istruzioni complete restano nella skill.
+
+**Proposta.** Il testo:
+
+```markdown
+### If the part already has code
+
+The agent looks for code and tests of that part on your branch. If there are any, the development starts again from the design without that part. The reason is that an agent tends to complete the code and the tests that it finds, so the pull request would contain something that the design no longer asks for.
+
+The agent prepares the design without the part, and gives you the git commands to go back to it. Nothing changes in your checkout until you run them, and the old code stays on a branch of its own. The agent also tells you which other parts have to be written again.
+
+Notes and other text files about the part do not count as code.
+```
+
+**Requisito.** Le pagine che parlano di Python dicono che serve anche a `/df:df-handoff`: `README.md`, `docs/rules.md` e la sezione di `docs/usage.md`.
+
+**Proposta.** `AGENTS.md` ha una sezione in più, che vale per tutte le skill del repository:
+
+```markdown
+# When a skill has steps that are always the same
+
+Put them in a Python script in `plugins/<plugin>/scripts/`, so that the agent does not skip one by mistake. The skill keeps what needs a judgment. Write the tests of the script in `tests/<plugin>/`.
+```
 
 **Requisito.** `docs/architecture/df/FOUNDATION.md` ha un principio in più:
 
