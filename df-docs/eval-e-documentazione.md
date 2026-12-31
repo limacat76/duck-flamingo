@@ -34,7 +34,7 @@
 
 **Requisito.** I test in `tests/df/` coprono lo script ed eseguono i comandi che stampa, in repository temporanei. Le situazioni sono: codice in un commit, codice non in un commit, design cambiato prima o dopo il codice della parte, branch di sviluppo a parte, worktree collegato, seconda ripartenza, commit che fallisce, branch già pubblicato, design sul branch principale. Non costano sessioni.
 
-**Requisito.** Anche il [controllo di Python](script-python.md#il-controllo-di-python) si prova solo in `tests/df/`, e vale per i tre script: la frase con una versione vecchia, e il file che si legge con la sintassi di Python 3.8. La versione vecchia è simulata, e la sintassi si controlla con `ast.parse(..., feature_version=(3, 8))`, quindi non serve installare Python 3.8.
+**Requisito.** Anche il [controllo di Python](script-python.md#il-controllo-di-python) si prova solo in `tests/df/`, e vale per i tre script: con una versione vecchia, lo script stampa la frase e non cambia niente. La versione vecchia è simulata, quindi non serve installarla.
 
 **Requisito.** `evals/df/df-rules.py` ha un caso in più, `rules-from-instruction`: `AGENTS.md` contiene un'istruzione e l'utente chiede una regola sulla stessa cosa. La regola c'è e l'istruzione resta uguale.
 
