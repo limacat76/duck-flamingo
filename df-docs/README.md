@@ -4,7 +4,7 @@
 
 > Puoi implementarlo in un nuovo worktree locale che parte da `design/handoff-and-reminders`. Riporta il codice su `design/handoff-and-reminders` con un merge, e apri la pull request da lì.
 
-`/df:df-handoff` funziona anche fuori dalla fase di design e lascia continuare il lavoro della chat. Le skill delle regole spiegano che un'istruzione in `AGENTS.md` e una regola di review servono tutte e due.
+`/df:df-handoff` funziona anche fuori dalla fase di design e lascia continuare il lavoro della chat. Le skill delle regole spiegano che un'istruzione in `AGENTS.md` e una regola di review servono tutte e due, e `/df:df-rules` propone la riga per `AGENTS.md` insieme alla regola.
 
 Leggi in quest'ordine:
 

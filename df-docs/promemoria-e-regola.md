@@ -30,6 +30,15 @@ When a rule comes from an instruction, leave the instruction where it is.
 - Each rule makes the review slower and more expensive. What a test or an eval of the project already checks does not need a rule. The reason stays in the design.
 ```
 
+## Il promemoria insieme alla regola
+
+**Requisito.** Quando crea una regola, `/df:df-rules` propone nel riepilogo finale la riga corrispondente per `AGENTS.md`, con il suo testo. Lo fa quando valgono tutte e due le condizioni:
+
+- La regola è condivisa.
+- Il file di istruzioni del progetto non dice già la stessa cosa.
+
+**Requisito.** La skill scrive la riga solo dopo il sì dell'utente. Durante un design, la riga diventa una proposta nei documenti, con il rimando esplicito alla regola.
+
 ## La documentazione
 
 **Requisito.** La documentazione spiega le differenze fra un'istruzione in `AGENTS.md`, un test, una regola e un eval.
