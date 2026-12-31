@@ -76,12 +76,12 @@ Notes and other text files about the part do not count as code.
 
 **Requisito.** Le pagine che parlano di Python chiedono Python 3.9 o successivo e dicono che serve anche a `/df:df-handoff`: `README.md`, `docs/rules.md` e la sezione di `docs/usage.md`.
 
-**Requisito.** `AGENTS.md` ha una sezione in più, che vale per tutte le skill del repository:
+**Requisito.** `AGENTS.md` ha una sezione in più, che vale per tutte le skill del repository. Dice anche che si può proporre una versione di Python più nuova dove ha senso:
 
 ```markdown
 # When a skill has steps that are always the same
 
-Put them in a Python script in `plugins/<plugin>/scripts/`, so that the agent does not skip one by mistake. Use only the standard library of Python 3.9. The skill keeps what needs a judgment. Write the tests of the script in `tests/<plugin>/`, and run them also with Python 3.9: a newer version does not show what is missing there.
+Put them in a Python script in `plugins/<plugin>/scripts/`, so that the agent does not skip one by mistake. Use only the standard library of Python 3.9. Where a newer version makes sense, you can propose it to the user, with the reason. The skill keeps what needs a judgment. Write the tests of the script in `tests/<plugin>/`, and run them also with Python 3.9: a newer version does not show what is missing there.
 ```
 
 **Requisito.** `docs/architecture/df/FOUNDATION.md` ha un principio in più:
