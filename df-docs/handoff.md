@@ -6,7 +6,7 @@
 
 **Requisito.** Fuori dalla fase di design, l'handoff copre gli argomenti nati in chat e i bug trovati durante un altro lavoro. Il passaggio dello stato di una sessione, con la lista delle cose da fare, resta agli strumenti che già lo gestiscono.
 
-**Requisito.** La skill avvia `df-mode` solo in fase di design. Nelle altre situazioni il lavoro della chat continua.
+**Requisito.** La skill avvia `df-mode` solo in fase di design. Nelle altre situazioni il lavoro della chat continua. L'eccezione è una parte del design che [ha già codice](#durante-limplementazione).
 
 **Perché.** Chi chiede un handoff a metà di un altro lavoro deve poter continuare quel lavoro nella stessa chat.
 
@@ -43,7 +43,7 @@
 
 ## I passi
 
-**Requisito.** I passi cambiano con la situazione. Per una parte del design non finita, vedi [Durante l'implementazione](#durante-limplementazione).
+**Requisito.** I passi cambiano con la situazione. Per una parte del design, mentre lo si implementa, vedi [Durante l'implementazione](#durante-limplementazione).
 
 | Passo | In fase di design | Quando la skill scrive solo il file |
 |---|---|---|
@@ -61,22 +61,20 @@
 
 ## Durante l'implementazione
 
-**Requisito.** L'argomento esce dal design solo quando l'utente chiede l'handoff di una parte del design che è in uno di questi due stati:
+**Requisito.** Quando l'utente chiede l'handoff di una parte del design, la skill guarda se sul branch c'è già codice scritto per quella parte. Contano anche i test, e il codice non ancora in un commit.
 
-- È implementata a metà.
-- Si è rivelata troppo problematica.
+| La parte | Che cosa fa la skill |
+|---|---|
+| Non ha ancora codice | La toglie dal design, collega la directory degli handoff e fa un commit solo con il design e il file di handoff. Non avvia `df-mode`, e l'implementazione continua con il resto |
+| Ha già codice, perché è implementata a metà o si è rivelata troppo problematica | Avvisa l'utente che bisogna tornare al design e riprendere lo sviluppo da capo |
 
-La skill toglie quella parte dal design, collega la directory degli handoff e fa un commit solo con il design e il file di handoff. Non avvia `df-mode`, e l'implementazione continua con il resto.
+**Perché.** Il codice che arriva in `main` corrisponde al design voluto. Se restano i test di una parte tolta, l'agente è portato a scrivere anche il codice che li fa passare.
 
-**Perché.** Se la parte resta nel design, chi implementa la costruisce lo stesso, oppure `/df:df-grade` la segnala come mancante.
+Come si riprende da capo è nella [domanda 1](open-questions.md).
 
 **Requisito.** Per un argomento diverso, come un bug in una parte finita, la skill scrive solo il file.
 
-Per una parte non ancora iniziata, vedi la [domanda 1](open-questions.md).
-
-**Proposta.** Il codice già scritto per la parte tolta resta com'è. Il file di handoff dice che cosa c'è già, che cosa manca e, se c'è, qual è il problema. La risposta nomina quel codice e chiede all'utente se tenerlo o toglierlo.
-
-Il problema è che seguendo la tua proposta lasceresti una ciste nel codice: se l'agente ha già scritto degli unit test che arriva dal design, ma non l'implementazione, verrà portato a scrivere il codice che li passa lo stesso, quindi l'architettura del codice che viene mergiato non rispetterebbe più la verità universale di "codice = design voluto". Io direi che a questo punto /df-handoff avvisa l'utente che bisogna riprendere lo sviluppo da capo e tornare al design.
+**Proposta.** L'avviso vale anche in fase di design, quando sul branch c'è già codice per la parte da togliere. Succede con un feedback che arriva dopo l'implementazione.
 
 ## Il file
 
