@@ -10,9 +10,11 @@ Vale quando l'utente chiede l'handoff di una parte del design che [ha già codic
 
 **Requisito.** Il lavoro riparte sul branch che l'utente usa già, come `feature/XYZ`. Il codice abbandonato va su `feature/XYZ-2`. Se l'utente riparte altre volte, i branch abbandonati sono `feature/XYZ-3`, `feature/XYZ-4` e così via.
 
-**Proposta.** Il numero è il primo libero, e contano anche i branch remoti che il checkout conosce.
+**Requisito.** Il numero è il primo libero, e contano anche i branch remoti che il checkout conosce.
 
-**Proposta.** Se il design è sul branch principale del progetto, i nomi si scambiano: il branch principale resta com'è, e il lavoro riparte su un branch nuovo.
+**Requisito.** Se il design è sul branch principale del progetto, i nomi si scambiano: il branch principale resta com'è, e il lavoro riparte su un branch nuovo.
+
+Dividi i due casi per chiarezza: l'agente ha lavorato su un branch di sviluppo e l'agente ha lavorato nel branch dell'utente. Magari così riusciamo a semplificare.
 
 ## Che cosa fa la skill
 
