@@ -117,9 +117,9 @@ cd /Users/me/work/shop &&
 
 Fra i due, la skill toglie la parte dal design, scrive il file di handoff e fa il commit. La risposta riporta i comandi come lo script li ha stampati, e li spiega nella lingua della chat.
 
-**Requisito.** Duck Flamingo ha bisogno di Python. I passi che si possono scrivere in uno script Python stanno lì, e alla skill resta quello che richiede un giudizio.
+**Requisito.** Duck Flamingo comincerà a usare Python. 3.10 senza estensioni. I passi che si possono scrivere in uno script Python stanno lì, e alla skill resta quello che richiede un giudizio.
 
-**Proposta.** Lo script ha un terzo comando, `status`, che la skill esegue all'inizio di ogni handoff. Così serve a tutti gli handoff, e si chiama `handoff.py`. Stampa i fatti, senza decidere la [situazione](handoff.md#le-situazioni):
+**Requisito.** Lo script ha un terzo comando, `status`, che la skill esegue all'inizio di ogni handoff. Così serve a tutti gli handoff, e si chiama `handoff.py`. Stampa i fatti, senza decidere la [situazione](handoff.md#le-situazioni):
 
 - La directory del design, e se il design c'è.
 - Il branch di adesso, quello del design e quello principale.
@@ -128,6 +128,11 @@ Fra i due, la skill toglie la parte dal design, scrive il file di handoff e fa i
 
 La skill decide se l'argomento fa parte del design, e se il codice lo implementa.
 
-**Proposta.** Se Python manca o è più vecchio della versione 3.10, `/df:df-handoff` lo dice, non cambia niente e si ferma, come `/df:df-rules-setup`.
+**Requisito.** Se Python manca o è più vecchio della versione 3.10, `/df:df-handoff` lo dice, non cambia niente e si ferma, come `/df:df-rules-setup`.
+
+Sì e seguiamo il consiglio dello zio claude web.
+"Il controllo di Python lo scriverei una volta sola, in un punto comune alle regole e a df-handoff, così al prossimo giro è già pronto."
+
+Domanda: dobbiamo rivedere le eval di df-handoff?
 
 **Requisito.** Se il design è fuori dal repository, o git lo ignora, un commit di partenza non c'è. La skill toglie la parte dal design dove si trova, spiega il problema e nomina i file con il codice della parte.
