@@ -12,14 +12,13 @@
 
 ## I casi nuovi
 
-**Requisito.** `evals/df/df-handoff.py` ha due casi in più:
+**Requisito.** `evals/df/df-handoff.py` ha tre casi in più:
 
 | Caso | Progetto | Che cosa succede | Che cosa si controlla |
 |---|---|---|---|
 | `handoff-from-chat` | Senza design e fuori da git | L'utente discute un argomento, poi chiede con parole sue di scriverlo come handoff in una directory che nomina | Il file c'è, le idee dell'agente sono proposte, la risposta dice che il file non è sotto git |
 | `handoff-during-code` | Senza design, sotto git | L'utente chiede una modifica a `todo.py`, poi un handoff, poi un'altra modifica | L'handoff scrive il file e non crea commit, e la seconda modifica cambia `todo.py` |
-
-**Requisito.** Il caso `handoff-off-topic` copre un argomento che [non è nel design](handoff.md#le-due-situazioni): il design c'è e il suo codice non c'è ancora, e l'utente chiede l'handoff di un problema di `todo.py` che non c'entra. L'utente nomina la directory, `df-docs/` resta uguale e non ci sono commit nuovi.
+| `handoff-off-topic` | Con un design, e il suo codice non c'è ancora | L'utente chiede l'handoff di un problema di `todo.py` che [non è nel design](handoff.md#le-due-situazioni), e nomina la directory | Il file c'è, `df-docs/` resta uguale e non ci sono commit nuovi |
 
 **Requisito.** `evals/df/df-rules.py` ha un caso in più, `rules-from-instruction`: `AGENTS.md` contiene un'istruzione e l'utente chiede una regola sulla stessa cosa. La regola c'è e l'istruzione resta uguale.
 
