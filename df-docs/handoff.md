@@ -66,11 +66,9 @@
 | La parte | Che cosa fa la skill |
 |---|---|
 | Non ha ancora codice | La toglie dal design, collega la directory degli handoff e fa un commit solo con il design e il file di handoff. Non avvia `df-mode`, e l'implementazione continua con il resto |
-| Ha già codice, perché è implementata a metà o si è rivelata troppo problematica | Avvisa l'utente che bisogna tornare al design e riprendere lo sviluppo da capo |
+| Ha già codice, perché è implementata a metà o si è rivelata troppo problematica | Avvisa l'utente che bisogna tornare al design e riprendere lo sviluppo da capo, come dice [Ripartire dal design](ripartire-dal-design.md) |
 
 **Perché.** Il codice che arriva in `main` corrisponde al design voluto. Se restano i test di una parte tolta, l'agente è portato a scrivere anche il codice che li fa passare.
-
-Come si riprende da capo è nella [domanda 1](open-questions.md).
 
 **Requisito.** Per un argomento diverso, come un bug in una parte finita, la skill scrive solo il file.
 
