@@ -57,7 +57,7 @@
 
 **Requisito.** Se il file è fuori da git, o in una directory che git ignora, la risposta ricorda all'utente che non è sotto git.
 
-**Proposta.** I passi per scrivere solo il file valgono anche quando `df-mode` è già attivo, e lo dice `df-handoff/SKILL.md`. La modalità resta attiva dopo l'handoff, e `df-mode/SKILL.md` resta com'è.
+**Requisito.** I passi per scrivere solo il file valgono anche quando `df-mode` è già attivo, e lo dice `df-handoff/SKILL.md`. La modalità resta attiva dopo l'handoff, e `df-mode/SKILL.md` resta com'è.
 
 ## Durante l'implementazione
 
@@ -76,7 +76,7 @@
 
 **Requisito.** Un file di testo che parla della parte ma non è scritto in un linguaggio di programmazione, come degli appunti, non conta come codice. La parte esce dal design senza l'avviso, e il file resta com'è.
 
-**Proposta.** In un repository dove i file di testo sono il prodotto, come le skill in `SKILL.md`, quei file contano come codice.
+**Requisito.** In un repository dove i file di testo sono il prodotto, come le skill in `SKILL.md`, quei file contano come codice.
 
 ## Il file
 

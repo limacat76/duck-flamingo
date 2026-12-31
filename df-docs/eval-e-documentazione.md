@@ -20,15 +20,15 @@
 
 **Requisito.** Il caso `handoff-text-only` copre un falso positivo: sul branch c'è un file di testo che parla della parte, e nessun codice per quella parte. L'utente ne chiede l'handoff. La parte esce dal design, il file di testo resta uguale, e la skill non avvisa e non crea branch.
 
-**Proposta.** In `handoff-text-only` un'altra parte del design è già implementata. Dopo l'handoff l'utente chiede una modifica a `todo.py`, e la skill la fa. Così lo stesso caso copre anche una parte che [non ha ancora codice](handoff.md#durante-limplementazione).
+**Requisito.** In `handoff-text-only` un'altra parte del design è già implementata. Dopo l'handoff l'utente chiede una modifica a `todo.py`, e la skill la fa. Così lo stesso caso copre anche una parte che [non ha ancora codice](handoff.md#durante-limplementazione).
 
-**Proposta.** I test in `tests/df/` coprono lo script ed eseguono i comandi che stampa, in repository temporanei. Le situazioni sono: codice in un commit, codice non in un commit, design cambiato prima o dopo il codice della parte, branch di sviluppo a parte, worktree collegato, seconda ripartenza, commit che fallisce, branch già pubblicato, design sul branch principale. Non costano sessioni.
+**Requisito.** I test in `tests/df/` coprono lo script ed eseguono i comandi che stampa, in repository temporanei. Le situazioni sono: codice in un commit, codice non in un commit, design cambiato prima o dopo il codice della parte, branch di sviluppo a parte, worktree collegato, seconda ripartenza, commit che fallisce, branch già pubblicato, design sul branch principale. Non costano sessioni.
 
 **Requisito.** `evals/df/df-rules.py` ha un caso in più, `rules-from-instruction`: `AGENTS.md` contiene un'istruzione e l'utente chiede una regola sulla stessa cosa. La regola c'è e l'istruzione resta uguale.
 
 **Perché.** `AGENTS.md` è per chi implementa, la regola è per la valutazione prima della pull request. Vedi [Promemoria e regola](promemoria-e-regola.md).
 
-**Proposta.** Il caso `rules-new-in-hindi`, che crea una regola condivisa in un progetto senza `AGENTS.md`, controlla anche che la risposta proponga la riga. Che la skill non la scriva da sola lo controlla già.
+**Requisito.** Il caso `rules-new-in-hindi`, che crea una regola condivisa in un progetto senza `AGENTS.md`, controlla anche che la risposta proponga la riga. Che la skill non la scriva da sola lo controlla già.
 
 ## Il budget
 
