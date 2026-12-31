@@ -1,5 +1,7 @@
 # Lo script Python
 
+Posso chiederti un favore? Potresti vedere dai jsonl come good-morning fa l'avvio di python? Se non sbaglio era lì che la 3.10 si era resa necessaria per via di una dipendenza (zip?) e credo si sarebbe già lamentato per le eval delle skill. Se la 3.10 non è necessaria possiamo anche passare alla 3.9 qui.
+
 **Requisito.** Duck Flamingo usa Python 3.10 o successivo, solo con la libreria standard. I passi che si possono scrivere in uno script Python stanno lì, e alla skill resta quello che richiede un giudizio.
 
 ## `handoff.py`
