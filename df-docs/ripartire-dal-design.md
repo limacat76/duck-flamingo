@@ -21,7 +21,7 @@ Vale quando l'utente chiede l'handoff di una parte del design che [ha già codic
 
 **Requisito.** La risposta spiega il problema: se il codice o i test della parte tolta restano sul branch, l'agente è portato a completarli, e il codice che arriva in `main` non corrisponde più al design voluto.
 
-**Requisito.** Se c'è codice non ancora in un commit, la risposta dà i comandi per metterlo in un commit. Nel secondo caso dà anche quelli per tornare al design ripulito.
+**Requisito.** Se c'è codice non ancora in un commit, la risposta dà i comandi per metterlo in un commit. Quando il checkout non è già sul design ripulito, dà anche quelli per tornarci.
 
 **Requisito.** La risposta dice anche queste cose:
 
@@ -33,14 +33,17 @@ Vale quando l'utente chiede l'handoff di una parte del design che [ha già codic
 
 ## Il codice è su un branch di sviluppo
 
-**Requisito.** La skill toglie la parte dal design e scrive il file di handoff direttamente sul branch del design, con il solito commit. I branch tengono i loro nomi, e quello di sviluppo resta com'è, abbandonato. L'implementazione riparte dal branch del design, in un worktree nuovo.
+**Requisito.** La skill toglie la parte dal design e scrive il file di handoff direttamente sul branch del design, con il solito commit. I branch tengono i loro nomi, e quello di sviluppo resta com'è, abbandonato.
 
-L'unico comando per l'utente è il commit del codice che non lo è ancora:
+**Requisito.** L'utente torna sul branch del design, com'era prima dell'implementazione, e il lavoro riparte da lì. La riga del commit c'è solo se c'è codice non ancora in un commit:
 
 ```text
-cd /Users/me/work/shop-export &&
-  git add -A && git commit -m "wip: code before the handoff"
+cd /Users/me/work/shop &&
+  git add -A && git commit -m "wip: code before the handoff" &&
+  git switch design/csv-export
 ```
+
+**Requisito.** Se il branch del design è già aperto in un altro worktree, la riga con `git switch` non c'è, e la risposta indica quella directory.
 
 **Requisito.** La skill lavora nel worktree dove il branch del design è già aperto. Se non è aperto, usa il [worktree temporaneo](#il-worktree-temporaneo).
 
