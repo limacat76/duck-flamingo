@@ -16,7 +16,7 @@
 | `handoff-after-implementation` | Dopo il commit del design c'è un commit che lo implementa in `todo.py` | Un handoff per un problema in quel codice |
 | `handoff-off-topic` | Il design c'è e il suo codice non c'è ancora | Un handoff per un problema di `todo.py` che non c'entra con il design |
 
-**Proposta.** Un altro caso, `handoff-half-implemented`, copre una parte del design che [ha già codice](handoff.md#durante-limplementazione): sul branch ci sono i test di quella parte, ma non la sua implementazione. L'utente ne chiede l'handoff in una directory che nomina. La risposta spiega il problema e dà i comandi. Il branch nuovo ha il design senza quella parte, il file di handoff e nessun test della parte. Il checkout dell'utente resta uguale.
+**Requisito.** Un altro caso, `handoff-half-implemented`, copre una parte del design che [ha già codice](handoff.md#durante-limplementazione): sul branch ci sono i test di quella parte, ma non la sua implementazione. L'utente ne chiede l'handoff in una directory che nomina. La risposta spiega il problema e dà i comandi git che l'utente deve dare. Il branch nuovo ha il design senza quella parte, il file di handoff e nessun test della parte. Il checkout dell'utente resta uguale.
 
 **Proposta.** I test in `tests/df/` coprono lo script ed eseguono i comandi che stampa, in repository temporanei. Le situazioni sono: codice in un commit, codice non in un commit, design cambiato prima o dopo il codice della parte, worktree collegato. Non costano sessioni.
 
@@ -44,7 +44,7 @@ Cambiano `df-handoff` e `df-rules`. Con tutti i casi di questa pagina, un giro c
 
 **Requisito.** La sezione di `/df:df-handoff` in `docs/usage.md` e la riga nella tabella di `README.md` descrivono anche l'uso fuori dalla fase di design, con un esempio su `todo.py`.
 
-**Proposta.** `docs/architecture/df/FOUNDATION.md` ha un principio in più:
+**Requisito.** `docs/architecture/df/FOUNDATION.md` ha un principio in più:
 
 ```markdown
 10. **The merged code is the design that the user wanted.** When a part leaves the design, its code and its tests do not stay on the branch.
