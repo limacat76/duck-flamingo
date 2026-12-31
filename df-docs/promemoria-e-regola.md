@@ -7,7 +7,7 @@
 | `AGENTS.md` | A chi implementa | Prima del lavoro | Ricorda che cosa fare |
 | Regola di review | Al reviewer | Alla pull request | Scopre se non è stato fatto |
 
-**Proposta.** Il chiarimento sta in una sezione nuova di `df-rules/rule.md`. Tutte le skill che scrivono una regola leggono già quel file, anche durante un design. Il testo:
+**Requisito.** Il chiarimento sta in una sezione nuova di `df-rules/rule.md`. Tutte le skill che scrivono una regola leggono già quel file, anche durante un design. Il testo:
 
 ```markdown
 ## A rule and an instruction
@@ -23,3 +23,5 @@ When a rule comes from an instruction, leave the instruction where it is.
 ```
 
 **Proposta.** La tabella di `docs/rules.md` che confronta una regola con un documento di design e con un eval ha anche la colonna dell'istruzione in `AGENTS.md`.
+
+Quale intendi?
