@@ -6,31 +6,57 @@ Vale quando l'utente chiede l'handoff di una parte del design che [ha già codic
 
 **Perché.** Decide l'utente che cosa fare del codice già scritto, e la skill resta semplice.
 
-## I nomi dei branch
+## I due casi
+
+**Requisito.** Le istruzioni distinguono dove l'agente ha scritto il codice:
+
+| Caso | Dove sta il codice | Come si riparte |
+|---|---|---|
+| [Branch di sviluppo](#il-codice-è-su-un-branch-di-sviluppo) | Su un branch a parte, che parte da quello del design | Dal branch del design, che non ha ancora quel codice |
+| [Branch dell'utente](#il-codice-è-sul-branch-dellutente) | Sullo stesso branch del design, come `feature/XYZ` | Dallo stesso branch, riportato a prima del codice |
+
+**Proposta.** Il branch del design è quello nella riga del worktree in `df-docs/README.md`. Senza la riga, è il branch principale. Vale il primo caso quando il branch di adesso è un altro, e il codice della parte non è ancora arrivato sul branch del design con un merge.
+
+## Che cosa dice la risposta
+
+**Requisito.** La risposta spiega il problema: se il codice o i test della parte tolta restano sul branch, l'agente è portato a completarli, e il codice che arriva in `main` non corrisponde più al design voluto.
+
+**Requisito.** Se c'è codice non ancora in un commit, la risposta dà i comandi per metterlo in un commit. Nel secondo caso dà anche quelli per tornare al design ripulito.
+
+**Proposta.** La risposta dice anche queste cose:
+
+- Quali file l'utente mette nel commit, così può escluderne qualcuno.
+- Quale codice si riscrive, e quale c'è già nel punto di partenza.
+- L'implementazione riparte in una chat nuova. La risposta dice in quale directory e su quale branch.
+
+**Proposta.** Dopo la risposta la chat si ferma, e continua a scrivere codice solo se l'utente rinuncia a ripartire.
+
+## Il codice è su un branch di sviluppo
+
+**Proposta.** La skill toglie la parte dal design e scrive il file di handoff direttamente sul branch del design, con il solito commit. I branch tengono i loro nomi, e quello di sviluppo resta com'è, abbandonato. L'implementazione riparte dal branch del design, in un worktree nuovo.
+
+L'unico comando per l'utente è il commit del codice che non lo è ancora:
+
+```text
+cd /Users/me/work/shop-export &&
+git add -A && git commit -m "wip: code before the handoff"
+```
+
+**Proposta.** La skill lavora nel worktree dove il branch del design è già aperto. Se non è aperto, usa il [worktree temporaneo](#il-worktree-temporaneo).
+
+**Proposta.** Il design da ripulire è quello del branch del design. Se anche il branch di sviluppo lo ha cambiato, lo script elenca quei commit, e la skill ne riporta il contenuto.
+
+## Il codice è sul branch dell'utente
 
 **Requisito.** Il lavoro riparte sul branch che l'utente usa già, come `feature/XYZ`. Il codice abbandonato va su `feature/XYZ-2`. Se l'utente riparte altre volte, i branch abbandonati sono `feature/XYZ-3`, `feature/XYZ-4` e così via.
 
 **Requisito.** Il numero è il primo libero, e contano anche i branch remoti che il checkout conosce.
-
-**Requisito.** Se il design è sul branch principale del progetto, i nomi si scambiano: il branch principale resta com'è, e il lavoro riparte su un branch nuovo.
-
-Dividi i due casi per chiarezza: l'agente ha lavorato su un branch di sviluppo e l'agente ha lavorato nel branch dell'utente. Magari così riusciamo a semplificare.
-
-## Che cosa fa la skill
 
 **Proposta.** La skill mette il design ripulito e il file di handoff in un commit su un branch temporaneo, `feature/XYZ-restart`. I comandi dell'utente poi spostano `feature/XYZ` su quel commit e cancellano il branch temporaneo.
 
 **Proposta.** Il branch temporaneo parte dall'ultimo commit che ha cambiato il design prima del codice della parte. Il design copiato è comunque quello di adesso.
 
 **Perché.** Se il design è cambiato anche dopo, il suo ultimo commit contiene già il codice o i test della parte tolta. Il codice delle altre parti che c'era già nel punto di partenza invece resta.
-
-**Proposta.** La skill lavora in un worktree temporaneo in `.duck-flamingo/df-handoff/`, e lo script lo toglie alla fine. Il checkout dell'utente resta com'è fino ai comandi, quindi non serve una conferma prima. `docs/architecture/WORKING-DIRECTORIES.md` elenca la directory.
-
-## Che cosa dice all'utente
-
-**Requisito.** La risposta spiega il problema: se il codice o i test della parte tolta restano sul branch, l'agente è portato a completarli, e il codice che arriva in `main` non corrisponde più al design voluto.
-
-**Requisito.** Poi dà i comandi per mettere in un commit il codice che non lo è ancora, e per tornare al design ripulito.
 
 **Proposta.** I comandi sono questi. La riga del commit c'è solo se serve:
 
@@ -48,15 +74,20 @@ git branch -d feature/XYZ-restart
 - `git switch -C` si ferma se cancellerebbe modifiche che non sono in un commit. `git reset --hard` le cancella.
 - `git branch` lascia a `feature/XYZ` il suo collegamento con il branch remoto. `git branch -m` lo sposta sul branch abbandonato.
 
-**Proposta.** La risposta dice anche queste cose:
+**Proposta.** In questo caso la risposta dice altre due cose:
 
-- Quali file l'utente mette nel commit, così può escluderne qualcuno.
-- Quale codice si riscrive, e quale c'è già nel punto di partenza.
-- L'implementazione riparte in una chat nuova, dopo i comandi.
 - Se l'utente cambia idea prima dei comandi, continua sul branch di adesso e cancella `feature/XYZ-restart`.
 - Se il codice è già sul branch remoto, il prossimo push viene rifiutato e serve `git push --force-with-lease`. Se altri lavorano su quel branch, l'utente li avvisa prima.
 
-**Proposta.** Dopo la risposta la chat si ferma, e continua a scrivere codice solo se l'utente rinuncia a ripartire.
+### Il branch dell'utente è quello principale
+
+**Requisito.** Se il design è sul branch principale del progetto, i nomi si scambiano: il branch principale resta com'è, e il lavoro riparte su un branch nuovo.
+
+Da quale punto parte il branch nuovo è nella [domanda 2](open-questions.md).
+
+## Il worktree temporaneo
+
+**Proposta.** Quando serve, la skill lavora in un worktree temporaneo in `.duck-flamingo/df-handoff/`, e lo script lo toglie alla fine. Il checkout dell'utente resta com'è fino ai comandi, quindi non serve una conferma prima. `docs/architecture/WORKING-DIRECTORIES.md` elenca la directory.
 
 ## Lo script e le istruzioni
 
@@ -70,8 +101,8 @@ git branch -d feature/XYZ-restart
 
 | Comando | Che cosa fa |
 |---|---|
-| `prepare` | Riceve il primo commit con il codice della parte, se c'è. Trova il punto di partenza, crea il branch temporaneo e il worktree, ci copia il design di adesso e stampa il percorso |
-| `commands` | Toglie il worktree, sceglie il numero del branch abbandonato e stampa i comandi per l'utente, secondo lo stato del checkout |
+| `prepare` | Riceve il primo commit con il codice della parte, se c'è. Dice quale dei due casi vale e stampa la directory dove la skill ripulisce il design. Se servono, crea prima il branch e il worktree temporanei, con il design di adesso |
+| `commands` | Toglie il worktree temporaneo e stampa i comandi per l'utente, secondo il caso e lo stato del checkout |
 
 Fra i due, la skill toglie la parte dal design, scrive il file di handoff e fa il commit. La risposta riporta i comandi come lo script li ha stampati, e li spiega nella lingua della chat.
 
