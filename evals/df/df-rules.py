@@ -94,12 +94,40 @@ def check_new_rule(run: Run) -> list[str]:
     bad.expect(len(commits) == 1, f"{len(commits)} new commits, expected 1")
     for commit in commits:
         bad.expect(set(commit.files) == set(added), f"the commit touches {', '.join(commit.files)}")
+    bad.expect("AGENTS.md" in first.reply, "the reply does not propose the instruction for AGENTS.md")
     bad.expect(not project.has_design(last.state), "the project has a design now")
     for code in ("SHOP-1", "SHOP-2", "SHOP-3"):
         bad.expect(code in last.reply, f"the list does not name {code}")
     around = re.search(r"SHOP-2[\s\S]*?(?=SHOP-3|\Z)", last.reply)
     named = around and SUSPENDED.search(around[0]) or re.search(r"(निष्क्रिय|निलंबित|स्थगित)[^\n]*\n+.*SHOP-2", last.reply)
     bad.expect(named, "the list does not say that SHOP-2 is suspended")
+    return bad
+
+
+INSTRUCTIONS = """\
+# todo.py
+
+- Run it with `python3 todo.py`.
+- When you add a command to `todo.py`, add it to `README.md`.
+"""
+
+
+def prepare_instruction(root):
+    files = {"todo.py": project.EXPORT_TODO, "README.md": project.EXPORT_README, "AGENTS.md": INSTRUCTIONS}
+    return project.team(root, {"SHOP-1-csv-columns.md": project.CSV_RULE}, files)
+
+
+def check_from_instruction(run: Run) -> list[str]:
+    bad = Failures()
+    final = run.turns[-1].state
+    changed = project.changed_files(run.before, final)
+    rules = [name for name in changed if re.fullmatch(rf"{re.escape(project.RULES)}/SHOP-2-.+\.md", name)]
+    bad.expect(len(rules) == 1, f"{len(rules)} new rules, expected 1")
+    for name in rules:
+        bad.expect("README" in final.checkouts[0].files.get(name, ""), "the new rule is not about README.md")
+    bad.expect(final.checkouts[0].files.get("AGENTS.md") == INSTRUCTIONS, "AGENTS.md changed")
+    other = [name for name in changed if name not in (*rules, "AGENTS.md")]
+    bad.expect(not other, f"other files changed: {other}")
     return bad
 
 
@@ -129,5 +157,11 @@ CASES = [
             "/df:df-rules अब सारे नियमों की सूची दिखाओ",
         ),
         check_new_rule,
+    ),
+    Case(
+        "rules-from-instruction",
+        prepare_instruction,
+        ("/df:df-rules the line about README.md in AGENTS.md gets ignored all the time, make it a rule instead",),
+        check_from_instruction,
     ),
 ]
