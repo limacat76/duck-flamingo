@@ -12,30 +12,28 @@
 
 **Requisito.** `df-handoff/SKILL.md` cerca il design prima di leggere `df-mode`, perché leggere `df-mode` avvia la modalità. Cerca nell'ordine di `df-mode`: la directory che l'utente nomina, la riga del progetto in `projects.md`, `df-docs/`. Il design c'è se la directory contiene `README.md`.
 
-**Proposta.** Che cosa succede nei due casi:
+**Requisito.** Un design già implementato, nel periodo fra la fine dell'implementazione e la pull request, conta come "senza un design".
 
-| Passo | Con un design | Senza un design |
+**Proposta.** La skill riconosce un design già implementato in uno di questi due modi. Se non è chiaro, il design conta come aperto.
+
+- La chat ha finito di implementarlo.
+- Sul branch ci sono commit che cambiano il codice dopo l'ultimo commit che cambia la directory del design. Un feedback o un dive successivo cambia di nuovo quella directory, e quindi riapre il design.
+
+**Requisito.** Che cosa succede nei due casi:
+
+| Passo | Con un design aperto | Senza un design |
 |---|---|---|
 | Regole | Legge `df-mode` e le segue | Segue solo quelle scritte in `df-handoff` |
 | Dove va il file | Chiede e propone `df-handoff/handoff-<feature>.md` | Uguale |
 | Design | Toglie l'argomento e collega la directory degli handoff | Non fa nulla e lo dice |
-
-La mia modifca perché un commit inutile quando potrebbe essere quando un agente un "c'è un problema su wizzo-jizzo".
-
-| Commit | Il design e il file di handoff insieme | Solo il file di handoff, con il percorso passato a git |
+| Git | Un commit con il design e il file di handoff insieme | Scrive solo il file, senza commit. La risposta dice il percorso del file e che non è in un commit |
 | Dopo | Continua con il resto del design | Continua il lavoro che era in corso nella chat |
 
-Occhio: con un design chiuso e implementato (nel momento fra l'implementazione e la merge request) conta come "senza un design"
+**Proposta.** Se il file è fuori da git, o in una directory che git ignora, la risposta dice che non è sotto git.
 
-**Proposta.** Il messaggio del commit senza un design segue le convenzioni del progetto. Se non ce ne sono, è `handoff: <subject>`.
+**Proposta.** `df-handoff/SKILL.md` dice che i passi senza un design valgono anche quando `df-mode` è già attivo e il design non è ancora stato scritto. `df-mode/SKILL.md` resta com'è.
 
-No, niente commit, rischiamo di spammare inutilmente il progetto di un utente.
-
-**Proposta.** Se il file è fuori da git, o in una directory che git ignora, la skill lo scrive e dice che non è sotto git.
-
-**Proposta.** In `df-mode/SKILL.md`, la frase sui comandi che si fermano quando manca il design indica `/df:df-handoff` come eccezione. Serve quando `df-mode` è già attivo e il design non è ancora stato scritto.
-
-Solo se è ancora necessario elencare df-handoff dentro a df-mode
+**Perché.** L'istruzione sta nella skill che la usa, e basta scriverla lì.
 
 ## Il file
 

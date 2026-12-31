@@ -22,6 +22,22 @@ An instruction in `AGENTS.md` or `CLAUDE.md` and a rule about the same thing do 
 When a rule comes from an instruction, leave the instruction where it is.
 ```
 
-**Proposta.** La tabella di `docs/rules.md` che confronta una regola con un documento di design e con un eval ha anche la colonna dell'istruzione in `AGENTS.md`.
+## La documentazione
 
-Quale intendi?
+**Requisito.** La documentazione spiega le differenze fra un'istruzione in `AGENTS.md`, un test, una regola e un eval.
+
+**Proposta.** La spiegazione sta in `docs/rules.md`, nella sezione "What a rule is". La tabella di quella sezione ha le colonne "Rule", "Design document" ed "Eval". Questa la sostituisce, con una riga per ogni cosa e con le istruzioni e i test in più:
+
+```markdown
+A rule is short, has one reason, and is checked in each pull request. It is different from four things that look similar:
+
+| | Content | Example | Who uses it | When | How long it lasts |
+|---|---|---|---|---|---|
+| Instruction in `AGENTS.md` | What to do | When you add a command to `todo.py`, add it to `README.md` | The agent that implements | Before and during the work | Until you delete it |
+| Design document | What to build now | `export` prints the tasks as CSV | The agent that implements | During the work | Until the pull request |
+| Test | An input, and the exact result of the code | With two tasks, `export` prints three lines | A program, on the code | At each change of the code | As long as the code it tests |
+| Rule | What has to stay true, and why | `todo.py` without arguments prints one line for each task | The reviewer, on the code of a pull request | At the pull request | Until you delete it |
+| Eval | An input, and how to judge the result | A user asks for a rule in Hindi, and the skill writes it in Hindi | A check or a person, on the results of real sessions | When a skill or an agent changes | As long as the skill or the agent it tests |
+
+An instruction and a rule about the same thing do not replace each other. The instruction reminds the agent before the work, and the rule finds out at the pull request if it was not done.
+```
