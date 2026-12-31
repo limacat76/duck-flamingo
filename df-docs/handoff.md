@@ -76,6 +76,8 @@ Per una parte non ancora iniziata, vedi la [domanda 1](open-questions.md).
 
 **Proposta.** Il codice già scritto per la parte tolta resta com'è. Il file di handoff dice che cosa c'è già, che cosa manca e, se c'è, qual è il problema. La risposta nomina quel codice e chiede all'utente se tenerlo o toglierlo.
 
+Il problema è che seguendo la tua proposta lasceresti una ciste nel codice: se l'agente ha già scritto degli unit test che arriva dal design, ma non l'implementazione, verrà portato a scrivere il codice che li passa lo stesso, quindi l'architettura del codice che viene mergiato non rispetterebbe più la verità universale di "codice = design voluto". Io direi che a questo punto /df-handoff avvisa l'utente che bisogna riprendere lo sviluppo da capo e tornare al design.
+
 ## Il file
 
 **Requisito.** Fuori dalla fase di design i tag sono gli stessi. È un requisito solo ciò che l'utente ha chiesto o accettato, e il resto è una proposta. `df-handoff/SKILL.md` lo dice in poche righe, con la lingua del file: quella della richiesta dell'utente.
