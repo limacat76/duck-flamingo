@@ -16,3 +16,13 @@ Se l'utente conferma, la skill:
 Il branch di prima resta com'è, compreso il codice non ancora in un commit. Lo cancella l'utente, se vuole.
 
 Se l'utente non conferma, la parte resta nel design e l'implementazione continua.
+
+Troppo complicato. Meglio che lo faccia l'utente.
+
+Dimmi se ti piace questa:
+La skill brancha o tagga (non so quale sia la versione migliore) l'ultima volta che è stato toccato il design e mette il design su quel branch.
+Poi all'utente da i comandi git su committare (se le cose non sono committate), spostare l'head e tornare indietro. Ma la skill, a parte creare il design ripulito, suggerisce cosa fare. Ah, mettiamo in un file collegato le istruzioni su git. Fai in modo che la lista di comandi venga scritta da uno scriptino, così la llm non salta dei passi per errore.
+
+All'utente gli si ricorda anche il problema della "cisti" (non usiamo questo termine, è brutto).
+
+Guarda questa, poi rivedo le altre proposal.
