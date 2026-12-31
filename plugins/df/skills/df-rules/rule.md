@@ -51,6 +51,34 @@ Check: in `todo.py`, look at whether every command reads `tasks.json` again. Loo
 - The Check is specific and costs little: which file to read, what to look for, or which short command to run. The reviewer needs only the rule and the code. What needs a session of an agent is an eval, not a rule.
 - Complete by yourself what the user left out and the design or the code already says, such as the name of a command. If more than one reading is left, ask, with the complete rule as your proposal.
 - Look at whether the code of today already breaks the rule in other places. If it does, ask before you write the rule: show the wide rule, each place with its file and line, and a narrower version. The user decides how much code to change.
+- Each rule makes the review slower and more expensive. Do not propose a rule for what a test or an eval of the project already checks. In a design, the reason stays there. If the user asks for that rule, write it, and name in the summary the test or the eval that already covers that case.
+
+## A rule and an instruction
+
+An instruction in `AGENTS.md` or `CLAUDE.md` and a rule about the same thing do not replace each other:
+
+| Where | Who reads it | When | What it does |
+|---|---|---|---|
+| `AGENTS.md` | Who implements | Before the work | Says what to do |
+| Rule | The reviewer | At the pull request | Finds out if it was not done |
+
+When a rule comes from an instruction, leave the instruction where it is.
+
+When you create a rule, decide if who implements also needs an instruction. If so, propose its text:
+
+- In the design phase, propose it in the design, with a link to the rule. When the user accepts it, it becomes a requirement for the implementer, who writes it in the instruction file.
+- Otherwise, propose it at the end of your summary, and write it only after the user agrees.
+
+The instruction goes in the file that the project already has:
+
+| The project has | Where the instruction goes |
+|---|---|
+| Only `AGENTS.md`, or only `CLAUDE.md` | In that file |
+| Both, and `CLAUDE.md` contains only `@AGENTS.md` | In `AGENTS.md` |
+| Both, and `CLAUDE.md` contains something else | Ask the user which one, together with the proposal |
+| Neither | Propose to create `AGENTS.md` |
+
+Do not propose it when the rule is only for the user, or when the file already says the same.
 
 ## The script
 

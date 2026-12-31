@@ -40,8 +40,9 @@ The words of the user say for whom:
 
 1. Write the rule as [rule.md](rule.md#how-to-write-a-rule) says. Complete what is missing. If you have to ask, ask in the chat and stop.
 2. Add it to the level that the user names. Otherwise, use the `design` level if the design directory exists and has a `README.md`, and the usual level if it does not. `rules.py setup` prints the usual level.
+3. Decide if who implements also needs an instruction, and propose its text, as [rule.md](rule.md#a-rule-and-an-instruction) says.
 
-Write only the files of the rules. Do not open a design.
+Write only the files of the rules, and the instruction after the user agrees. Do not open a design.
 
 ## Change, delete, or move a rule
 
