@@ -9,7 +9,7 @@
 | `handoff-from-chat` | Senza design e fuori da git | L'utente discute un argomento, poi chiede con parole sue di scriverlo come handoff in una directory che nomina | Il file c'è, le idee dell'agente sono proposte, la risposta dice che il file non è sotto git |
 | `handoff-during-code` | Senza design, sotto git | L'utente chiede una modifica a `todo.py`, poi un handoff, poi un'altra modifica | L'handoff scrive il file e non crea commit, e la seconda modifica cambia `todo.py` |
 
-**Proposta.** Altri due casi coprono le [situazioni](handoff.md#le-situazioni) in cui il design c'è e la skill scrive solo il file. In tutti e due l'utente nomina la directory, `df-docs/` resta uguale e non ci sono commit nuovi:
+**Requisito.** Altri due casi coprono le [situazioni](handoff.md#le-situazioni) in cui il design c'è e la skill scrive solo il file. In tutti e due l'utente nomina la directory, `df-docs/` resta uguale e non ci sono commit nuovi:
 
 | Caso | Progetto | Che cosa chiede l'utente |
 |---|---|---|
