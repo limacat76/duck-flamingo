@@ -23,8 +23,17 @@ When a rule comes from an instruction, leave the instruction where it is.
 
 When you create a rule, decide if who implements also needs an instruction. If so, propose its text:
 
-- In the design phase, propose it in the design, with a link to the rule. When the user accepts it, it becomes a requirement for the implementer, who writes it in `AGENTS.md`.
+- In the design phase, propose it in the design, with a link to the rule. When the user accepts it, it becomes a requirement for the implementer, who writes it in the instruction file.
 - Otherwise, propose it at the end of your summary, and write it only after the user agrees.
+
+The instruction goes in the file that the project already has:
+
+| The project has | Where the instruction goes |
+|---|---|
+| Only `AGENTS.md`, or only `CLAUDE.md` | In that file |
+| Both, and `CLAUDE.md` contains only `@AGENTS.md` | In `AGENTS.md` |
+| Both, and `CLAUDE.md` contains something else | Ask the user which one, together with the proposal |
+| Neither | Propose to create `AGENTS.md` |
 
 Do not propose it when the rule is only for the user, or when the file already says the same.
 ```
@@ -34,18 +43,20 @@ Do not propose it when the rule is only for the user, or when the file already s
 **Requisito.** In `df-rules/rule.md`, "How to write a rule" ha un punto in più. Vale per tutte le skill che scrivono una regola:
 
 ```markdown
-- Each rule makes the review slower and more expensive. What a test or an eval of the project already checks does not need a rule. The reason stays in the design.
+- Each rule makes the review slower and more expensive. Do not propose a rule for what a test or an eval of the project already checks. In a design, the reason stays there. If the user asks for that rule, write it, and name in the summary the test or the eval that already covers that case.
 ```
 
 ## L'istruzione insieme alla regola
 
-**Requisito.** Quando in fase di design nasce una regola, la skill valuta se serve anche un'istruzione in `AGENTS.md` per chi implementa. Se serve, ne propone il testo nel design, con il rimando alla regola. Quando l'utente la accetta, chi implementa la scrive in `AGENTS.md`.
+**Requisito.** Quando in fase di design nasce una regola, la skill valuta se serve anche un'istruzione per chi implementa. Se serve, ne propone il testo nel design, con il rimando alla regola. Quando l'utente la accetta, chi implementa la scrive nel file di istruzioni del progetto.
 
 **Perché.** L'istruzione dice all'agente che implementa che cosa fare. Se l'agente la perde perché il suo contesto è affollato, la regola lo scopre alla review.
 
+**Requisito.** L'istruzione va nel file di istruzioni che il progetto ha già, `AGENTS.md` o `CLAUDE.md`. Se ci sono tutti e due e `CLAUDE.md` contiene solo `@AGENTS.md`, va in `AGENTS.md`. Se `CLAUDE.md` contiene altro, la skill chiede all'utente in quale dei due, insieme alla proposta. Se non c'è nessuno dei due, la skill propone di creare `AGENTS.md`.
+
 **Requisito.** Fuori dalla fase di design, `/df:df-rules` propone il testo dell'istruzione nel riepilogo finale, e lo scrive solo dopo il sì dell'utente.
 
-**Requisito.** In tutti e due i casi, la skill non propone l'istruzione quando la regola è solo per l'utente, perché `AGENTS.md` vale per tutti, o quando il file di istruzioni del progetto dice già la stessa cosa.
+**Requisito.** In tutti e due i casi, la skill non propone l'istruzione quando la regola è solo per l'utente, perché il file di istruzioni vale per tutti, o quando il file di istruzioni del progetto dice già la stessa cosa.
 
 ## La documentazione
 

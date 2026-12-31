@@ -33,6 +33,8 @@
 
 **Perché.** Un handoff può essere solo la nota di un problema. Un commit per ognuno riempirebbe inutilmente il progetto dell'utente.
 
+**Requisito.** Quando l'argomento è nel design, il commit contiene solo i file del design e il file di handoff, anche quando altri file sono già in stage. `df-handoff/SKILL.md` lo dice, insieme alla forma del messaggio: quella del progetto, oppure `design: <argomento>`.
+
 **Requisito.** Se il file è fuori da git, o in una directory che git ignora, la risposta ricorda all'utente che non è sotto git.
 
 **Requisito.** I passi per scrivere solo il file valgono anche quando `df-mode` è già attivo, e lo dice `df-handoff/SKILL.md`. La modalità resta attiva dopo l'handoff, e `df-mode/SKILL.md` resta com'è.
