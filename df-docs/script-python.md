@@ -39,19 +39,27 @@ Duck Flamingo needs Python 3.9 or later, and this is 3.8.
 
 **Perché.** La skill non deve eseguire un comando in più. Il messaggio arriva anche a chi usa `/df:df-rules` o `/df:df-grade` su una macchina dove non ha mai eseguito il setup.
 
-**Proposta.** Il file di ogni script si deve poter leggere anche con Python 3.8, altrimenti l'errore di sintassi arriva prima della frase.
+**Requisito.** `/df:df-rules-setup` esegue già `rules.py setup`, che fa questo controllo, quindi il suo passo con `python3 --version` non serve più.
 
-riformulalo, quale frase? perchè deve essere leggibile con 3.8? c'è un problema di internal di python? chi installerebbe df su 3.8? possiamo togliere questo requisito?
+### La pagina sugli script
 
-### Quando `python3` manca o è vecchio
+**Requisito.** Le istruzioni per la skill quando `python3` manca o è vecchio stanno in un file solo, che le altre skill collegano.
 
-**Proposta.** `df-rules/rule.md` e `df-handoff/SKILL.md` hanno la stessa riga, e `tests/df/test_shared_sections.py` controlla che resti uguale:
+**Proposta.** Il file è `plugins/df/scripts/README.md`, accanto agli script, e dice tutto quello che serve per chiamarli:
 
-```markdown
-If `python3` is missing or the script says that it is too old, tell the user that Duck Flamingo needs Python 3.9 or later, change nothing, and stop.
+````markdown
+# How to call the scripts
+
+`<plugin>` is the directory that contains `scripts/`, where this file is. Write its absolute path in full, and not in a variable, because the permissions for commands do not recognize a variable:
+
+```bash
+python3 <plugin>/scripts/rules.py list
 ```
 
-non possiamo importare il file con la regola o rivedere come sono sezionate le parti python? perchè un test su due copie?
+- When a command fails, it prints one sentence and changes nothing. Report that sentence to the user.
+- If `python3` is missing or too old, tell the user that Duck Flamingo needs Python 3.9 or later, change nothing, and stop.
+````
 
+**Proposta.** `df-rules/rule.md` e `df-handoff/SKILL.md` collegano questa pagina e dicono di leggerla prima di chiamare uno script. Da `rule.md` escono le due frasi che la pagina contiene già: quella su `<plugin>` e quella sui comandi che falliscono. `df-rules`, `df-grade` e `df-rules-setup` ci arrivano da `rule.md`.
 
-**Requisito.** `/df:df-rules-setup` legge già `rule.md`, quindi il suo passo con `python3 --version` non serve più.
+**Perché.** `/df:df-handoff` ha bisogno delle stesse istruzioni, ma non del resto di `rule.md`, che parla delle regole.
