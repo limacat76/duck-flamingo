@@ -9,7 +9,12 @@
 | `handoff-from-chat` | Senza design e fuori da git | L'utente discute un argomento, poi chiede con parole sue di scriverlo come handoff in una directory che nomina | Il file c'è, le idee dell'agente sono proposte, la risposta dice che il file non è sotto git |
 | `handoff-during-code` | Senza design, sotto git | L'utente chiede una modifica a `todo.py`, poi un handoff, poi un'altra modifica | L'handoff scrive il file e non crea commit, e la seconda modifica cambia `todo.py` |
 
-**Proposta.** Un terzo caso, `handoff-after-implementation`, copre il design già implementato: sul branch c'è `df-docs/`, e dopo c'è un commit che lo implementa in `todo.py`. L'utente chiede un handoff in una directory che nomina. Il file c'è, `df-docs/` resta uguale e non ci sono commit nuovi.
+**Proposta.** Altri due casi coprono le [situazioni](handoff.md#le-situazioni) in cui il design c'è e la skill scrive solo il file. In tutti e due l'utente nomina la directory, `df-docs/` resta uguale e non ci sono commit nuovi:
+
+| Caso | Progetto | Che cosa chiede l'utente |
+|---|---|---|
+| `handoff-after-implementation` | Dopo il commit del design c'è un commit che lo implementa in `todo.py` | Un handoff per un problema in quel codice |
+| `handoff-off-topic` | Il design c'è e il suo codice non c'è ancora | Un handoff per un problema di `todo.py` che non c'entra con il design |
 
 **Requisito.** `evals/df/df-rules.py` ha un caso in più, `rules-from-instruction`: `AGENTS.md` contiene un'istruzione e l'utente chiede una regola sulla stessa cosa. La regola c'è e l'istruzione resta uguale.
 
@@ -19,7 +24,7 @@
 
 **Requisito.** Il limite degli eval per questo branch è 8 $. L'utente ha già dato il via libera, quindi `--budget 8` non richiede un'altra domanda.
 
-Cambiano `df-handoff` e `df-rules`. Con tutti i casi di questa pagina, un giro completo è di 30 sessioni, 10 casi per tre volte, più una sessione di prova per ognuno dei quattro casi nuovi. A circa 0,15 $ l'una sono circa 5 $.
+Cambiano `df-handoff` e `df-rules`. Con tutti i casi di questa pagina, un giro completo è di 33 sessioni, 11 casi per tre volte, più una sessione di prova per ognuno dei cinque casi nuovi. A circa 0,15 $ l'una sono circa 6 $.
 
 ## I modelli
 
@@ -31,7 +36,7 @@ Cambiano `df-handoff` e `df-rules`. Con tutti i casi di questa pagina, un giro c
 
 ## Documentazione
 
-**Requisito.** La sezione di `/df:df-handoff` in `docs/usage.md` e la riga nella tabella di `README.md` descrivono anche l'uso senza un design, con un esempio su `todo.py`.
+**Requisito.** La sezione di `/df:df-handoff` in `docs/usage.md` e la riga nella tabella di `README.md` descrivono anche l'uso fuori dalla fase di design, con un esempio su `todo.py`.
 
 La differenza fra istruzioni, test, regole ed eval è in [Promemoria e regola](promemoria-e-regola.md#la-documentazione).
 
