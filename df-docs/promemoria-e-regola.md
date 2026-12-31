@@ -20,6 +20,13 @@ An instruction in `AGENTS.md` or `CLAUDE.md` and a rule about the same thing do 
 | Rule | The reviewer | At the pull request | Finds out if it was not done |
 
 When a rule comes from an instruction, leave the instruction where it is.
+
+When you create a rule, decide if who implements also needs an instruction. If so, propose its text:
+
+- In the design phase, propose it in the design, with a link to the rule. When the user accepts it, it becomes a requirement for the implementer, who writes it in `AGENTS.md`.
+- Otherwise, propose it at the end of your summary, and write it only after the user agrees.
+
+Do not propose it when the rule is only for the user, or when the file already says the same.
 ```
 
 **Requisito.** Una regola serve solo ad aiutare la review della pull request.
@@ -30,14 +37,15 @@ When a rule comes from an instruction, leave the instruction where it is.
 - Each rule makes the review slower and more expensive. What a test or an eval of the project already checks does not need a rule. The reason stays in the design.
 ```
 
-## Il promemoria insieme alla regola
+## L'istruzione insieme alla regola
 
-**Requisito.** Quando crea una regola, `/df:df-rules` propone nel riepilogo finale la riga corrispondente per `AGENTS.md`, con il suo testo. Lo fa quando valgono tutte e due le condizioni:
+**Requisito.** Quando in fase di design nasce una regola, la skill valuta se serve anche un'istruzione in `AGENTS.md` per chi implementa. Se serve, ne propone il testo nel design, con il rimando alla regola. Quando l'utente la accetta, chi implementa la scrive in `AGENTS.md`.
 
-- La regola è condivisa.
-- Il file di istruzioni del progetto non dice già la stessa cosa.
+**Perché.** L'istruzione dice all'agente che implementa che cosa fare. Se l'agente la perde perché il suo contesto è affollato, la regola lo scopre alla review.
 
-**Requisito.** La skill scrive la riga solo dopo il sì dell'utente. Durante un design, la riga diventa una proposta nei documenti, con il rimando esplicito alla regola.
+**Requisito.** Fuori dalla fase di design, `/df:df-rules` propone il testo dell'istruzione nel riepilogo finale, e lo scrive solo dopo il sì dell'utente.
+
+**Requisito.** In tutti e due i casi, la skill non propone l'istruzione quando la regola è solo per l'utente, perché `AGENTS.md` vale per tutti, o quando il file di istruzioni del progetto dice già la stessa cosa.
 
 ## La documentazione
 
